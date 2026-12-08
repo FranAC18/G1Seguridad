@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SGA — Sistema de Gestión Académica (v0.1 Lab IAM)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <strong>SGA v0.1</strong>
+      <span class="badge">Laboratorio IAM · Grupo 1</span>
+    </div>
+    <div id="user-bar" class="topbar-user hidden">
+      <span id="user-info"></span>
+      <span id="user-role" class="badge badge-role"></span>
+      <button id="btn-logout" class="btn btn-secondary" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="alert-box" class="alert hidden" role="status" aria-live="polite"></div>
+
+    <section id="login-view" class="card card-narrow">
+      <h1>Iniciar sesión</h1>
+      <p class="muted">Entorno local aislado con cuentas ficticias (<code>@example.test</code>).</p>
+      <form id="login-form" class="form-grid">
+        <label>
+          Correo institucional (ficticio)
+          <input id="login-correo" name="correo" type="email" required placeholder="estudiante1@example.test" autocomplete="username" />
+        </label>
+        <label>
+          Contraseña
+          <input id="login-contrasena" name="contrasena" type="password" required placeholder="••••••••" autocomplete="current-password" />
+        </label>
+        <button class="btn btn-primary" type="submit">Ingresar</button>
+      </form>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="grid-two">
+        <article class="card">
+          <h2>Sesión actual</h2>
+          <dl class="kv-list">
+            <dt>Usuario</dt><dd id="perfil-nombre">—</dd>
+            <dt>Correo</dt><dd id="perfil-correo">—</dd>
+            <dt>Rol</dt><dd id="perfil-rol">—</dd>
+            <dt>Sesiones activas en BD</dt><dd id="perfil-sesiones">—</dd>
+            <dt>TOTP habilitado</dt><dd id="perfil-totp">—</dd>
+          </dl>
+          <button id="btn-refrescar-perfil" class="btn btn-secondary" type="button">Actualizar perfil</button>
+        </article>
+
+        <article class="card">
+          <h2>Consultar / editar nota por ID</h2>
+          <form id="buscar-nota-form" class="inline-form">
+            <input id="buscar-nota-id" type="number" min="1" value="1" required aria-label="ID de nota" />
+            <button class="btn btn-primary" type="submit">Consultar ID</button>
+          </form>
+          <form id="editar-nota-form" class="form-grid hidden">
+            <input id="edit-nota-id" type="hidden" />
+            <p class="muted">Editando nota #<strong id="edit-nota-label"></strong> (<span id="edit-nota-est"></span>)</p>
+            <div class="grid-two-compact">
+              <label>
+                Parcial 1
+                <input id="edit-p1" type="number" step="0.01" min="0" max="10" required />
+              </label>
+              <label>
+                Parcial 2
+                <input id="edit-p2" type="number" step="0.01" min="0" max="10" required />
+              </label>
+            </div>
+            <label>
+              Observación
+              <input id="edit-obs" type="text" maxlength="255" />
+            </label>
+            <div class="actions-row">
+              <button class="btn btn-primary" type="submit">Guardar cambios</button>
+              <button id="btn-eliminar-nota" class="btn btn-danger" type="button">Eliminar nota</button>
+            </div>
+          </form>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Calificaciones registradas</h2>
+          <button id="btn-recargar-notas" class="btn btn-secondary" type="button">Recargar tabla</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Materia</th>
+                <th>Estudiante</th>
+                <th>Docente</th>
+                <th>P1</th>
+                <th>P2</th>
+                <th>Final</th>
+                <th>Observación</th>
+              </tr>
+            </thead>
+            <tbody id="notas-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

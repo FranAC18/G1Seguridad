@@ -1,0 +1,172 @@
+'use strict';
+
+const express = require('express');
+const { query } = require('../config/db');
+const { verificarContrasena } = require('../auth/password');
+const { requiereTotp, verificarCodigoTotp } = require('../auth/totp');
+const { emitirParTokens, verificarToken } = require('../auth/tokens');
+const {
+  registrarSesion,
+  contarSesionesActivas,
+  revocarSesionPorLogout,
+} = require('../auth/sesiones');
+const { verificarBloqueo, registrarIntentoLogin } = require('../auth/bloqueo');
+const { requerirAutenticacion } = require('../middleware/autenticacion');
+
+const router = express.Router();
+
+// POST /api/auth/login
+router.post('/login', async (req, res, next) => {
+  try {
+    const correo = String(req.body?.correo || '').trim().toLowerCase();
+    const contrasena = String(req.body?.contrasena || '');
+    const codigoTotp = req.body?.codigoTotp ? String(req.body.codigoTotp).trim() : null;
+    const ipOrigen = req.ip || '127.0.0.1';
+
+    if (!correo || !contrasena) {
+      return res.status(400).json({ error: 'Debe proporcionar correo y contrasena' });
+    }
+
+    // Gancho de bloqueo (inactivo en v0.1 -> ATA-01 / CTL-T1-C05)
+    const estadoBloqueo = await verificarBloqueo(correo, ipOrigen);
+    if (estadoBloqueo.bloqueado) {
+      return res.status(423).json({
+        error: 'Cuenta temporalmente bloqueada por intentos fallidos',
+        reintentarEnSegundos: estadoBloqueo.reintentarEnSegundos,
+      });
+    }
+
+    const resultado = await query(
+      `SELECT id, nombre_completo, correo, rol, password_hash, totp_habilitado, activo
+       FROM usuarios
+       WHERE correo = $1`,
+      [correo]
+    );
+
+    if (resultado.rowCount === 0) {
+      await registrarIntentoLogin({ correo, ipOrigen, exitoso: false, motivo: 'usuario_no_existe' });
+      // LINEA BASE v0.1: mensaje distinto permite enumeracion de usuarios
+      return res.status(401).json({ error: 'Usuario no encontrado' });
+    }
+
+    const usuario = resultado.rows[0];
+    if (!usuario.activo) {
+      return res.status(403).json({ error: 'Cuenta inactiva' });
+    }
+
+    const valida = await verificarContrasena(contrasena, usuario.password_hash);
+    if (!valida) {
+      await registrarIntentoLogin({ correo, ipOrigen, exitoso: false, motivo: 'contrasena_invalida' });
+      return res.status(401).json({ error: 'Contrasena incorrecta' });
+    }
+
+    // Gancho TOTP (inactivo en v0.1 -> ATA-04 / CTL-T1-C02)
+    if (requiereTotp(usuario)) {
+      if (!codigoTotp) {
+        return res.status(200).json({ mfa_required: true, mensaje: 'Se requiere codigo TOTP' });
+      }
+      const totpValido = await verificarCodigoTotp(usuario, codigoTotp);
+      if (!totpValido) {
+        return res.status(401).json({ error: 'Codigo TOTP invalido o reutilizado' });
+      }
+    }
+
+    const tokens = emitirParTokens(usuario);
+    await registrarSesion({
+      usuarioId: usuario.id,
+      jti: tokens.jti,
+      ipOrigen,
+      userAgent: req.headers['user-agent'],
+    });
+    await registrarIntentoLogin({ correo, ipOrigen, exitoso: true, motivo: 'login_ok' });
+
+    const sesionesActivas = await contarSesionesActivas(usuario.id);
+
+    return res.status(200).json({
+      accessToken: tokens.accessToken,
+      refreshToken: tokens.refreshToken,
+      expiraEn: tokens.expiraEn,
+      sesionesActivas,
+      usuario: {
+        id: usuario.id,
+        nombreCompleto: usuario.nombre_completo,
+        correo: usuario.correo,
+        rol: usuario.rol,
+      },
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// POST /api/auth/refresh (v0.1: sin rotacion ni revocacion -> ATA-03 / CTL-T1-C03)
+router.post('/refresh', async (req, res, next) => {
+  try {
+    const refreshToken = String(req.body?.refreshToken || '').trim();
+    if (!refreshToken) {
+      return res.status(400).json({ error: 'refreshToken es obligatorio' });
+    }
+
+    let payload;
+    try {
+      payload = verificarToken(refreshToken);
+    } catch (_err) {
+      return res.status(401).json({ error: 'Refresh token invalido o expirado' });
+    }
+
+    const resultado = await query(
+      `SELECT id, nombre_completo, correo, rol FROM usuarios WHERE id = $1`,
+      [payload.sub]
+    );
+    if (resultado.rowCount === 0) {
+      return res.status(401).json({ error: 'Usuario no encontrado' });
+    }
+
+    const nuevosTokens = emitirParTokens(resultado.rows[0]);
+    return res.status(200).json({
+      accessToken: nuevosTokens.accessToken,
+      refreshToken, // v0.1: no rota ni invalida el refresh token anterior
+      expiraEn: nuevosTokens.expiraEn,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// POST /api/auth/logout (v0.1: no revoca el token en servidor -> ATA-03)
+router.post('/logout', requerirAutenticacion, async (req, res, next) => {
+  try {
+    await revocarSesionPorLogout(req.usuario.jti);
+    return res.status(200).json({
+      ok: true,
+      mensaje: 'Sesion cerrada en cliente',
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// GET /api/auth/perfil
+router.get('/perfil', requerirAutenticacion, async (req, res, next) => {
+  try {
+    const resultado = await query(
+      `SELECT id, nombre_completo, correo, rol, totp_habilitado, creado_en
+       FROM usuarios
+       WHERE id = $1`,
+      [req.usuario.id]
+    );
+    if (resultado.rowCount === 0) {
+      return res.status(404).json({ error: 'Usuario no encontrado' });
+    }
+    const sesionesActivas = await contarSesionesActivas(req.usuario.id);
+    return res.status(200).json({
+      usuario: resultado.rows[0],
+      sesionesActivas,
+      jtiActual: req.usuario.jti,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+module.exports = router;

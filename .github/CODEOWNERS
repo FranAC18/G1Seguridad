@@ -1,0 +1,25 @@
+# CODEOWNERS — Grupo 1 (G1Seguridad - SGA IAM)
+# Sintaxis valida en GitHub: @FranAC18 activo como DIR inicial.
+# En Gate 0 agregar los usuarios reales de cada celula (mantener sincronizado con 00_GOBIERNO/CODEOWNERS).
+
+*                                   @FranAC18
+/00_GOBIERNO/                       @FranAC18
+/.github/                           @FranAC18
+/GRUPO_1_DEFINICION_SOFTWARE/       @FranAC18
+/GRUPO_2_DIAGNOSTICO/               @FranAC18
+/GRUPO_3_ENDURECIMIENTO/            @FranAC18
+/GRUPO_4_VERIFICACION/              @FranAC18
+/GRUPO_5_DOCUMENTO/                 @FranAC18
+/GRUPO_6_DIFUSION/                  @FranAC18
+/software/                          @FranAC18
+/plantilla/                         @FranAC18
+/evidencias/                        @FranAC18
+
+# Pendiente Gate 0 (reemplazar al confirmar usuarios en 00_GOBIERNO/IDENTIDADES_GIT.md):
+# - C1: Jefferson + @FranAC18
+# - C2: Patricio + Miguel
+# - C3: Omar + Landa
+# - C4: Jordy + Jordan
+# - C5: Bryan + Alex
+# - C6: Bryan + Jordan
+# - software/: Omar + Landa + @FranAC18

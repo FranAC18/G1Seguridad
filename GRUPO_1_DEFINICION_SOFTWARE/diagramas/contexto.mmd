@@ -1,0 +1,14 @@
+flowchart LR
+    Admin["Administrador\n(admin1, admin2)"]
+    Docente["Docente\n(docente1..4)"]
+    Estudiante["Estudiante\n(estudiante1..6)"]
+    Aud["Herramientas Lab\n(Hydra, Burp, ZAP, curl)"]
+
+    SGA["SGA v0.1\nSPA + API REST Express\n(127.0.0.1:3000)"]
+    PG[("PostgreSQL\nsga_iam_lab\n(127.0.0.1:5432)")]
+
+    Admin -->|HTTPS/HTTP local| SGA
+    Docente -->|HTTP local| SGA
+    Estudiante -->|HTTP local| SGA
+    Aud -.->|Pruebas IAM aisladas| SGA
+    SGA -->|SQL parametrizado| PG

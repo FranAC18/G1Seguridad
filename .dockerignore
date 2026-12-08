@@ -1,0 +1,16 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+00_GOBIERNO
+GRUPO_2_DIAGNOSTICO
+GRUPO_3_ENDURECIMIENTO
+GRUPO_4_VERIFICACION
+GRUPO_5_DOCUMENTO
+GRUPO_6_DIFUSION
+plantilla
+evidencias
+software/node_modules
+*.log
+*.md

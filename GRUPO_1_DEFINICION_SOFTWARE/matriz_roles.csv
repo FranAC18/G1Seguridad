@@ -1,0 +1,13 @@
+recurso,operacion,administrador,docente,estudiante,regla_propiedad_objeto
+usuarios,listar_todos,SI,NO,NO,Solo rol administrador desde sesion de servidor
+usuarios,leer_por_id,SI,SOLO_PROPIO,SOLO_PROPIO,usuario.id = sesion.usuario_id (salvo administrador)
+usuarios,crear_editar_eliminar,SI,NO,NO,Solo rol administrador
+notas,listar,SI,SOLO_SUS_MATERIAS,SOLO_PROPIAS,docente_id = sesion.usuario_id o estudiante_id = sesion.usuario_id
+notas,leer_por_id,SI,SOLO_SUS_MATERIAS,SOLO_PROPIAS,nota.docente_id = sesion.usuario_id o nota.estudiante_id = sesion.usuario_id
+notas,crear,SI,SOLO_SUS_MATERIAS,NO,materia.docente_id = sesion.usuario_id (salvo administrador)
+notas,actualizar_por_id,SI,SOLO_SUS_MATERIAS,NO,nota.docente_id = sesion.usuario_id (salvo administrador)
+notas,eliminar_por_id,SI,NO,NO,Solo rol administrador
+matriculas,listar,SI,SOLO_LECTURA,SOLO_PROPIAS,matricula.estudiante_id = sesion.usuario_id para estudiantes
+matriculas,leer_por_id,SI,SI,SOLO_PROPIAS,matricula.estudiante_id = sesion.usuario_id para estudiantes
+matriculas,crear_eliminar,SI,NO,NO,Solo rol administrador
+auditoria_iam,leer,SI,NO,NO,Solo rol administrador en modo solo lectura

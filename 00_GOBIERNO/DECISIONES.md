@@ -1,0 +1,19 @@
+# Registro de Decisiones (ADR-lite) — Grupo 1
+
+Formato: `ID | Fecha | Decisión | Alternativas | Motivo | Impacto | Responsable`
+
+| ID | Fecha | Decisión | Alternativas | Motivo | Impacto | Responsable |
+|---|---|---|---|---|---|---|
+| D-01 | 2026-12-07 | Un único monorepo (`grupo1-sga-iam`) para las 6 células | Seis repositorios independientes | Matriz de trazabilidad única y SHA comparable entre diagnóstico y verificación | Toda la evidencia y código comparten historial y tags | Jefferson / Franklin |
+| D-02 | 2026-12-07 | Flujo Trunk-Based (ramas cortas ≤ 48 h + PR + Squash a `main`) | GitFlow con `develop` y ramas largas | Evitar conflictos dolorosos y mantener historial lineal auditable | Un solo punto de verdad en `main` | Franklin |
+| D-03 | 2026-12-07 | Seis directorios raíz inmutables (`GRUPO_1_*` a `GRUPO_6_*`) | Renombrar directorios a `C1_*` | Cumplir literalmente los nombres exigidos por `distribucion.txt` | Compatibilidad con la rúbrica; en ramas/commits se usa `c1..c6` | Jefferson |
+| D-04 | 2026-12-07 | Célula C6 compuesta por Bryan (C5) y Jordan (C4) | Reasignar parejas o inventar plazas | 10 integrantes para 6 células de 2 (12 plazas); activación secuencial desde D7 | Sin sobrecarga antes de D7; prioridad C4/C5 hasta D9 | Jefferson |
+| D-05 | 2026-12-07 | Tema 1 (IAM) fijo con 6 controles mínimos y 6 ataques (`ATA-01..06` + `INS-01`) | Mezclar controles de otros temas | La instrucción asigna Tema 1 al Grupo 1; no se amplía alcance antes de Gate 3 | Enfoque total en IAM y trazabilidad ISO/NIST/NCI | Jefferson |
+| D-06 | 2026-12-07 | Binarios > 5 MB y videos en Drive (`Grupo1_IAM_Recursos`); repo guarda índices y miniaturas | Git LFS o subir videos al repo | Límite de tamaño de GitHub y reproducibilidad rápida del clon | Clones rápidos y evidencias pesadas con manifiesto SHA256 | Franklin / Jordan |
+| D-07 | 2026-12-07 | Rama `main` protegida; nadie hace push directo | Push directo de coordinadores | Atribución y revisión reales exigidas por la rúbrica | Todo cambio pasa por PR revisado | Franklin |
+| D-08 | 2026-12-07 | Un commit mínimo por control (`CTL-T1-C01..C06`) con autor real | Commits masivos al cierre | La rúbrica evalúa commits individuales y trazabilidad | Cada fila de la matriz apunta a un SHA concreto | Franklin / Omar |
+| D-09 | 2026-12-07 | Convención `C1..C6` para células y `Grupo 1` para el equipo del curso | Llamar "Grupo 1..6" a las células | Evitar ambigüedad en actas, ramas y commits | Claridad documental manteniendo carpetas `GRUPO_N_*` | Jefferson |
+| D-10 | 2026-12-07 | Ataques de diagnóstico y verificación sobre SHAs congelados (`v0.1` y `v0.3`) | Probar sobre ramas en movimiento | Comparación antes/después científicamente reproducible | C2 congela sobre `v0.1-repo`; C4 verifica sobre `v0.3-endurecimiento` | Franklin |
+| D-11 | 2026-12-08 | Construir SGA v0.1 desde cero (Node.js/Express + PostgreSQL + SPA vanilla) con vulnerabilidades IAM controladas en laboratorio | Reutilizar un proyecto externo o plantilla sin login propio | No existía código previo del SGA; se necesita login propio, CRUD, API y base reproducible en ≤ 15 min | C1 entrega v0.1 modular para que C2 ejecute `ATA-01..06`/`INS-01` y C3 endurezca `T1-C01..C06` sin refactorizar todo | Franklin / Jefferson |
+| D-12 | 2026-12-08 | Mantener `.github/CODEOWNERS` (activo en GitHub) sincronizado con `00_GOBIERNO/CODEOWNERS` vía CI | Dejar `CODEOWNERS` solo en `00_GOBIERNO/` | GitHub ignora `CODEOWNERS` fuera de `.github/`, raíz o `docs/` | Cumple el plan documental y hace efectiva la protección en GitHub | Franklin |
+| D-13 | 2026-12-08 | Alcance ético: ambiente local aislado (`127.0.0.1`), datos 100 % ficticios (`@example.test`), prohibido atacar sistemas externos | N/A | Cumplimiento ético, política de la materia y COIP art. 234 | Todos los integrantes firman carta ética y usan solo el laboratorio local | Jefferson / Todos |

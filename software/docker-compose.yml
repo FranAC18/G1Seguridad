@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sga_iam_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-sga_iam_lab}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres_lab}
+    ports:
+      # Puerto 5433 por defecto en host para no chocar con PostgreSQL local en 5432
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - sga_iam_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-sga_iam_lab}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  sga:
+    build:
+      context: ..
+      dockerfile: software/Dockerfile
+    container_name: sga_iam_app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      HOST: 0.0.0.0
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-sga_iam_lab}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres_lab}
+      JWT_SECRET: ${JWT_SECRET:-clave-laboratorio-sga-v01-solo-local}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-24h}
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+
+volumes:
+  sga_iam_pgdata:

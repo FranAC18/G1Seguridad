@@ -1,0 +1,71 @@
+erDiagram
+    USUARIOS ||--o{ MATERIAS : "dicta (docente_id)"
+    USUARIOS ||--o{ MATRICULAS : "se matricula (estudiante_id)"
+    MATERIAS ||--o{ MATRICULAS : "tiene"
+    MATRICULAS ||--|| NOTAS : "genera"
+    USUARIOS ||--o{ NOTAS : "recibe / califica"
+    USUARIOS ||--o{ SESIONES : "mantiene"
+    USUARIOS ||--o{ AUDITORIA_IAM : "registra"
+
+    USUARIOS {
+        int id PK
+        varchar nombre_completo
+        varchar correo UK
+        varchar rol
+        varchar password_hash
+        boolean totp_habilitado
+        text totp_secreto_cifrado
+        bigint totp_ultimo_paso
+        boolean activo
+    }
+    MATERIAS {
+        int id PK
+        varchar codigo UK
+        varchar nombre
+        varchar periodo
+        int docente_id FK
+    }
+    MATRICULAS {
+        int id PK
+        int estudiante_id FK
+        int materia_id FK
+        varchar periodo
+        varchar estado
+    }
+    NOTAS {
+        int id PK
+        int matricula_id FK
+        int estudiante_id FK
+        int docente_id FK
+        numeric parcial_1
+        numeric parcial_2
+        numeric nota_final
+        varchar observacion
+    }
+    SESIONES {
+        int id PK
+        int usuario_id FK
+        varchar jti UK
+        varchar familia_id
+        varchar refresh_hash
+        boolean activa
+        timestamptz expira_en
+        timestamptz revocada_en
+    }
+    INTENTOS_LOGIN {
+        int id PK
+        varchar correo
+        varchar ip_origen
+        boolean exitoso
+        varchar motivo
+        timestamptz creado_en
+    }
+    AUDITORIA_IAM {
+        int id PK
+        int usuario_id FK
+        varchar evento
+        varchar recurso
+        varchar resultado
+        varchar ip_origen
+        text detalle
+    }

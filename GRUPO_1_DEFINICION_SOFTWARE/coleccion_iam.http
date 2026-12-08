@@ -1,0 +1,51 @@
+### Coleccion HTTP de Laboratorio IAM — SGA v0.1
+### Compatible con VS Code REST Client / JetBrains HTTP Client / referencia para Burp y curl
+@baseUrl = http://127.0.0.1:3000
+
+### 1. Healthcheck
+GET {{baseUrl}}/api/health
+
+### 2. Login como estudiante1 (Actor A)
+# @name loginEst1
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "estudiante1@example.test",
+  "contrasena": "Estudiante123"
+}
+
+### 3. Perfil autenticado (verificar sesionesActivas)
+GET {{baseUrl}}/api/auth/perfil
+Authorization: Bearer {{loginEst1.response.body.accessToken}}
+
+### 4. ATA-02 (IDOR lectura): estudiante1 consulta nota #2 de estudiante2
+GET {{baseUrl}}/api/notas/2
+Authorization: Bearer {{loginEst1.response.body.accessToken}}
+
+### 5. ATA-02 (IDOR escritura): estudiante1 modifica nota #2 de estudiante2
+PUT {{baseUrl}}/api/notas/2
+Content-Type: application/json
+Authorization: Bearer {{loginEst1.response.body.accessToken}}
+
+{
+  "parcial_1": 10,
+  "parcial_2": 10,
+  "observacion": "Modificado por prueba IDOR"
+}
+
+### 6. ATA-03 (Logout + replay de token)
+POST {{baseUrl}}/api/auth/logout
+Authorization: Bearer {{loginEst1.response.body.accessToken}}
+
+### 7. Reutilizar token tras logout (en v0.1 responde 200; en v0.3 debe responder 401)
+GET {{baseUrl}}/api/auth/perfil
+Authorization: Bearer {{loginEst1.response.body.accessToken}}
+
+### 8. Renovar con refresh token tras logout (en v0.1 responde 200; en v0.3 debe revocar familia y dar 401)
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{loginEst1.response.body.refreshToken}}"
+}

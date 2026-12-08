@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph Cliente["Zona No Confiable (Cliente / Laboratorio)"]
+        SPA["SPA Navegador\n(public/index.html, app.js)"]
+        Tools["Burp / Hydra / curl"]
+    end
+
+    subgraph API["Zona Aplicacion (Node.js + Express · 127.0.0.1:3000)"]
+        AuthMW["middleware/autenticacion.js\n(JWT / sesion)"]
+        AuthzMW["middleware/autorizacion.js\n(RBAC + propiedad)"]
+        AuthMod["src/auth/\npassword · totp · tokens · sesiones · bloqueo"]
+        Routes["src/routes/\nauth · notas · matriculas · usuarios · auditoria"]
+    end
+
+    subgraph Datos["Zona Datos (PostgreSQL · 127.0.0.1:5432)"]
+        DB[("usuarios · materias · matriculas\nnotas · sesiones · intentos_login · auditoria_iam")]
+    end
+
+    SPA -->|HTTP JSON| Routes
+    Tools -->|HTTP JSON| Routes
+    Routes --> AuthMW
+    Routes --> AuthzMW
+    Routes --> AuthMod
+    AuthMod --> DB
+    Routes --> DB

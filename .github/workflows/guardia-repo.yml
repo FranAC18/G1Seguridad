@@ -1,0 +1,67 @@
+name: Guardia del Repositorio (DIR)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  auditoria-reglas:
+    name: Validar reglas R-08, R-09, CODEOWNERS y sintaxis SGA
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verificar que no existen archivos .env versionados (R-09)
+        run: |
+          ENV_FILES=$(git ls-files | grep -E '(^|/)\.env($|\..+)' | grep -v '\.env\.example$' || true)
+          if [ -n "$ENV_FILES" ]; then
+            echo "ERROR (R-09): Se detectaron archivos .env versionados:"
+            echo "$ENV_FILES"
+            exit 1
+          fi
+
+      - name: Verificar limite de tamano de archivos <= 5 MB (R-08)
+        run: |
+          OVERSIZED=$(find . -path ./.git -prune -o -path ./software/node_modules -prune -o -type f -size +5000000c -print)
+          if [ -n "$OVERSIZED" ]; then
+            echo "ERROR (R-08): Archivos mayores a 5 MB (mover a Drive):"
+            echo "$OVERSIZED"
+            exit 1
+          fi
+
+      - name: Verificar ausencia de videos o archivos comprimidos prohibidos (R-08)
+        run: |
+          FORBIDDEN=$(git ls-files | grep -iE '\.(mp4|mov|mkv|avi|webm|zip|7z|rar)$' || true)
+          if [ -n "$FORBIDDEN" ]; then
+            echo "ERROR (R-08): Binarios prohibidos en git (mover a Drive):"
+            echo "$FORBIDDEN"
+            exit 1
+          fi
+
+      - name: Verificar sincronizacion de CODEOWNERS (.github vs 00_GOBIERNO)
+        run: |
+          diff -u .github/CODEOWNERS 00_GOBIERNO/CODEOWNERS
+
+      - name: Escaneo basico de patrones de secretos (R-09)
+        run: |
+          if git grep -nE 'BEGIN (RSA|EC|OPENSSH|PGP) PRIVATE KEY' -- ':!00_GOBIERNO/REGLAS_INTEGRACION.md'; then
+            echo "ERROR (R-09): Se detecto una llave privada en el repositorio."
+            exit 1
+          fi
+
+      - name: Verificar sintaxis Node.js en software/
+        if: hashFiles('software/package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar dependencias y comprobar sintaxis
+        if: hashFiles('software/package.json') != ''
+        working-directory: software
+        run: |
+          npm ci
+          node --check src/server.js
+          node --check src/app.js

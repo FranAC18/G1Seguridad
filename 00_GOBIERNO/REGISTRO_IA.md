@@ -1,0 +1,7 @@
+# Registro de Uso de IA — Grupo 1
+
+Política (§8.5): el contenido generado por IA en el informe PDF **no puede superar el 10 %** (verificado con Compilatio en D11 y D12). Prohibido usar IA para fabricar capturas, logs, resultados de ataques o commits. Todo código generado con apoyo de IA debe ser revisado, probado y comprendido por el autor del commit.
+
+| Fecha | Integrante | Célula | Herramienta | Uso específico (código / estructura / borrador) | Archivo o sección afectada | Revisado y probado por | % estimado en informe |
+|---|---|---|---|---|---|---|---|
+| 2026-12-08 | Franklin | C1 | Asistente de código | Andamiaje inicial del monorepo, gobierno Git y base SGA v0.1 | `00_GOBIERNO/`, `.github/`, `software/`, borradores `GRUPO_1_*` | Franklin | 0 % (código/gobierno; informe se redacta propio en C5) |

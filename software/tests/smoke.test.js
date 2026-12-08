@@ -1,0 +1,160 @@
+'use strict';
+
+process.env.NODE_ENV = 'test';
+
+const { describe, it, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const app = require('../src/app');
+const { closePool } = require('../src/config/db');
+
+let server;
+let baseUrl;
+let tokenAdmin;
+let tokenEstudiante1;
+
+async function reqJson(ruta, opciones = {}) {
+  const res = await fetch(`${baseUrl}${ruta}`, {
+    ...opciones,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(opciones.headers || {}),
+    },
+  });
+  const body = await res.json().catch(() => ({}));
+  return { status: res.status, body };
+}
+
+describe('Smoke test SGA v0.1 — Gate 1', () => {
+  before(async () => {
+    await new Promise((resolve) => {
+      server = app.listen(0, '127.0.0.1', () => {
+        const { port } = server.address();
+        baseUrl = `http://127.0.0.1:${port}`;
+        resolve();
+      });
+    });
+  });
+
+  after(async () => {
+    await new Promise((resolve) => server.close(resolve));
+    await closePool();
+  });
+
+  it('GET /api/health responde 200 y confirma conexion a PostgreSQL', async () => {
+    const { status, body } = await reqJson('/api/health');
+    assert.equal(status, 200);
+    assert.equal(body.estado, 'ok');
+    assert.equal(body.bd, 'conectada');
+  });
+
+  it('POST /api/auth/login autentica cuentas ficticias y devuelve token', async () => {
+    const adminLogin = await reqJson('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({
+        correo: 'admin1@example.test',
+        contrasena: 'AdminLab2026!',
+      }),
+    });
+    assert.equal(adminLogin.status, 200);
+    assert.ok(adminLogin.body.accessToken);
+    assert.equal(adminLogin.body.usuario.rol, 'administrador');
+    tokenAdmin = adminLogin.body.accessToken;
+
+    const estLogin = await reqJson('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({
+        correo: 'estudiante1@example.test',
+        contrasena: 'Estudiante123',
+      }),
+    });
+    assert.equal(estLogin.status, 200);
+    assert.equal(estLogin.body.usuario.rol, 'estudiante');
+    tokenEstudiante1 = estLogin.body.accessToken;
+  });
+
+  it('GET /api/auth/perfil rechaza sin token y responde 200 con Bearer valido', async () => {
+    const sinToken = await reqJson('/api/auth/perfil');
+    assert.equal(sinToken.status, 401);
+
+    const conToken = await reqJson('/api/auth/perfil', {
+      headers: { Authorization: `Bearer ${tokenEstudiante1}` },
+    });
+    assert.equal(conToken.status, 200);
+    assert.equal(conToken.body.usuario.correo, 'estudiante1@example.test');
+  });
+
+  it('CRUD completo de matriculas y notas funciona y limpia sus datos de prueba', async () => {
+    const auth = { Authorization: `Bearer ${tokenAdmin}` };
+
+    // Crear matricula temporal (estudiante 7 en materia 10, no existe en seed)
+    const matCrear = await reqJson('/api/matriculas', {
+      method: 'POST',
+      headers: auth,
+      body: JSON.stringify({ estudiante_id: 7, materia_id: 10, periodo: '2026-2S' }),
+    });
+    assert.equal(matCrear.status, 201);
+    const matId = matCrear.body.matricula.id;
+
+    // Crear nota asociada
+    const notaCrear = await reqJson('/api/notas', {
+      method: 'POST',
+      headers: auth,
+      body: JSON.stringify({
+        matricula_id: matId,
+        parcial_1: 8.0,
+        parcial_2: 9.0,
+        observacion: 'Registro smoke test',
+      }),
+    });
+    assert.equal(notaCrear.status, 201);
+    const notaId = notaCrear.body.nota.id;
+
+    // Leer nota
+    const notaLeer = await reqJson(`/api/notas/${notaId}`, { headers: auth });
+    assert.equal(notaLeer.status, 200);
+    assert.equal(Number(notaLeer.body.nota.nota_final), 8.5);
+
+    // Actualizar nota
+    const notaEditar = await reqJson(`/api/notas/${notaId}`, {
+      method: 'PUT',
+      headers: auth,
+      body: JSON.stringify({
+        parcial_1: 9.0,
+        parcial_2: 9.5,
+        observacion: 'Actualizada por smoke test',
+      }),
+    });
+    assert.equal(notaEditar.status, 200);
+    assert.equal(Number(notaEditar.body.nota.nota_final), 9.25);
+
+    // Eliminar nota y matricula temporal
+    const notaBorrar = await reqJson(`/api/notas/${notaId}`, {
+      method: 'DELETE',
+      headers: auth,
+    });
+    assert.equal(notaBorrar.status, 200);
+
+    const matBorrar = await reqJson(`/api/matriculas/${matId}`, {
+      method: 'DELETE',
+      headers: auth,
+    });
+    assert.equal(matBorrar.status, 200);
+  });
+
+  it('GET /api/notas lista al menos 12 registros sembrados', async () => {
+    const res = await reqJson('/api/notas', {
+      headers: { Authorization: `Bearer ${tokenAdmin}` },
+    });
+    assert.equal(res.status, 200);
+    assert.ok(res.body.total >= 12);
+  });
+
+  it('POST /api/auth/logout responde 200', async () => {
+    const res = await reqJson('/api/auth/logout', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${tokenAdmin}` },
+    });
+    assert.equal(res.status, 200);
+    assert.equal(res.body.ok, true);
+  });
+});
