@@ -1,0 +1,273 @@
+/* Widgets interactivos minimalistas: interruptor, segmentos, barras, cursos y edicion en linea */
+
+/* Interruptor (switch) activo/inactivo */
+.switch {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.switch[aria-checked="true"] {
+  background: var(--ok-ink);
+  border-color: var(--ok-ink);
+}
+
+.switch[aria-checked="true"]::after {
+  transform: translateX(18px);
+}
+
+.switch:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.switch-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Selector segmentado (Todos / Estudiantes / Docentes / Admins) */
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.seg-btn {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.seg-btn:hover { color: var(--ink); }
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Barras de reporte general */
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.3fr) 2fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 0.84rem;
+}
+
+.bar-row-btn {
+  width: 100%;
+  padding: 0.35rem 0.45rem;
+  margin: -0.35rem -0.45rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.bar-row-btn:hover { background: var(--surface-subtle); }
+
+.bar-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.bar-track {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.bar-fill-ok { background: var(--ok-ink); }
+.bar-fill-warn { background: var(--warn-ink); }
+
+.bar-val {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 42px;
+  text-align: right;
+}
+
+/* Tarjetas de cursos */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.course-card {
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.course-card:hover { border-color: var(--ink); box-shadow: var(--shadow-xs); }
+.course-card.active { border-color: var(--ink); background: var(--surface-subtle); }
+.course-card-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.course-card strong { font-size: 0.9rem; color: var(--ink); line-height: 1.25; }
+.course-card-meta { font-size: 0.78rem; color: var(--muted); }
+
+/* Edicion rapida de notas en linea */
+.inline-num {
+  width: 68px;
+  min-height: 32px;
+  padding: 0 0.45rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84rem;
+}
+
+.filter-selects {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.filter-selects select {
+  min-height: 38px;
+  max-width: 190px;
+  font-size: 0.84rem;
+}
+
+.user-pill-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  color: inherit;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.user-pill-btn:hover { border-color: var(--ink); }
+
+.modal-card-wide { max-width: 680px; }
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.avatar-lg {
+  width: 52px;
+  height: 52px;
+  font-size: 1.05rem;
+}
+
+.inline-edit-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.inline-edit-form input { flex: 1; min-width: 180px; }
+.section-gap-top { margin-top: var(--space-6); }
+.section-gap-bottom { margin-bottom: var(--space-3); }
+.profile-title { margin: 0 0 0.15rem; font-size: 1.05rem; }
+.profile-badges { margin-top: var(--space-2); }
+
+/* Paginacion minimalista */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--surface-subtle);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.pager-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.pager-page {
+  min-width: 48px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.ico-flip { transform: rotate(180deg); }
+
+.icon-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.icon-btn:disabled:hover {
+  background: var(--surface);
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 560px) {
+  .bar-row { grid-template-columns: 1fr auto; }
+  .bar-track { display: none; }
+  .filter-selects select { max-width: 100%; flex: 1; }
+}

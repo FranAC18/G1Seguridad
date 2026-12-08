@@ -149,6 +149,42 @@ describe('Smoke test SGA v0.1 — Gate 1', () => {
     assert.ok(res.body.total >= 12);
   });
 
+  it('GET /api/materias y PATCH /api/usuarios/:id/estado funcionan y restauran estado', async () => {
+    const auth = { Authorization: `Bearer ${tokenAdmin}` };
+
+    const matList = await reqJson('/api/materias', { headers: auth });
+    assert.equal(matList.status, 200);
+    assert.ok(matList.body.total >= 10);
+
+    const matDet = await reqJson('/api/materias/1', { headers: auth });
+    assert.equal(matDet.status, 200);
+    assert.equal(matDet.body.materia.codigo, 'SEG-801');
+
+    // Desactivar estudiante6 (#12) y comprobar bloqueo en login
+    const off = await reqJson('/api/usuarios/12/estado', {
+      method: 'PATCH',
+      headers: auth,
+      body: JSON.stringify({ activo: false }),
+    });
+    assert.equal(off.status, 200);
+    assert.equal(off.body.usuario.activo, false);
+
+    const loginInactivo = await reqJson('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ correo: 'estudiante6@example.test', contrasena: 'EstudioLab6!' }),
+    });
+    assert.equal(loginInactivo.status, 403);
+
+    // Reactivar estudiante6 (#12)
+    const on = await reqJson('/api/usuarios/12/estado', {
+      method: 'PATCH',
+      headers: auth,
+      body: JSON.stringify({ activo: true }),
+    });
+    assert.equal(on.status, 200);
+    assert.equal(on.body.usuario.activo, true);
+  });
+
   it('POST /api/auth/logout responde 200', async () => {
     const res = await reqJson('/api/auth/logout', {
       method: 'POST',
