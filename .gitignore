@@ -11,8 +11,10 @@ build/
 coverage/
 *.tsbuildinfo
 
-# Logs y temporales
+# Logs y temporales (se permiten logs de evidencia en carpetas evidencias/ y raw/)
 *.log
+!**/evidencias/**/*.log
+!**/raw/**/*.log
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*

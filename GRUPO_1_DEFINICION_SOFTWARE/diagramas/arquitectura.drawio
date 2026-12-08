@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T17:45:00.000Z" agent="SGA-C1" version="24.7.17">
+  <diagram id="sga-arquitectura-v01" name="Arquitectura SGA v0.1 (IAM)">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="zone1" value="Zona No Confiable (Cliente / Laboratorio Local)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;dashed=1;verticalAlign=top;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="40" width="960" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="spa" value="SPA Navegador (Offline)&#xa;public/index.html · css/ · js/" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#18181b;fontSize=12;" vertex="1" parent="zone1">
+          <mxGeometry x="80" y="45" width="320" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="tools" value="Herramientas de Auditoria (C2 / C4)&#xa;Hydra · Burp Suite · OWASP ZAP · curl" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#b91c1c;fontSize=12;" vertex="1" parent="zone1">
+          <mxGeometry x="540" y="45" width="340" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="zone2" value="Frontera 1 — Servidor SGA v0.1 (Node.js + Express · 127.0.0.1:3000)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;verticalAlign=top;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="220" width="960" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="mw" value="Middlewares IAM&#xa;autenticacion.js (Bearer JWT)&#xa;autorizacion.js (RBAC + Propiedad · v0.1 permisivo)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1d4ed8;fontSize=12;" vertex="1" parent="zone2">
+          <mxGeometry x="40" y="50" width="280" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="routes" value="Rutas REST (/api/*)&#xa;auth · materias · notas · matriculas · usuarios · auditoria" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1d4ed8;fontSize=12;" vertex="1" parent="zone2">
+          <mxGeometry x="350" y="50" width="280" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="authmod" value="Modulos IAM (src/auth/)&#xa;password.js (T1-C01) · totp.js (T1-C02)&#xa;tokens.js (T1-C03) · sesiones.js (T1-C04)&#xa;bloqueo.js (T1-C05)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;fontSize=12;" vertex="1" parent="zone2">
+          <mxGeometry x="660" y="50" width="260" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="zone3" value="Frontera 2 — Persistencia PostgreSQL 16 (sga_iam_lab · 127.0.0.1:5433)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#047857;verticalAlign=top;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="60" y="510" width="960" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="Tablas Relacionales (SQL Parametrizado)&#xa;usuarios · materias · matriculas · notas · sesiones · intentos_login · auditoria_iam" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#047857;fontSize=12;" vertex="1" parent="zone3">
+          <mxGeometry x="170" y="40" width="620" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="spa" target="mw" style="endArrow=classic;html=1;strokeColor=#18181b;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="tools" target="routes" style="endArrow=classic;html=1;dashed=1;strokeColor=#b91c1c;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="mw" target="routes" style="endArrow=classic;html=1;strokeColor=#1d4ed8;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="routes" target="authmod" style="endArrow=classic;html=1;strokeColor=#b45309;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="routes" target="db" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="authmod" target="db" style="endArrow=classic;html=1;strokeColor=#047857;strokeWidth=1.5;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
