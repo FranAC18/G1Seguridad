@@ -14,7 +14,7 @@ router.get('/', async (_req, res, next) => {
     const resDb = await query(
       `SELECT n.id, n.matricula_id, n.estudiante_id, u_est.nombre_completo AS estudiante,
               n.docente_id, u_doc.nombre_completo AS docente,
-              m.codigo AS materia_codigo, m.nombre AS materia_nombre,
+              m.id AS materia_id, m.codigo AS materia_codigo, m.nombre AS materia_nombre,
               n.parcial_1, n.parcial_2, n.nota_final, n.observacion, n.actualizado_en
        FROM notas n
        JOIN matriculas mat ON mat.id = n.matricula_id
@@ -40,7 +40,7 @@ router.get('/:id', verificarPropiedadRecurso('notas'), async (req, res, next) =>
     const resDb = await query(
       `SELECT n.id, n.matricula_id, n.estudiante_id, u_est.nombre_completo AS estudiante,
               n.docente_id, u_doc.nombre_completo AS docente,
-              m.codigo AS materia_codigo, m.nombre AS materia_nombre,
+              m.id AS materia_id, m.codigo AS materia_codigo, m.nombre AS materia_nombre,
               n.parcial_1, n.parcial_2, n.nota_final, n.observacion, n.actualizado_en
        FROM notas n
        JOIN matriculas mat ON mat.id = n.matricula_id

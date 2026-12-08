@@ -3,112 +3,642 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SGA — Sistema de Gestión Académica (v0.1 Lab IAM)</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <title>SGA · Laboratorio IAM</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/widgets.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-brand">
-      <strong>SGA v0.1</strong>
-      <span class="badge">Laboratorio IAM · Grupo 1</span>
-    </div>
-    <div id="user-bar" class="topbar-user hidden">
-      <span id="user-info"></span>
-      <span id="user-role" class="badge badge-role"></span>
-      <button id="btn-logout" class="btn btn-secondary" type="button">Cerrar sesión</button>
-    </div>
-  </header>
+  <!-- Sprite unico de iconos vectoriales (cero duplicacion, cero emojis, 100% offline) -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="ico-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </symbol>
+    <symbol id="ico-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+    </symbol>
+    <symbol id="ico-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/>
+    </symbol>
+    <symbol id="ico-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+    </symbol>
+    <symbol id="ico-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+    </symbol>
+    <symbol id="ico-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+      <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+    </symbol>
+    <symbol id="ico-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+    </symbol>
+    <symbol id="ico-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="ico-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+      <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><path d="M1 1l22 22"/>
+    </symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+    </symbol>
+    <symbol id="ico-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+    </symbol>
+    <symbol id="ico-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </symbol>
+    <symbol id="ico-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+      <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+    </symbol>
+    <symbol id="ico-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6h18"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
+    </symbol>
+    <symbol id="ico-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+    </symbol>
+    <symbol id="ico-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>
+    </symbol>
+    <symbol id="ico-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6L6 18M6 6l12 12"/>
+    </symbol>
+    <symbol id="ico-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12h18M3 6h18M3 18h18"/>
+    </symbol>
+    <symbol id="ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6"/>
+    </symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M13 5l7 7-7 7"/>
+    </symbol>
+  </svg>
 
-  <main class="container">
-    <div id="alert-box" class="alert hidden" role="status" aria-live="polite"></div>
+  <!-- ==================== LOGIN ==================== -->
+  <main id="login-view" class="auth-shell">
+    <section class="auth-card">
+      <header class="auth-head">
+        <div class="brand-badge">
+          <svg class="ico" aria-hidden="true"><use href="#ico-shield"/></svg>
+        </div>
+        <h1>SGA · Lab IAM</h1>
+        <p class="muted">Sistema de Gestión Académica · v0.1</p>
+      </header>
 
-    <section id="login-view" class="card card-narrow">
-      <h1>Iniciar sesión</h1>
-      <p class="muted">Entorno local aislado con cuentas ficticias (<code>@example.test</code>).</p>
-      <form id="login-form" class="form-grid">
-        <label>
-          Correo institucional (ficticio)
-          <input id="login-correo" name="correo" type="email" required placeholder="estudiante1@example.test" autocomplete="username" />
-        </label>
-        <label>
-          Contraseña
-          <input id="login-contrasena" name="contrasena" type="password" required placeholder="••••••••" autocomplete="current-password" />
-        </label>
-        <button class="btn btn-primary" type="submit">Ingresar</button>
+      <div id="login-error" class="inline-alert hidden" role="alert"></div>
+
+      <form id="login-form" class="form-stack">
+        <div class="field">
+          <label for="login-correo">Correo</label>
+          <input id="login-correo" name="correo" type="email" required placeholder="usuario@example.test" autocomplete="username" />
+        </div>
+
+        <div class="field">
+          <label for="login-contrasena">Contraseña</label>
+          <div class="input-icon-wrap">
+            <input id="login-contrasena" name="contrasena" type="password" required placeholder="••••••••" autocomplete="current-password" />
+            <button id="btn-toggle-pwd" class="icon-btn icon-btn-ghost" type="button" aria-label="Mostrar contraseña" title="Mostrar contraseña">
+              <svg id="ico-pwd-state" class="ico ico-sm" aria-hidden="true"><use href="#ico-eye"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">
+          <span>Ingresar</span>
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-arrow"/></svg>
+        </button>
       </form>
-    </section>
 
-    <section id="app-view" class="hidden">
-      <div class="grid-two">
-        <article class="card">
-          <h2>Sesión actual</h2>
-          <dl class="kv-list">
-            <dt>Usuario</dt><dd id="perfil-nombre">—</dd>
-            <dt>Correo</dt><dd id="perfil-correo">—</dd>
-            <dt>Rol</dt><dd id="perfil-rol">—</dd>
-            <dt>Sesiones activas en BD</dt><dd id="perfil-sesiones">—</dd>
-            <dt>TOTP habilitado</dt><dd id="perfil-totp">—</dd>
-          </dl>
-          <button id="btn-refrescar-perfil" class="btn btn-secondary" type="button">Actualizar perfil</button>
-        </article>
-
-        <article class="card">
-          <h2>Consultar / editar nota por ID</h2>
-          <form id="buscar-nota-form" class="inline-form">
-            <input id="buscar-nota-id" type="number" min="1" value="1" required aria-label="ID de nota" />
-            <button class="btn btn-primary" type="submit">Consultar ID</button>
-          </form>
-          <form id="editar-nota-form" class="form-grid hidden">
-            <input id="edit-nota-id" type="hidden" />
-            <p class="muted">Editando nota #<strong id="edit-nota-label"></strong> (<span id="edit-nota-est"></span>)</p>
-            <div class="grid-two-compact">
-              <label>
-                Parcial 1
-                <input id="edit-p1" type="number" step="0.01" min="0" max="10" required />
-              </label>
-              <label>
-                Parcial 2
-                <input id="edit-p2" type="number" step="0.01" min="0" max="10" required />
-              </label>
-            </div>
-            <label>
-              Observación
-              <input id="edit-obs" type="text" maxlength="255" />
-            </label>
-            <div class="actions-row">
-              <button class="btn btn-primary" type="submit">Guardar cambios</button>
-              <button id="btn-eliminar-nota" class="btn btn-danger" type="button">Eliminar nota</button>
-            </div>
-          </form>
-        </article>
+      <div class="quick-bar">
+        <span class="muted">Lab</span>
+        <div class="quick-chips">
+          <button type="button" class="chip-btn" data-fill-email="admin1@example.test" data-fill-pass="AdminLab2026!">Admin</button>
+          <button type="button" class="chip-btn" data-fill-email="docente1@example.test" data-fill-pass="DocenteLab1!">Docente</button>
+          <button type="button" class="chip-btn" data-fill-email="estudiante1@example.test" data-fill-pass="Estudiante123">Estudiante</button>
+        </div>
       </div>
-
-      <article class="card">
-        <div class="card-header">
-          <h2>Calificaciones registradas</h2>
-          <button id="btn-recargar-notas" class="btn btn-secondary" type="button">Recargar tabla</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Materia</th>
-                <th>Estudiante</th>
-                <th>Docente</th>
-                <th>P1</th>
-                <th>P2</th>
-                <th>Final</th>
-                <th>Observación</th>
-              </tr>
-            </thead>
-            <tbody id="notas-tbody"></tbody>
-          </table>
-        </div>
-      </article>
     </section>
   </main>
 
-  <script src="/app.js"></script>
+  <!-- ==================== APP SHELL ==================== -->
+  <div id="app-view" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar" aria-label="Menú principal">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <div class="brand-badge brand-badge-sm">
+            <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-shield"/></svg>
+          </div>
+          <div class="sidebar-brand-text">
+            <strong>SGA</strong>
+            <span>v0.1 · IAM</span>
+          </div>
+        </div>
+        <button id="btn-collapse-sidebar" class="icon-btn icon-btn-ghost collapse-btn desktop-only" type="button" aria-label="Contraer menú" title="Contraer o expandir menú">
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-chevron"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" type="button" data-view="resumen" title="Reportes generales">
+          <svg class="ico" aria-hidden="true"><use href="#ico-grid"/></svg>
+          <span class="nav-label">Reportes</span>
+        </button>
+        <button class="nav-item" type="button" data-view="cursos" title="Notas por curso">
+          <svg class="ico" aria-hidden="true"><use href="#ico-layers"/></svg>
+          <span class="nav-label">Por curso</span>
+        </button>
+        <button class="nav-item" type="button" data-view="notas" title="Calificaciones">
+          <svg class="ico" aria-hidden="true"><use href="#ico-file"/></svg>
+          <span class="nav-label">Calificaciones</span>
+        </button>
+        <button class="nav-item" type="button" data-view="usuarios" title="Estudiantes y docentes">
+          <svg class="ico" aria-hidden="true"><use href="#ico-users"/></svg>
+          <span class="nav-label">Personas</span>
+        </button>
+        <button class="nav-item" type="button" data-view="matriculas" title="Matrículas">
+          <svg class="ico" aria-hidden="true"><use href="#ico-book"/></svg>
+          <span class="nav-label">Matrículas</span>
+        </button>
+        <button class="nav-item" type="button" data-view="perfil" title="Mi perfil">
+          <svg class="ico" aria-hidden="true"><use href="#ico-user"/></svg>
+          <span class="nav-label">Mi perfil</span>
+        </button>
+        <button class="nav-item" type="button" data-view="auditoria" title="Auditoría IAM">
+          <svg class="ico" aria-hidden="true"><use href="#ico-shield"/></svg>
+          <span class="nav-label">Auditoría</span>
+        </button>
+      </nav>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btn-menu-mobile" class="icon-btn mobile-only" type="button" aria-label="Abrir menú" title="Menú">
+            <svg class="ico" aria-hidden="true"><use href="#ico-menu"/></svg>
+          </button>
+          <h1 id="page-title" class="page-title">Reportes</h1>
+        </div>
+
+        <div class="topbar-right">
+          <button id="btn-open-perfil" class="user-pill user-pill-btn" type="button" title="Abrir mi perfil">
+            <div id="user-avatar" class="avatar" aria-hidden="true">U</div>
+            <div class="user-pill-info">
+              <strong id="user-name">-</strong>
+              <span id="user-email">-</span>
+            </div>
+            <span id="user-role-badge" class="badge badge-neutral">-</span>
+          </button>
+          <button id="btn-logout" class="icon-btn" type="button" aria-label="Cerrar sesión" title="Cerrar sesión">
+            <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-logout"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- REPORTES GENERALES -->
+        <section id="view-resumen" class="view-section">
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Calificaciones</span>
+              <strong id="kpi-notas" class="kpi-value">-</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Promedio general</span>
+              <strong id="kpi-promedio" class="kpi-value">-</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Aprobación (≥ 7)</span>
+              <strong id="kpi-aprobacion" class="kpi-value">-</strong>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Cuentas activas</span>
+              <strong id="kpi-activos" class="kpi-value">-</strong>
+            </article>
+          </div>
+
+          <div class="split-grid">
+            <article class="card">
+              <div class="card-head">
+                <h2>Promedio por curso</h2>
+                <button id="btn-refrescar-reportes" class="icon-btn icon-btn-ghost" type="button" aria-label="Actualizar reportes" title="Actualizar">
+                  <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-refresh"/></svg>
+                </button>
+              </div>
+              <div id="reporte-cursos" class="bar-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2>Cuentas activas por rol</h2>
+              </div>
+              <div id="reporte-roles" class="bar-list"></div>
+
+              <div class="card-head section-gap-top">
+                <h2>Inspector API</h2>
+                <span id="inspector-status" class="badge badge-neutral">HTTP</span>
+              </div>
+              <form id="inspector-form" class="inline-bar">
+                <select id="inspector-recurso" aria-label="Recurso">
+                  <option value="notas">/api/notas/:id</option>
+                  <option value="matriculas">/api/matriculas/:id</option>
+                  <option value="usuarios">/api/usuarios/:id</option>
+                  <option value="materias">/api/materias/:id</option>
+                </select>
+                <input id="inspector-id" type="number" min="1" value="2" required aria-label="Identificador" />
+                <button class="icon-btn icon-btn-primary" type="submit" aria-label="Consultar" title="Consultar">
+                  <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-arrow"/></svg>
+                </button>
+              </form>
+              <pre id="inspector-output" class="code-box">{}</pre>
+            </article>
+          </div>
+        </section>
+
+        <!-- POR CURSO -->
+        <section id="view-cursos" class="view-section hidden">
+          <div class="toolbar">
+            <span class="muted">Selecciona un curso para editar notas de sus estudiantes en línea</span>
+            <div class="toolbar-actions">
+              <button id="btn-recargar-cursos" class="icon-btn" type="button" aria-label="Recargar cursos" title="Recargar">
+                <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-refresh"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="cursos-grid" class="course-grid"></div>
+          <div id="cursos-paginacion" class="pager hidden"></div>
+
+          <article id="curso-detalle-card" class="card hidden">
+            <div class="card-head">
+              <div>
+                <h2 id="curso-detalle-titulo">-</h2>
+                <p id="curso-detalle-docente" class="muted">-</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Estudiante</th>
+                    <th class="num">P1</th>
+                    <th class="num">P2</th>
+                    <th class="num">Final</th>
+                    <th>Observación</th>
+                    <th class="num"><span class="sr-only">Acciones</span></th>
+                  </tr>
+                </thead>
+                <tbody id="curso-notas-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- CALIFICACIONES (FILTROS POR CURSO, ESTUDIANTE Y DOCENTE + EDICION EN LINEA) -->
+        <section id="view-notas" class="view-section hidden">
+          <div class="toolbar">
+            <div class="filter-selects">
+              <div class="search-field">
+                <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-search"/></svg>
+                <input id="filtro-notas" type="search" placeholder="Buscar..." aria-label="Buscar calificaciones" />
+              </div>
+              <select id="filtro-nota-curso" aria-label="Filtrar por curso"></select>
+              <select id="filtro-nota-estudiante" aria-label="Filtrar por estudiante"></select>
+              <select id="filtro-nota-docente" aria-label="Filtrar por docente"></select>
+            </div>
+            <div class="toolbar-actions">
+              <button id="btn-recargar-notas" class="icon-btn" type="button" aria-label="Recargar calificaciones" title="Recargar">
+                <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-refresh"/></svg>
+              </button>
+              <button id="btn-nueva-nota" class="icon-btn icon-btn-primary" type="button" aria-label="Nueva calificación" title="Nueva calificación">
+                <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-plus"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Curso</th>
+                    <th>Estudiante</th>
+                    <th>Docente</th>
+                    <th class="num">P1</th>
+                    <th class="num">P2</th>
+                    <th class="num">Final</th>
+                    <th>Observación</th>
+                    <th class="num"><span class="sr-only">Acciones</span></th>
+                  </tr>
+                </thead>
+                <tbody id="notas-tbody"></tbody>
+              </table>
+            </div>
+            <div id="notas-paginacion" class="pager hidden"></div>
+          </article>
+        </section>
+
+        <!-- PERSONAS (ESTUDIANTES / DOCENTES / ADMINS + INTERRUPTOR ACTIVO/INACTIVO) -->
+        <section id="view-usuarios" class="view-section hidden">
+          <div class="toolbar">
+            <div class="segmented" role="tablist" aria-label="Filtrar por rol">
+              <button type="button" class="seg-btn active" data-role-filter="">Todos</button>
+              <button type="button" class="seg-btn" data-role-filter="estudiante">Estudiantes</button>
+              <button type="button" class="seg-btn" data-role-filter="docente">Docentes</button>
+              <button type="button" class="seg-btn" data-role-filter="administrador">Admins</button>
+            </div>
+            <div class="toolbar-actions">
+              <div class="search-field">
+                <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-search"/></svg>
+                <input id="filtro-usuarios" type="search" placeholder="Buscar..." aria-label="Buscar personas" />
+              </div>
+              <button id="btn-recargar-usuarios" class="icon-btn" type="button" aria-label="Recargar personas" title="Recargar">
+                <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-refresh"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>TOTP</th>
+                    <th>Estado</th>
+                    <th class="num"><span class="sr-only">Ficha</span></th>
+                  </tr>
+                </thead>
+                <tbody id="usuarios-tbody"></tbody>
+              </table>
+            </div>
+            <div id="usuarios-paginacion" class="pager hidden"></div>
+          </article>
+        </section>
+
+        <!-- MATRICULAS -->
+        <section id="view-matriculas" class="view-section hidden">
+          <div class="toolbar">
+            <div class="search-field">
+              <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-search"/></svg>
+              <input id="filtro-matriculas" type="search" placeholder="Buscar..." aria-label="Buscar matrículas" />
+            </div>
+            <div class="toolbar-actions">
+              <button id="btn-recargar-matriculas" class="icon-btn" type="button" aria-label="Recargar matrículas" title="Recargar">
+                <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-refresh"/></svg>
+              </button>
+              <button id="btn-nueva-matricula" class="icon-btn icon-btn-primary" type="button" aria-label="Nueva matrícula" title="Nueva matrícula">
+                <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-plus"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Estudiante</th>
+                    <th>Curso</th>
+                    <th>Periodo</th>
+                    <th>Estado</th>
+                    <th class="num"><span class="sr-only">Acciones</span></th>
+                  </tr>
+                </thead>
+                <tbody id="matriculas-tbody"></tbody>
+              </table>
+            </div>
+            <div id="matriculas-paginacion" class="pager hidden"></div>
+          </article>
+        </section>
+
+        <!-- MI PERFIL (DATOS INDIVIDUALES) -->
+        <section id="view-perfil" class="view-section hidden">
+          <div class="split-grid">
+            <article class="card">
+              <div class="profile-header">
+                <div id="mi-perfil-avatar" class="avatar avatar-lg" aria-hidden="true">U</div>
+                <div>
+                  <h2 id="mi-perfil-nombre" class="profile-title">-</h2>
+                  <p id="mi-perfil-correo" class="muted">-</p>
+                  <div class="profile-badges">
+                    <span id="mi-perfil-rol" class="badge badge-neutral">-</span>
+                  </div>
+                </div>
+              </div>
+
+              <form id="form-mi-perfil" class="field">
+                <label for="mi-perfil-input-nombre">Nombre visible</label>
+                <div class="inline-edit-form">
+                  <input id="mi-perfil-input-nombre" type="text" minlength="3" maxlength="120" required />
+                  <button class="icon-btn icon-btn-primary" type="submit" aria-label="Guardar nombre" title="Guardar nombre">
+                    <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-check"/></svg>
+                  </button>
+                </div>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2>Sesión e identidad</h2>
+                <div class="head-actions">
+                  <button id="btn-copiar-token" class="icon-btn" type="button" aria-label="Copiar Bearer token" title="Copiar Bearer token">
+                    <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-copy"/></svg>
+                  </button>
+                  <button id="btn-probar-refresh" class="icon-btn" type="button" aria-label="Renovar token" title="Probar /api/auth/refresh">
+                    <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-refresh"/></svg>
+                  </button>
+                </div>
+              </div>
+              <dl class="kv-list">
+                <div class="kv-row"><dt>ID</dt><dd id="perfil-id">-</dd></div>
+                <div class="kv-row"><dt>Sesiones activas</dt><dd id="perfil-sesiones">-</dd></div>
+                <div class="kv-row"><dt>TOTP</dt><dd id="perfil-totp">-</dd></div>
+                <div class="kv-row"><dt>JTI</dt><dd><code id="perfil-jti">-</code></dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Actividad académica personal</h2>
+                <p id="mi-perfil-sub" class="muted">-</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Curso</th>
+                    <th>Estudiante</th>
+                    <th class="num">P1</th>
+                    <th class="num">P2</th>
+                    <th class="num">Final</th>
+                  </tr>
+                </thead>
+                <tbody id="mi-perfil-notas-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- AUDITORIA -->
+        <section id="view-auditoria" class="view-section hidden">
+          <div class="toolbar">
+            <span class="muted"><code>GET /api/auditoria</code></span>
+            <div class="toolbar-actions">
+              <button id="btn-recargar-auditoria" class="icon-btn" type="button" aria-label="Recargar auditoría" title="Recargar">
+                <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-refresh"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Evento</th>
+                    <th>Recurso</th>
+                    <th>Resultado</th>
+                    <th>IP</th>
+                    <th>Detalle</th>
+                    <th>Fecha</th>
+                  </tr>
+                </thead>
+                <tbody id="auditoria-tbody"></tbody>
+              </table>
+            </div>
+            <div id="auditoria-paginacion" class="pager hidden"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL NOTA -->
+  <div id="modal-nota" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-nota-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-nota-title">Calificación</h2>
+        <button class="icon-btn icon-btn-ghost" type="button" data-close-modal="modal-nota" aria-label="Cerrar">
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+      <form id="form-nota" class="form-stack">
+        <input id="nota-mode" type="hidden" value="edit" />
+        <input id="nota-id" type="hidden" />
+        <div id="nota-matricula-wrap" class="field hidden">
+          <label for="nota-matricula-id">Matrícula disponible</label>
+          <select id="nota-matricula-id"></select>
+        </div>
+        <p id="nota-contexto" class="muted"></p>
+        <div class="two-cols">
+          <div class="field">
+            <label for="nota-p1">Parcial 1</label>
+            <input id="nota-p1" type="number" step="0.01" min="0" max="10" required />
+          </div>
+          <div class="field">
+            <label for="nota-p2">Parcial 2</label>
+            <input id="nota-p2" type="number" step="0.01" min="0" max="10" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="nota-obs">Observación</label>
+          <input id="nota-obs" type="text" maxlength="255" />
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-secondary" type="button" data-close-modal="modal-nota">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL MATRICULA -->
+  <div id="modal-matricula" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-matricula-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-matricula-title">Nueva matrícula</h2>
+        <button class="icon-btn icon-btn-ghost" type="button" data-close-modal="modal-matricula" aria-label="Cerrar">
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+      <form id="form-matricula" class="form-stack">
+        <div class="field">
+          <label for="mat-estudiante-id">Estudiante</label>
+          <select id="mat-estudiante-id" required></select>
+        </div>
+        <div class="field">
+          <label for="mat-materia-id">Curso</label>
+          <select id="mat-materia-id" required></select>
+        </div>
+        <div class="field">
+          <label for="mat-periodo">Periodo</label>
+          <input id="mat-periodo" type="text" value="2026-2S" required />
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-secondary" type="button" data-close-modal="modal-matricula">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Crear</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL FICHA INDIVIDUAL (ESTUDIANTE / DOCENTE) -->
+  <div id="modal-ficha" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ficha-nombre">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <h2>Ficha individual</h2>
+        <button class="icon-btn icon-btn-ghost" type="button" data-close-modal="modal-ficha" aria-label="Cerrar">
+          <svg class="ico ico-sm" aria-hidden="true"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+      <div class="profile-header">
+        <div id="ficha-avatar" class="avatar avatar-lg" aria-hidden="true">U</div>
+        <div>
+          <h3 id="ficha-nombre" class="profile-title">-</h3>
+          <p id="ficha-correo" class="muted">-</p>
+          <div class="head-actions profile-badges">
+            <span id="ficha-rol" class="badge badge-neutral">-</span>
+            <span id="ficha-estado" class="badge badge-neutral">-</span>
+          </div>
+        </div>
+      </div>
+      <p id="ficha-resumen" class="muted section-gap-bottom">-</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Curso</th>
+              <th>Contraparte</th>
+              <th class="num">P1</th>
+              <th class="num">P2</th>
+              <th class="num">Final</th>
+            </tr>
+          </thead>
+          <tbody id="ficha-notas-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/js/app.js"></script>
 </body>
 </html>

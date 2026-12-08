@@ -1,0 +1,61 @@
+/* Tokens de diseno — SGA v0.1 (estilo minimalista, tema claro, sin valores sueltos) */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-subtle: #f4f4f5;
+  --surface-hover: #f1f5f9;
+
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+
+  --ink: #09090b;
+  --ink-secondary: #3f3f46;
+  --muted: #71717a;
+
+  --accent: #18181b;
+  --accent-hover: #27272a;
+  --accent-soft: #f4f4f5;
+  --focus-ring: rgba(24, 24, 27, 0.14);
+
+  --ok-bg: #ecfdf5;
+  --ok-ink: #047857;
+  --warn-bg: #fffbeb;
+  --warn-ink: #b45309;
+  --err-bg: #fef2f2;
+  --err-ink: #b91c1c;
+
+  --role-admin-bg: #eef2ff;
+  --role-admin-ink: #3730a3;
+  --role-docente-bg: #f0f9ff;
+  --role-docente-ink: #0369a1;
+  --role-est-bg: #ecfdf5;
+  --role-est-ink: #047857;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-sm: 0 4px 16px rgba(9, 9, 11, 0.06);
+  --shadow-md: 0 16px 40px rgba(9, 9, 11, 0.12);
+
+  --dur-fast: 140ms;
+  --dur-med: 200ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --sidebar-w: 224px;
+  --sidebar-collapsed-w: 68px;
+  --z-topbar: 10;
+  --z-sidebar: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+}

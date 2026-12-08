@@ -30,8 +30,12 @@
 | `GET` | `/api/matriculas/:id` | Bearer | Consultar matrícula por ID | `ATA-02` (IDOR) |
 | `POST` | `/api/matriculas` | Bearer | Crear matrícula | CRUD + `T1-C06` |
 | `DELETE` | `/api/matriculas/:id` | Bearer | Eliminar matrícula | CRUD + `T1-C06` |
+| `GET` | `/api/materias` | Bearer | Listar cursos/materias con promedio y docente | Reportes y vista por curso |
+| `GET` | `/api/materias/:id` | Bearer | Detalle de materia con estudiantes y notas del curso | Edición de notas por curso |
 | `GET` | `/api/usuarios` | Bearer | Listar usuarios (sin `password_hash`) | `T1-C06` (solo admin) |
 | `GET` | `/api/usuarios/:id` | Bearer | Consultar usuario por ID | `ATA-02` (IDOR) |
+| `PATCH` | `/api/usuarios/:id` | Bearer | Editar nombre del perfil individual | `ATA-02` (`T1-C06`) |
+| `PATCH` | `/api/usuarios/:id/estado` | Bearer | Activar/desactivar cuenta (`activo` booleano) | `T1-C06` (solo admin) |
 | `GET` | `/api/auditoria` | Bearer | Consultar eventos IAM | `T1-C06` (solo admin) |
 
 ## Pantallas SPA (`software/public/index.html`)

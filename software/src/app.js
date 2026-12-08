@@ -6,6 +6,7 @@ const morgan = require('morgan');
 const { query } = require('./config/db');
 
 const authRoutes = require('./routes/auth.routes');
+const materiasRoutes = require('./routes/materias.routes');
 const notasRoutes = require('./routes/notas.routes');
 const matriculasRoutes = require('./routes/matriculas.routes');
 const usuariosRoutes = require('./routes/usuarios.routes');
@@ -39,6 +40,7 @@ app.get('/api/health', async (_req, res) => {
 
 // Rutas REST del SGA
 app.use('/api/auth', authRoutes);
+app.use('/api/materias', materiasRoutes);
 app.use('/api/notas', notasRoutes);
 app.use('/api/matriculas', matriculasRoutes);
 app.use('/api/usuarios', usuariosRoutes);
