@@ -9,8 +9,12 @@ Repositorio oficial del **Grupo 1 del curso** (10 integrantes, 6 células intern
 - **Normas de referencia:** ISO/IEC 27002:2022 · NIST SP 800-53 Rev. 5 · NCI-CGE grupo 410
 - **Coordinador / Enlace docente:** Jefferson (`C1`)
 - **Delegado de Integraciones (DIR):** Franklin (`C1`, `@FranAC18`) · **Suplente:** Omar (`C3`)
-- **Tag / SHA congelado vigente:** `v0.1-repo` *(línea base congelada para diagnóstico C2)*
+- **Tag / SHA congelado vigente:** `v0.1-repo` (`2c33c82`, línea base congelada para diagnóstico C2)
 - **Carpeta de recursos (Drive):** `Grupo1_IAM_Recursos` *(enlace definitivo al cerrar Gate 5)*
+
+> **¿Acabas de clonar el repo? Empieza aquí:**
+> 1. Revisa [**`ESTADO_PROYECTO.md`**](ESTADO_PROYECTO.md) para ver **qué ya está hecho**, **qué falta en tu célula (`C1`–`C6`)** y los **prompts listos para trabajar con tu IA**.
+> 2. Si abres el repo con una IA (Antigravity, Claude Code, Codex, Cursor o Copilot), seguirá automáticamente las reglas de [**`AGENTS.md`**](AGENTS.md) y [**`CLAUDE.md`**](CLAUDE.md).
 
 ---
 
