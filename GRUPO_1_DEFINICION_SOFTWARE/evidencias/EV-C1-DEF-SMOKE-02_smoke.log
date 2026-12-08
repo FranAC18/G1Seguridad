@@ -1,0 +1,45 @@
+=== EVIDENCIA C1 â€” VALIDACION LOCAL SGA v0.1 ===
+Fecha: 2026-12-08 17:44:58 -05:00
+URL: http://127.0.0.1:3000
+
+--- 1. Contenedores activos ---
+NAMES              STATUS                    PORTS
+sga_iam_app        Up 13 minutes (healthy)   127.0.0.1:3000->3000/tcp
+sga_iam_postgres   Up 51 minutes (healthy)   127.0.0.1:5433->5432/tcp
+
+--- 2. GET /api/health ---
+{"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
+
+--- 3. npm run smoke ---
+
+> sga-iam-laboratorio@0.1.0 smoke
+> node --test tests/smoke.test.js
+
+â–¶ Smoke test SGA v0.1 â€” Gate 1
+  âœ” GET /api/health responde 200 y confirma conexion a PostgreSQL (81.1708ms)
+  âœ” POST /api/auth/login autentica cuentas ficticias y devuelve token (81.9846ms)
+  âœ” GET /api/auth/perfil rechaza sin token y responde 200 con Bearer valido (12.5389ms)
+  âœ” CRUD completo de matriculas y notas funciona y limpia sus datos de prueba (49.6656ms)
+  âœ” GET /api/notas lista al menos 12 registros sembrados (6.9611ms)
+  âœ” GET /api/materias y PATCH /api/usuarios/:id/estado funcionan y restauran estado (30.7694ms)
+  âœ” POST /api/auth/logout responde 200 (3.0756ms)
+âœ” Smoke test SGA v0.1 â€” Gate 1 (280.143ms)
+â„¹ tests 7
+â„¹ suites 1
+â„¹ pass 7
+â„¹ fail 0
+â„¹ cancelled 0
+â„¹ skipped 0
+â„¹ todo 0
+â„¹ duration_ms 946.9488
+SMOKE_EXIT=0
+
+--- 4. Conteo de registros sembrados en PostgreSQL ---
+     tabla     | count
+---------------+-------
+ usuarios      |    12
+ materias      |    10
+ matriculas    |    12
+ notas         |    12
+ auditoria_iam |    10
+(5 rows)

@@ -1,6 +1,6 @@
 # Registro de Identidades Git — Grupo 1
 
-Completar antes de cerrar **Gate 0**. Verificación obligatoria (T-INT-04):
+Verificación obligatoria (T-INT-04):
 
 ```bash
 git log --format='%an <%ae>' | sort -u
@@ -8,18 +8,20 @@ git log --format='%an <%ae>' | sort -u
 
 Debe devolver **10 identidades distintas**, una por integrante, sin cuentas compartidas ni nombres genéricos (Regla R-06).
 
-| # | Integrante | Célula | Rol principal | Usuario GitHub | Correo de commit | Verificado |
+| # | Integrante | Célula | Rol principal | Usuario GitHub | Correo de commit | Estado en repo |
 |---|---|---|---|---|---|---|
-| 1 | Alex | C5 | QA documental / LaTeX | `@pendiente` | `pendiente` | [ ] |
-| 2 | Bryan | C5 / C6 | Responsable normativo / Compilatio | `@pendiente` | `pendiente` | [ ] |
-| 3 | Franklin Acero | C1 | Backend / DevOps / DIR | `@FranAC18` | `franklinacero18@hotmail.com` | [x] |
-| 4 | Jefferson | C1 | Coordinador / Auditor / Enlace docente | `@pendiente` | `pendiente` | [ ] |
-| 5 | Jordan | C4 / C6 | QA / Evidencias / Slides | `@pendiente` | `pendiente` | [ ] |
-| 6 | Jordy | C4 | Pentester de verificación | `@pendiente` | `pendiente` | [ ] |
-| 7 | Landa | C3 | Frontend / IAM UI | `@pendiente` | `pendiente` | [ ] |
-| 8 | Miguel | C2 | Responsable normativo / STRIDE | `@pendiente` | `pendiente` | [ ] |
-| 9 | Omar | C3 | Backend / Subdelegado Integraciones | `@pendiente` | `pendiente` | [ ] |
-| 10 | Patricio | C2 | Pentester de diagnóstico | `@pendiente` | `pendiente` | [ ] |
+| 1 | Alex | C5 | QA documental / LaTeX | `@Dalex08` | *(completar al primer commit)* | Colaborador activo (write) |
+| 2 | Bryan | C5 / C6 | Responsable normativo / Compilatio | `@pendiente` | *(pendiente)* | Pendiente invitación |
+| 3 | Franklin Acero | C1 | Backend / DevOps / DIR | `@FranAC18` | `franklinacero18@hotmail.com` | Admin verificado |
+| 4 | Jefferson Jordan | C1 | Coordinador / Auditor / Enlace docente | `@Jefferxx` | *(completar al aceptar)* | Invitado (write) |
+| 5 | Jordan | C4 / C6 | QA / Evidencias / Slides | `@pendiente` | *(pendiente)* | Pendiente invitación |
+| 6 | Jordy Caranqui | C4 | Pentester de verificación | `@JordyAC` | *(completar al aceptar)* | Invitado (write) |
+| 7 | Landa | C3 | Frontend / IAM UI | `@pendiente` | *(pendiente)* | Pendiente invitación |
+| 8 | Miguel | C2 | Responsable normativo / STRIDE | `@pendiente` | *(pendiente)* | Pendiente invitación |
+| 9 | Omar | C3 | Backend / Subdelegado Integraciones | `@pendiente` | *(pendiente)* | Pendiente invitación |
+| 10 | Patricio | C2 | Pentester de diagnóstico | `@Patoexe` | *(completar al aceptar)* | Invitado (write) |
+
+> **Invitación adicional registrada en GitHub:** `@Alava2003` (write, pendiente confirmar a qué integrante de la tabla anterior corresponde para actualizar su fila y `CODEOWNERS`).
 
 ## Configuración recomendada por integrante
 

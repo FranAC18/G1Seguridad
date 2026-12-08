@@ -9,7 +9,7 @@ Repositorio oficial del **Grupo 1 del curso** (10 integrantes, 6 células intern
 - **Normas de referencia:** ISO/IEC 27002:2022 · NIST SP 800-53 Rev. 5 · NCI-CGE grupo 410
 - **Coordinador / Enlace docente:** Jefferson (`C1`)
 - **Delegado de Integraciones (DIR):** Franklin (`C1`, `@FranAC18`) · **Suplente:** Omar (`C3`)
-- **Tag / SHA congelado vigente:** `v0.1-repo` *(se etiqueta al cerrar Gate 1)*
+- **Tag / SHA congelado vigente:** `v0.1-repo` *(línea base congelada para diagnóstico C2)*
 - **Carpeta de recursos (Drive):** `Grupo1_IAM_Recursos` *(enlace definitivo al cerrar Gate 5)*
 
 ---
@@ -210,8 +210,8 @@ Contrato completo en [`00_GOBIERNO/REGLAS_INTEGRACION.md`](00_GOBIERNO/REGLAS_IN
 
 | Gate | Hito / Tag | Responsables | Estado |
 |---|---|---|---|
-| Gate 0 | Repositorio operable y `main` protegida | DIR + Coordinador | En progreso (protección y CI activos; faltan usuarios de 9 integrantes y captura) |
-| Gate 1 | `v0.1-repo` — SGA ejecutable + superficie IAM | `C1` + DIR | En progreso (Docker + 6/6 smoke probados; falta validación cruzada y tag) |
+| Gate 0 | Repositorio operable y `main` protegida | DIR + Coordinador | Cerrado (protección, CI, etiquetas e hitos activos; actualizar usuarios al aceptar invitaciones) |
+| Gate 1 | `v0.1-repo` — SGA ejecutable + superficie IAM | `C1` + DIR | **Cerrado (`v0.1-repo`)** — Docker, 7/7 smoke, diagramas PNG/.drawio y evidencias SHA256 |
 | Gate 2 | `v0.2-diagnostico` — STRIDE + `ATA-01..06` + `INS-01` | `C2` + Coordinador | Pendiente |
 | Gate 3 | `v0.3-endurecimiento` — Controles `T1-C01..C06` | `C3` + Subdelegado | Pendiente |
 | Gate 4 | `v0.4-verificacion` — Verificación antes/después | `C4` + Coordinador | Pendiente |
