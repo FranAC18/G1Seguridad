@@ -1,0 +1,7 @@
+control,descripcion,iso_27002_2022,nist_800_53_r5,nci_cge,ataque_inspeccion,archivo_linea_v0_1,evidencia_antes,commit_sha,archivo_linea_v0_3,evidencia_despues,veredicto
+T1-C01,Hash lento de contrasenas (Argon2id o bcrypt),5.17,IA-5(1),410-13 num. 3,INS-01;ATA-06,software/src/auth/password.js:14-21,,,,,
+T1-C02,Doble factor TOTP (RFC 6238),8.5,IA-2(1);IA-2(2),410-13 num. 3,ATA-04,software/src/auth/totp.js:13-19,,,,,
+T1-C03,Access corto + refresh rotativo + revocacion,8.5,AC-12;SC-23,410-13 num. 12,ATA-03,software/src/auth/tokens.js:18-49,,,,,
+T1-C04,Sesion unica por usuario,5.15,AC-10,410-13 num. 2,ATA-05,software/src/auth/sesiones.js:15-22,,,,,
+T1-C05,Bloqueo temporal tras intentos fallidos,8.5,AC-7,410-13 num. 3,ATA-01;ATA-06,software/src/auth/bloqueo.js:15-17,,,,,
+T1-C06,Roles y autorizacion por objeto (anti-IDOR),5.15;5.18;8.3,AC-3;AC-6,410-13 num. 3-4; 410-08 num. 5,ATA-02,software/src/middleware/autorizacion.js:13-25,,,,,
