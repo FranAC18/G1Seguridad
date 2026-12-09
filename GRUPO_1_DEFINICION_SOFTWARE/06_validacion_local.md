@@ -12,7 +12,7 @@ Objetivo: comprobar que el SGA v0.1 se levanta desde clon limpio siguiendo `05_e
 - [x] `npm run smoke` pasa **7/7 pruebas (`0 failed`)**: health, login admin/estudiante, perfil con/sin token, CRUD completo de matrículas y notas, listado ≥ 12 notas, materias y cambio de estado activo/inactivo con bloqueo `403` en login, logout
 - [x] Verificación visual en navegador a escritorio (`1280×800`) y móvil (`375×812`) con `0` errores de consola (login, reportes generales, notas por curso, filtros por estudiante/docente, interruptor activo/inactivo, ficha individual, Mi Perfil, paginación y cierre de sesión)
 - [x] `.\iniciar.ps1 -Reset` verificado para restauración instantánea entre ataques
-- [ ] Confirmación cruzada en máquina de un integrante externo a C1 (ej. Patricio u Omar al clonar `v0.1-repo`)
+- [x] Confirmación cruzada en máquina de un integrante externo a C1 (Jordan, C4; ver registro abajo; `npm run smoke` no se ejecutó en esa máquina)
 
 ## Registro de ejecución
 
@@ -23,4 +23,4 @@ Objetivo: comprobar que el SGA v0.1 se levanta desde clon limpio siguiendo `05_e
 | Tiempo total desde cero con Docker | 36 s (objetivo ≤ 15 min) |
 | Tag objetivo | `v0.1-repo` |
 | Evidencias adjuntas | [`evidencias/EV-C1-DEF-SMOKE-01.png`](evidencias/EV-C1-DEF-SMOKE-01.png) · [`evidencias/EV-C1-DEF-SMOKE-02_smoke.log`](evidencias/EV-C1-DEF-SMOKE-02_smoke.log) |
-| Validación cruzada externa a C1 | *(Firmar al clonar `v0.1-repo` antes de iniciar Gate 2)* |
+| Validación cruzada externa a C1 | Jordan (`@Alava2003`, C4), 2026-12-08, Ubuntu 26.04 con Docker 29.1.3 y Compose 2.40.3. Clon de `main` en `6af31a8` (difiere de `v0.1-repo` / `2c33c82` solo en `README.md`, `AGENTS.md`, `CLAUDE.md` y `ESTADO_PROYECTO.md`). Con `bash iniciar.sh` levantó PostgreSQL y el SGA; `GET /api/health` devolvió `200` con `"bd":"conectada"`, la portada `200` y el login de `estudiante1@example.test` `200`. **No se ejecutó `npm run smoke`**: la imagen Docker no incluye `tests/` y esa máquina no tiene Node. |
