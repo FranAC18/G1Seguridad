@@ -1,0 +1,15 @@
+EV-C3-ENDURE-F0-03_entorno.log
+Fecha: 2026-12-09T11:30:43-05:00
+
+$ node -v; npm -v
+v24.22.1
+11.19.1
+
+$ docker version --format 'client={{.Client.Version}} server={{.Server.Version}} os={{.Server.Os}}'
+client=29.4.1 server=29.4.1 os=linux
+
+$ docker compose --env-file .env -f software/docker-compose.yml config --quiet
+exit=0
+
+$ docker compose ... up -d postgres; docker inspect health
+sga_iam_postgres Up 3 minutes (healthy)

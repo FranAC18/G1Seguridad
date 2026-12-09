@@ -3,7 +3,7 @@
 - **Integrantes:** Omar (backend, subdelegado de integraciones) y Landa (frontend, dueña de CTL-T1-C02).
 - **Misión:** implementar los seis controles mínimos del Tema 1 (`T1-C01..C06`) en `software/`, con un commit atribuido por control, pruebas y evidencia, sin romper el SGA.
 - **Plan marco:** [`01_plan_controles.md`](01_plan_controles.md) (copia operativa de `PlanGeneralGrupo3.txt`, fases F0–F6).
-- **Estado:** F0 en ejecución (2026-12-09). Gate 2 abierto: se desarrolla en ramas, no se fusiona todavía.
+- **Estado:** F0 en ejecución (2026-12-09). Entorno local verde: `npm run smoke` 7/7 y `/api/health` OK. Pendiente: identidad de Landa, CODEOWNERS, aprobación del contrato 4.2 y app TOTP. Gate 2 abierto: se desarrolla en ramas, no se fusiona todavía.
 
 ## Issues de la célula
 

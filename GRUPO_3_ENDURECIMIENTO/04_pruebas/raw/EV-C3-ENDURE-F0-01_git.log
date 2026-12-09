@@ -1,0 +1,26 @@
+EV-C3-ENDURE-F0-01_git.log
+Fecha: 2026-12-09T11:30:53-05:00
+Estacion: Omar (Windows 10 x64)
+
+$ git log --oneline -5 main
+270b7b2 docs(c4-jordan): registrar uso de IA de C4 y C6 (#18)
+22c019a docs(c6-jordan): agregar esquema del guion y de las diapositivas (#17)
+ed6abd5 docs(c4-jordan): registrar validacion cruzada externa del SGA v0.1 (#16)
+d8737ba chore(c4-jordan): agregar scripts de sondeo HTTP y verificacion de SHA256 (#15)
+ad7a312 docs(c4-jordan): agregar plan de verificacion y esqueleto de matriz de trazabilidad (#14)
+
+$ git tag -l
+v0.1-repo
+
+$ git rev-parse main origin/main
+270b7b256389cc985091af4113d2c56a45315ad9
+270b7b256389cc985091af4113d2c56a45315ad9
+
+$ git remote -v
+origin	https://github.com/FranAC18/G1Seguridad.git (fetch)
+origin	https://github.com/FranAC18/G1Seguridad.git (push)
+
+$ git status --short --untracked-files=no
+(sin salida = arbol de archivos versionados limpio)
+
+Nota: 04_pruebas/ es evidencia nueva de F0, aun sin versionar en el momento de esta captura.
