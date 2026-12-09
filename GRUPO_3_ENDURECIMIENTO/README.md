@@ -1,13 +1,54 @@
 # GRUPO_3_ENDURECIMIENTO — Célula C3
 
-- **Integrantes:** Omar (backend, subdelegado de integraciones), Landa (frontend)
-- **Misión:** Implementar los seis controles mínimos del Tema 1 (`T1-C01..C06`) en `software/`, con al menos un commit atribuido por control y sin romper la funcionalidad del SGA.
-- **Estado:** Pendiente de cierre de Gate 2 (`v0.2-diagnostico`) para fusionar a `main` (puede preparar ramas desde D3).
+- **Integrantes:** Omar (backend, subdelegado de integraciones) y Landa (frontend, dueña de CTL-T1-C02).
+- **Misión:** implementar los seis controles mínimos del Tema 1 (`T1-C01..C06`) en `software/`, con un commit atribuido por control, pruebas y evidencia, sin romper el SGA.
+- **Plan marco:** [`01_plan_controles.md`](01_plan_controles.md) (copia operativa de `PlanGeneralGrupo3.txt`, fases F0–F6).
+- **Estado:** F0 en ejecución (2026-12-09). Gate 2 abierto: se desarrolla en ramas, no se fusiona todavía.
+
+## Issues de la célula
+
+| Issue | Contenido | Rama prevista |
+|---|---|---|
+| [#19](https://github.com/FranAC18/G1Seguridad/issues/19) | F0 — Habilitación, gobierno y entorno | `c3/omar/docs-plan-controles` |
+| [#20](https://github.com/FranAC18/G1Seguridad/issues/20) | C01 — Hash lento bcrypt y rehash | `c3/omar/feat-ctl-t1-c01-bcrypt` |
+| [#21](https://github.com/FranAC18/G1Seguridad/issues/21) | C05 — Bloqueo por intentos fallidos | `c3/omar/feat-ctl-t1-c05-bloqueo` |
+| [#22](https://github.com/FranAC18/G1Seguridad/issues/22) | C03 — Access corto y refresh rotativo | `c3/omar/feat-ctl-t1-c03-tokens-refresh` |
+| [#23](https://github.com/FranAC18/G1Seguridad/issues/23) | C04 — Sesión única | `c3/omar/feat-ctl-t1-c04-sesion-unica` |
+| [#24](https://github.com/FranAC18/G1Seguridad/issues/24) | C02 — TOTP obligatorio | `c3/landa/feat-ctl-t1-c02-totp` |
+| [#25](https://github.com/FranAC18/G1Seguridad/issues/25) | C06 — RBAC y autorización por objeto | `c3/omar/feat-ctl-t1-c06-autorizacion-objeto` |
+
+## Controles
+
+| CTL | Control | Dueño | Estado |
+|---|---|---|---|
+| T1-C01 | Hash lento (bcrypt 12), rehash y política | Omar | Pendiente |
+| T1-C02 | TOTP obligatorio, QR, anti-replay | Landa | Pendiente |
+| T1-C03 | Access <= 15 min, refresh opaco rotativo | Omar | Pendiente |
+| T1-C04 | Sesión única por usuario | Omar | Pendiente |
+| T1-C05 | Bloqueo 5/15 min, 423 + Retry-After | Omar | Pendiente |
+| T1-C06 | RBAC + autorización por objeto | Omar | Pendiente |
 
 ## Entregables previstos (Gate 3 — `v0.3-endurecimiento`)
-- `01_plan_controles.md`
-- `02_controles/CTL-T1-C01.md` a `CTL-T1-C06.md`
-- `03_commits.md` (mapa `CTL → SHA → integrante → PR → archivo:línea`)
-- `04_pruebas/` (resultados de pruebas y regresión funcional)
-- `config/` (políticas de sesión, TOTP, bloqueo y roles)
-- `matriz_trazabilidad.csv` (actualizada con `archivo:línea` y commit)
+
+- `01_plan_controles.md` (este plan).
+- `02_controles/CTL-T1-C01.md` a `CTL-T1-C06.md`.
+- `03_commits.md` (CTL → SHA → integrante → PR → archivo:línea).
+- `04_pruebas/` con logs, capturas y `resultados.md`.
+- `05_handoff_c4.md` con credenciales ficticias, secretos TOTP de laboratorio y comandos.
+- `config/` con políticas, matriz de permisos, variables de entorno y secretos TOTP ficticios.
+- `matriz_trazabilidad.csv` actualizada con `archivo:línea` y commit.
+
+## Bloqueos actuales
+
+- **Gate 2 (`v0.2-diagnostico`) abierto:** C3 no fusiona a `main` hasta que C2 congele el diagnóstico.
+- **CODEOWNERS:** `.github/CODEOWNERS` y `00_GOBIERNO/CODEOWNERS` solo incluyen `@FranAC18` para C3 y `software/`; falta agregar a Omar (`@OmarFProg`) y a Landa.
+- **Landa:** usuario GitHub y correo de commit pendientes en `00_GOBIERNO/IDENTIDADES_GIT.md`.
+- **C2:** sin `ATA-01..06` ni `INS-01`; los campos "Antes" de las fichas se completan con esa evidencia.
+
+## Reglas de trabajo
+
+- Un control = una rama = un PR; sin push directo a `main`.
+- Commits con autor real y pie `Control/Norma/Evidencia/Ataque`.
+- Pruebas locales antes de pedir revisión: `npm ci`, `npm run reset`, `npm run smoke` y `npm run iam` cuando exista.
+- Sin secretos, `.env`, datos reales, videos ni archivos > 5 MB.
+- No se implementan controles de los Temas 2, 3, 4 o 5.
