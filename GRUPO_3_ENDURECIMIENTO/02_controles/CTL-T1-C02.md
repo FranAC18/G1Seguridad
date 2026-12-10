@@ -29,14 +29,15 @@ Consecuencia: `admin1` obtiene una sesión válida sin segundo factor; cualquier
 | `software/src/auth/totp.js` | 47-86 | `cifrarSecreto()` / `descifrarSecreto()` con formato `v1:iv:tag:ct`; IV de 12 bytes y tag GCM de 16. |
 | `software/src/auth/totp.js` | 104-136 | URI `otpauth://` con emisor `SGA-IAM-Lab`; desafío JWT HS256 de 5 min con `proposito: 'mfa'` y `nonce`, firmado con clave derivada `scryptSync(JWT_SECRET, 'sga-mfa-desafio-v1', 32)` (distinta de la de sesión y del cifrado). |
 | `software/src/auth/totp.js` | 138-186 | `verificarYConsumirCodigo()`: formato de 6 dígitos, `verify({ window: ±1, period: 30 })` y consumo atómico del paso. |
-| `software/src/auth/totp.js` | 188-281 | `asegurarSecretoPendiente()` (carrera de enrolamiento) y `evaluarSegundoFactor()` con estados `verificacion_requerida`, `enrolamiento_requerido`, `codigo_invalido`, `desafio_invalido`, `ok`. |
+| `software/src/auth/totp.js` | 188-285 | `asegurarSecretoPendiente()` (carrera de enrolamiento) y `evaluarSegundoFactor()`, que recibe `ipOrigen` y lo devuelve en los fallos para el futuro bloqueo TOTP de C05. Estados: `verificacion_requerida`, `enrolamiento_requerido`, `codigo_invalido`, `desafio_invalido`, `ok`. |
 | `software/src/routes/totp.routes.js` | 36-147 | `POST /api/auth/totp/verificar`: valida desafío, usuario activo y código; recién entonces registra la sesión y emite tokens. Audita el fallo sin código ni secreto. |
 | `software/src/middleware/autenticacion.js` | 20-26 | Rechaza con `401` todo JWT que porte `proposito` (desafío MFA) o `tipo: 'mfa'`: un desafío nunca autentica en `/api/notas`, `/api/usuarios` ni `/api/auth/perfil`. |
 | `software/src/routes/auth.routes.js` | 62-72 | El login valida la contraseña y **no** emite sesión: responde `mfa_required` o `mfa_enrolamiento_requerido` con `desafioToken`. |
 | `software/src/app.js` | 44 | Montaje `app.use('/api/auth/totp', totpRoutes)`. |
 | `software/src/config/env.js` | 34-39 | `totp.issuer`, `totp.ventana=1`, `totp.period=30`, `totp.encKey`. |
-| `software/db/provisionar_totp.js` | 14-61 | Provisión idempotente: 11 usuarios con secreto cifrado y `totp_habilitado=true`; `estudiante6` (id 12) queda sin secreto para enrolamiento. |
-| `software/db/seed.js` | 16 | `await provisionarTotpSemilla()` después del seed de C1. |
+| `software/db/provisionar_totp.js` | 16-66 | Provisión idempotente: 11 usuarios con secreto cifrado y `totp_habilitado=true`; `estudiante6` (id 12) queda sin secreto para enrolamiento. Rechaza ejecutarse con `NODE_ENV=production`. |
+| `software/db/totp_lab.js` | 4-8 | Guarda de carga: con `NODE_ENV=production` el módulo lanza error, de modo que los secretos ficticios no entran al runtime. |
+| `software/db/seed.js` | 16-25 | `require('./provisionar_totp')` es perezoso y solo se ejecuta fuera de producción; en producción imprime que la provisión se omitió. |
 | `software/public/index.html` | 119-128 | Sección `#login-totp` accesible (`aria-live`, label, `autocomplete="one-time-code"`), QR oculto por defecto. |
 | `software/public/js/app.js` | 71-179 | Segundo paso en memoria (`desafioMfa`, sin `localStorage`), QR solo en enrolamiento, reintento tras 401, vuelta al login si el desafío venció y cancelación. |
 | `software/public/css/layout.css` | 108-119 | `.qr` con máximo 220 px, centrado y sin estilos inline. |
@@ -87,7 +88,8 @@ RETURNING id;
 
 | Prueba | Comando | Resultado |
 |---|---|---|
-| Suite C02 (8 casos) | `cd software && npm run iam` | **8/8 pass, 0 fail** |
+| Suite C02 (9 casos) | `cd software && npm run iam` | **9/9 pass, 0 fail** |
+| Aislamiento de secretos | subproceso con `NODE_ENV=production` que requiere `db/totp_lab.js` | **falla como se espera** (los secretos de laboratorio no cargan en producción) |
 | Regresión PR #30 | `node --test --test-name-pattern='desafioToken MFA\|proposito mfa' tests/iam.test.js` | **2/2 pass**: `Bearer desafioToken -> 401` en `/api/auth/perfil`, `/api/notas` y `/api/usuarios`; JWT con `proposito:'mfa'` firmado con el secreto de sesión -> `401` |
 | Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
 | Flujo real con servidor en `127.0.0.1:3000` | login → TOTP → perfil | `200` con tokens; replay `401`; código alterado `401` |
@@ -123,7 +125,9 @@ Evidencias:
   revisarlo en el PR para evitar un segundo `npm install`.
 - **Secretos de laboratorio:** `software/db/totp_lab.js` y
   `GRUPO_3_ENDURECIMIENTO/config/totp_lab.csv` contienen secretos ficticios y
-  deterministas. No deben existir en producción.
+  deterministas. `totp_lab.js` lanza error con `NODE_ENV=production`,
+  `provisionarTotpSemilla()` rechaza ejecutarse en producción y `seed.js` ni
+  siquiera requiere el módulo en ese entorno. No deben existir en producción.
 - **Reloj:** el TOTP exige sincronización NTP del equipo y del teléfono. Verificado en
   la estación Landa con desfase de +0.55 s frente a `time.windows.com`.
 - **Fuera de alcance:** CSP, cookies HttpOnly, SRI, clickjacking y cifrado de

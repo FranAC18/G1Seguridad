@@ -187,4 +187,17 @@ describe('CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay', () => {
     assert.match(cifrado, /^v1:/);
     assert.equal(cifrado.includes(obtenerSecreto('admin1@example.test')), false);
   });
+
+  it('los secretos TOTP de laboratorio no cargan con NODE_ENV=production', () => {
+    const { spawnSync } = require('node:child_process');
+    const path = require('node:path');
+    const res = spawnSync(process.execPath, ['-e', "require('./db/totp_lab')"], {
+      cwd: path.resolve(__dirname, '..'),
+      env: { ...process.env, NODE_ENV: 'production' },
+      encoding: 'utf8',
+    });
+
+    assert.notEqual(res.status, 0);
+    assert.match(res.stderr, /no debe cargarse en produccion/);
+  });
 });

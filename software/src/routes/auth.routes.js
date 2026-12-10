@@ -86,7 +86,7 @@ router.post('/login', async (req, res, next) => {
 
     // CTL-T1-C02: la contrasena no crea sesion. Solo el segundo factor
     // (POST /api/auth/totp/verificar) emite access y refresh tokens.
-    const factor = await evaluarSegundoFactor(usuario);
+    const factor = await evaluarSegundoFactor(usuario, { ipOrigen });
     if (factor.estado === 'enrolamiento_requerido') {
       return res.status(200).json({
         mfa_enrolamiento_requerido: true,

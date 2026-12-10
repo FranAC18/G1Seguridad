@@ -1,6 +1,11 @@
 'use strict';
 
 const crypto = require('crypto');
+const config = require('../src/config/env');
+
+if (config.nodeEnv === 'production') {
+  throw new Error('totp_lab.js contiene secretos ficticios y no debe cargarse en produccion');
+}
 
 /**
  * Secretos TOTP ficticios y deterministas para el laboratorio.

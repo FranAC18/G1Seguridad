@@ -2,6 +2,7 @@
 
 const { query, closePool } = require('../src/config/db');
 const { cifrarSecreto } = require('../src/auth/totp');
+const config = require('../src/config/env');
 const {
   CORREO_SIN_TOTP,
   SECRETOS_POR_CORREO,
@@ -13,6 +14,10 @@ const {
  * para demostrar el enrolamiento en el primer login.
  */
 async function provisionarTotpSemilla() {
+  if (config.nodeEnv === 'production') {
+    throw new Error('La provision TOTP de laboratorio esta deshabilitada en produccion');
+  }
+
   const resultado = await query(
     'SELECT id, correo FROM usuarios ORDER BY id'
   );

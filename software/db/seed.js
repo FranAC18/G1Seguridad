@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { query, closePool } = require('../src/config/db');
 const { rehashSemilla } = require('./seguridad_semilla');
-const { provisionarTotpSemilla } = require('./provisionar_totp');
+const config = require('../src/config/env');
 
 async function seed() {
   const seedPath = path.resolve(
@@ -15,6 +15,15 @@ async function seed() {
   await query(sql);
   console.log('[DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql');
   await rehashSemilla();
+
+  // Los secretos TOTP deterministas son exclusivos del laboratorio. En
+  // produccion no se cargan ni se requiere el modulo que los contiene.
+  if (config.nodeEnv === 'production') {
+    console.log('[TOTP] Provision de laboratorio omitida (NODE_ENV=production)');
+    return;
+  }
+
+  const { provisionarTotpSemilla } = require('./provisionar_totp');
   await provisionarTotpSemilla();
 }
 
