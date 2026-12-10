@@ -1,0 +1,13 @@
+# Lista de correos ficticios del seed (12 cuentas) para ATA-06.
+admin1@example.test
+admin2@example.test
+docente1@example.test
+docente2@example.test
+docente3@example.test
+docente4@example.test
+estudiante1@example.test
+estudiante2@example.test
+estudiante3@example.test
+estudiante4@example.test
+estudiante5@example.test
+estudiante6@example.test
