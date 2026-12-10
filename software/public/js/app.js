@@ -112,9 +112,33 @@ function cancelarSegundoFactor() {
   $('login-correo').focus();
 }
 
+function desafioExpirado(token) {
+  try {
+    const parte = String(token).split('.')[1];
+    const base64 = parte.replace(/-/g, '+').replace(/_/g, '/');
+    const payload = JSON.parse(atob(base64 + '='.repeat((4 - (base64.length % 4)) % 4)));
+    return !payload.exp || payload.exp * 1000 <= Date.now();
+  } catch (_err) {
+    return true;
+  }
+}
+
+function volverALoginPorDesafioVencido() {
+  desafioMfa = null;
+  restaurarFormularioLogin();
+  $('login-contrasena').value = '';
+  mostrarErrorLogin('La verificación expiró. Inicie sesión de nuevo.');
+  $('login-correo').focus();
+}
+
 async function verificarSegundoFactor() {
   if (!desafioMfa) {
-    mostrarErrorLogin('La verificación expiró. Inicie sesión de nuevo.');
+    volverALoginPorDesafioVencido();
+    return;
+  }
+
+  if (desafioExpirado(desafioMfa)) {
+    volverALoginPorDesafioVencido();
     return;
   }
 
@@ -132,7 +156,11 @@ async function verificarSegundoFactor() {
 
   if (!res.ok) {
     if (res.status === 401) {
-      mostrarErrorLogin('Código inválido o expirado. Intente de nuevo.');
+      if (desafioExpirado(desafioMfa)) {
+        volverALoginPorDesafioVencido();
+        return;
+      }
+      mostrarErrorLogin('Código inválido. Intente de nuevo.');
       $('login-totp-codigo').value = '';
       $('login-totp-codigo').focus();
       return;

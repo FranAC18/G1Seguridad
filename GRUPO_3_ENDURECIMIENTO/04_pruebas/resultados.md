@@ -59,11 +59,13 @@ Evidencia cruda: `raw/EV-C3-ENDURE-F0-01_git.log`.
 | Flujo real (servidor `127.0.0.1:3000`) | login → TOTP → perfil | `200` con tokens; replay `401`; código alterado `401` |
 | Cifrado en BD | `totp_secreto_cifrado` | prefijo `v1:` = `true`; base32 legible = `false` |
 | Interfaz | Chrome headless contra el servidor local | QR de enrolamiento y campo TOTP renderizados |
+| UI E2E | Chrome CDP: código inválido, código válido y desafío vencido | error sin perder el desafío; panel tras código válido; vuelta al login al vencer |
 
 Ficha: `02_controles/CTL-T1-C02.md`. Evidencias crudas:
 `raw/EV-C3-ENDURE-CTL-T1-C02-02_replay_401.log`,
 `raw/EV-C3-ENDURE-CTL-T1-C02-03_iam_tests.log`,
-`raw/EV-C3-ENDURE-CTL-T1-C02-05_smoke.log`;
+`raw/EV-C3-ENDURE-CTL-T1-C02-05_smoke.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C02-06_ui_e2e.log`;
 capturas `capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png` y
 `capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png`.
 
@@ -102,6 +104,7 @@ d7be913d2881cb9b50502e49fee7ddacf033cf492faa4059d6e797da817dbc93  raw/EV-C3-ENDU
 94c31998307114d42703965a4ffa68717e117d35515813bdd67f9770203fbeb8  raw/EV-C3-ENDURE-CTL-T1-C02-02_replay_401.log
 c31385bc9558cd93014f06cbc58b594923e9f1031430bf8794ced8184121903b  raw/EV-C3-ENDURE-CTL-T1-C02-03_iam_tests.log
 374dccec209072ceacd4a90c5bb0207ed2d7bcc94988aadaa109e3d050381481  raw/EV-C3-ENDURE-CTL-T1-C02-05_smoke.log
-7d007022f085789d202c291c6cdd1a41a20e12657af26d7641e7a1f755ea4027  capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png
+711226e499f91feb105c9cb59f84096ba90e78d7cbbdff9268e53b290163d8ea  raw/EV-C3-ENDURE-CTL-T1-C02-06_ui_e2e.log
+eb4e6cabcdf56b9cf698c75dda1678757ca293d88ee34978edfdebcc83bc05af  capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png
 f310446b424c423a3da2a3a96f85d06b8f88e138f0b92d8eac152d869f459b11  capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png
 ```

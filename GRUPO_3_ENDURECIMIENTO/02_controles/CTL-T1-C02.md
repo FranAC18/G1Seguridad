@@ -37,7 +37,7 @@ Consecuencia: `admin1` obtiene una sesión válida sin segundo factor; cualquier
 | `software/db/provisionar_totp.js` | 14-61 | Provisión idempotente: 11 usuarios con secreto cifrado y `totp_habilitado=true`; `estudiante6` (id 12) queda sin secreto para enrolamiento. |
 | `software/db/seed.js` | 16 | `await provisionarTotpSemilla()` después del seed de C1. |
 | `software/public/index.html` | 119-128 | Sección `#login-totp` accesible (`aria-live`, label, `autocomplete="one-time-code"`), QR oculto por defecto. |
-| `software/public/js/app.js` | 71-160 | Segundo paso en memoria (`desafioMfa`, sin `localStorage`), QR solo en enrolamiento, reintento tras 401 y cancelación. |
+| `software/public/js/app.js` | 71-179 | Segundo paso en memoria (`desafioMfa`, sin `localStorage`), QR solo en enrolamiento, reintento tras 401, vuelta al login si el desafío venció y cancelación. |
 | `software/public/css/layout.css` | 108-119 | `.qr` con máximo 220 px, centrado y sin estilos inline. |
 
 ## 3. Flujo
@@ -54,6 +54,8 @@ Consecuencia: `admin1` obtiene una sesión válida sin segundo factor; cualquier
    registra la sesión y devuelve `accessToken` y `refreshToken`.
 6. Código inválido, vencido o reutilizado: `401 { error: "Codigo invalido o expirado" }`
    sin distinguir el motivo y sin crear sesión.
+7. Si el desafío de 5 minutos vence, la UI vuelve al formulario de correo y
+   contraseña con el mensaje "La verificación expiró. Inicie sesión de nuevo."
 
 ## 4. Cifrado del secreto
 
@@ -89,12 +91,14 @@ RETURNING id;
 | Flujo real con servidor en `127.0.0.1:3000` | login → TOTP → perfil | `200` con tokens; replay `401`; código alterado `401` |
 | Cifrado en BD | consulta a `usuarios.totp_secreto_cifrado` | prefijo `v1:` = `true`; contiene base32 = `false` |
 | Interfaz | Chrome headless contra el servidor local | QR de enrolamiento y campo de código renderizados |
+| UI E2E | Chrome CDP: código inválido, código válido y desafío vencido | error sin perder el desafío; panel tras código válido; vuelta al login al vencer |
 
 Evidencias:
 
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C02-02_replay_401.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C02-03_iam_tests.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C02-05_smoke.log`
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C02-06_ui_e2e.log`
 - `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png`
 - `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png`
 
