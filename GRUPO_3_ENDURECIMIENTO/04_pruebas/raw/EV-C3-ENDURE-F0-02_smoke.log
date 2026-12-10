@@ -1,0 +1,42 @@
+EV-C3-ENDURE-F0-02_smoke.log
+Fecha: 2026-12-09T11:31:23-05:00
+SHA software: b5043f5 (c3/omar/docs-plan-controles)
+Base de codigo: main 270b7b2 (software sin cambios en esta rama)
+Node: v24.22.1 | npm: 11.19.1 | Docker: 29.4.1
+
+$ npm run reset
+
+> sga-iam-laboratorio@0.1.0 reset
+> node db/reset.js
+
+[DB] Esquema aplicado correctamente desde db/schema.sql
+[DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[DB] Entorno de laboratorio reiniciado en estado limpio.
+reset_exit=0
+
+$ npm run smoke
+
+> sga-iam-laboratorio@0.1.0 smoke
+> node --test tests/smoke.test.js
+
+▶ Smoke test SGA v0.1 — Gate 1
+  ✔ GET /api/health responde 200 y confirma conexion a PostgreSQL (107.8607ms)
+  ✔ POST /api/auth/login autentica cuentas ficticias y devuelve token (238.5187ms)
+  ✔ GET /api/auth/perfil rechaza sin token y responde 200 con Bearer valido (11.2667ms)
+  ✔ CRUD completo de matriculas y notas funciona y limpia sus datos de prueba (152.8985ms)
+  ✔ GET /api/notas lista al menos 12 registros sembrados (9.7469ms)
+  ✔ GET /api/materias y PATCH /api/usuarios/:id/estado funcionan y restauran estado (81.2932ms)
+  ✔ POST /api/auth/logout responde 200 (3.2926ms)
+✔ Smoke test SGA v0.1 — Gate 1 (633.872ms)
+ℹ tests 7
+ℹ suites 1
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1373.9091
+smoke_exit=0
+
+$ node src/server.js &  # verificacion de arranque en 127.0.0.1:3000
+GET /api/health -> {"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
