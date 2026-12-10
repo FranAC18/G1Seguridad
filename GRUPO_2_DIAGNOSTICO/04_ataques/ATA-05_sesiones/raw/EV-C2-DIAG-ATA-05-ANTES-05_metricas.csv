@@ -1,0 +1,4 @@
+﻿"Prueba","Metrica","Valor","Unidad","Estado","Evidencia"
+"ATA-05","Sesiones activas simultaneas (segun la API)","2","sesiones","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-05_sesiones/raw/EV-C2-DIAG-ATA-05-ANTES-02_powershell.log"
+"ATA-05","Tokens que siguen funcionando tras 2 logins","2 de 2","tokens","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-05_sesiones/raw/EV-C2-DIAG-ATA-05-ANTES-02_powershell.log"
+"ATA-05","Codigo HTTP del token de la primera sesion","200","codigo HTTP","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-05_sesiones/raw/EV-C2-DIAG-ATA-05-ANTES-02_powershell.log"
