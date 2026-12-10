@@ -54,7 +54,8 @@ Evidencia cruda: `raw/EV-C3-ENDURE-F0-01_git.log`.
 
 | Prueba | Comando | Resultado |
 |---|---|---|
-| Suite C02 | `cd software && npm run iam` | **6/6 pass, 0 fail** |
+| Suite C02 | `cd software && npm run iam` | **8/8 pass, 0 fail** |
+| Regresión PR #30 (Bearer desafío MFA) | `node --test --test-name-pattern='desafioToken MFA\|proposito mfa' tests/iam.test.js` | **2/2 pass**: `desafioToken` -> `401` en `/api/auth/perfil`, `/api/notas`, `/api/usuarios` |
 | Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
 | Flujo real (servidor `127.0.0.1:3000`) | login → TOTP → perfil | `200` con tokens; replay `401`; código alterado `401` |
 | Cifrado en BD | `totp_secreto_cifrado` | prefijo `v1:` = `true`; base32 legible = `false` |
@@ -65,7 +66,8 @@ Ficha: `02_controles/CTL-T1-C02.md`. Evidencias crudas:
 `raw/EV-C3-ENDURE-CTL-T1-C02-02_replay_401.log`,
 `raw/EV-C3-ENDURE-CTL-T1-C02-03_iam_tests.log`,
 `raw/EV-C3-ENDURE-CTL-T1-C02-05_smoke.log`,
-`raw/EV-C3-ENDURE-CTL-T1-C02-06_ui_e2e.log`;
+`raw/EV-C3-ENDURE-CTL-T1-C02-06_ui_e2e.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C02-07_regresion_bearer_401.log`;
 capturas `capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png` y
 `capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png`.
 
@@ -90,7 +92,10 @@ Nota: las suites `iam` y `smoke` comparten la misma base; se ejecutan en serie, 
 1. **Gate 2 abierto:** no se fusiona nada a `main`.
 2. **CODEOWNERS:** `@OmarFProg` y `@Angellanda10` ya figuran en C3 y `software/` (verificado en `.github/CODEOWNERS`); el README de C3 conserva la nota antigua.
 3. **C2:** sin `ATA-01..06` / `INS-01`; los campos "Antes" de las fichas quedan pendientes.
-4. **C03/C04:** al no estar en `main`, C02 registra la sesión con `registrarSesion()` de v0.1. Debe rebasarse y cambiar a las firmas del contrato 4.2 cuando Omar fusione esos controles.
+4. **C03/C04:** al no estar publicados en `origin` (`git branch -r` solo lista
+   `main` y la rama C02 a la fecha de este informe), C02 registra la sesión con
+   `registrarSesion()` de v0.1. El rebase y el cambio a las firmas del contrato 4.2
+   quedan pendientes de que Omar fusione C03/C04.
 
 ## SHA256 de evidencias
 
@@ -102,9 +107,10 @@ d7be913d2881cb9b50502e49fee7ddacf033cf492faa4059d6e797da817dbc93  raw/EV-C3-ENDU
 39325e43456ca2ba6f15ce634c9646c9e31a9bba0b8c3d0cf58ea531238e9386  raw/EV-C3-ENDURE-CTL-T1-C01-02_ins01.log
 473ee64f44802f6b3a99943f6267971fd03a326e6f760f0ba33b8903eed0744b  raw/EV-C3-ENDURE-CTL-T1-C01-03_smoke.log
 94c31998307114d42703965a4ffa68717e117d35515813bdd67f9770203fbeb8  raw/EV-C3-ENDURE-CTL-T1-C02-02_replay_401.log
-c31385bc9558cd93014f06cbc58b594923e9f1031430bf8794ced8184121903b  raw/EV-C3-ENDURE-CTL-T1-C02-03_iam_tests.log
-374dccec209072ceacd4a90c5bb0207ed2d7bcc94988aadaa109e3d050381481  raw/EV-C3-ENDURE-CTL-T1-C02-05_smoke.log
+ddf1eb1acf1d33c369fe3485a54ab1d0ed2c9eb819f2080da5915403689c06f7  raw/EV-C3-ENDURE-CTL-T1-C02-03_iam_tests.log
+2c013b28c670650035a4d8572020f534557542a0cfacfbbdf58b6a695bcf8356  raw/EV-C3-ENDURE-CTL-T1-C02-05_smoke.log
 711226e499f91feb105c9cb59f84096ba90e78d7cbbdff9268e53b290163d8ea  raw/EV-C3-ENDURE-CTL-T1-C02-06_ui_e2e.log
+c75364bf9f500a6b639f4fca752a4ec41bcaa1f6d708dcf98ff52f146e6ae2b6  raw/EV-C3-ENDURE-CTL-T1-C02-07_regresion_bearer_401.log
 eb4e6cabcdf56b9cf698c75dda1678757ca293d88ee34978edfdebcc83bc05af  capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png
 f310446b424c423a3da2a3a96f85d06b8f88e138f0b92d8eac152d869f459b11  capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png
 ```

@@ -19,7 +19,9 @@ const { query } = require('../config/db');
 
 const PREFIJO_CIFRADO = 'v1:';
 const LONGITUD_CLAVE = 32;
+const DERIVACION_DESAFIO = 'sga-mfa-desafio-v1';
 let claveCache = null;
+let claveDesafioCache = null;
 
 function obtenerClaveCifrado() {
   if (claveCache) return claveCache;
@@ -42,6 +44,21 @@ function obtenerClaveCifrado() {
 function generarSecreto() {
   // otplib v13 entrega 32 caracteres base32 (160 bits) sin argumentos.
   return generateSecret();
+}
+
+/**
+ * Clave exclusiva del desafio MFA. Se deriva del secreto de sesion con una
+ * sal distinta a la del cifrado TOTP, de modo que un desafioToken jamas
+ * valida como access token aunque comparta algoritmo y emisor.
+ */
+function obtenerClaveDesafio() {
+  if (claveDesafioCache) return claveDesafioCache;
+  claveDesafioCache = crypto.scryptSync(
+    config.jwtSecret,
+    DERIVACION_DESAFIO,
+    LONGITUD_CLAVE
+  );
+  return claveDesafioCache;
 }
 
 function cifrarSecreto(secreto) {
@@ -101,13 +118,13 @@ function generarDesafio(usuario) {
       proposito: 'mfa',
       nonce: crypto.randomUUID(),
     },
-    config.jwtSecret,
+    obtenerClaveDesafio(),
     { algorithm: 'HS256', expiresIn: '5m' }
   );
 }
 
 function verificarDesafio(token) {
-  const payload = jwt.verify(String(token || ''), config.jwtSecret, {
+  const payload = jwt.verify(String(token || ''), obtenerClaveDesafio(), {
     algorithms: ['HS256'],
   });
 

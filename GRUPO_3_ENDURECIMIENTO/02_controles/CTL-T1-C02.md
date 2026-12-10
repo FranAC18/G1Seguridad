@@ -27,10 +27,11 @@ Consecuencia: `admin1` obtiene una sesión válida sin segundo factor; cualquier
 |---|---|---|
 | `software/src/auth/totp.js` | 24-45 | Clave AES-256-GCM desde `TOTP_ENC_KEY` (32 bytes base64) o `scryptSync(JWT_SECRET, 'sga-totp-v1', 32)`; `generarSecreto()` con `otplib` v13 (base32 de 160 bits). |
 | `software/src/auth/totp.js` | 47-86 | `cifrarSecreto()` / `descifrarSecreto()` con formato `v1:iv:tag:ct`; IV de 12 bytes y tag GCM de 16. |
-| `software/src/auth/totp.js` | 88-119 | URI `otpauth://` con emisor `SGA-IAM-Lab`; desafío JWT HS256 de 5 min con `proposito: 'mfa'` y `nonce`. |
-| `software/src/auth/totp.js` | 121-169 | `verificarYConsumirCodigo()`: formato de 6 dígitos, `verify({ window: ±1, period: 30 })` y consumo atómico del paso. |
-| `software/src/auth/totp.js` | 171-244 | `asegurarSecretoPendiente()` (carrera de enrolamiento) y `evaluarSegundoFactor()` con estados `verificacion_requerida`, `enrolamiento_requerido`, `codigo_invalido`, `desafio_invalido`, `ok`. |
+| `software/src/auth/totp.js` | 104-136 | URI `otpauth://` con emisor `SGA-IAM-Lab`; desafío JWT HS256 de 5 min con `proposito: 'mfa'` y `nonce`, firmado con clave derivada `scryptSync(JWT_SECRET, 'sga-mfa-desafio-v1', 32)` (distinta de la de sesión y del cifrado). |
+| `software/src/auth/totp.js` | 138-186 | `verificarYConsumirCodigo()`: formato de 6 dígitos, `verify({ window: ±1, period: 30 })` y consumo atómico del paso. |
+| `software/src/auth/totp.js` | 188-281 | `asegurarSecretoPendiente()` (carrera de enrolamiento) y `evaluarSegundoFactor()` con estados `verificacion_requerida`, `enrolamiento_requerido`, `codigo_invalido`, `desafio_invalido`, `ok`. |
 | `software/src/routes/totp.routes.js` | 36-147 | `POST /api/auth/totp/verificar`: valida desafío, usuario activo y código; recién entonces registra la sesión y emite tokens. Audita el fallo sin código ni secreto. |
+| `software/src/middleware/autenticacion.js` | 20-26 | Rechaza con `401` todo JWT que porte `proposito` (desafío MFA) o `tipo: 'mfa'`: un desafío nunca autentica en `/api/notas`, `/api/usuarios` ni `/api/auth/perfil`. |
 | `software/src/routes/auth.routes.js` | 62-72 | El login valida la contraseña y **no** emite sesión: responde `mfa_required` o `mfa_enrolamiento_requerido` con `desafioToken`. |
 | `software/src/app.js` | 44 | Montaje `app.use('/api/auth/totp', totpRoutes)`. |
 | `software/src/config/env.js` | 34-39 | `totp.issuer`, `totp.ventana=1`, `totp.period=30`, `totp.encKey`. |
@@ -86,7 +87,8 @@ RETURNING id;
 
 | Prueba | Comando | Resultado |
 |---|---|---|
-| Suite C02 (6 casos) | `cd software && npm run iam` | **6/6 pass, 0 fail** |
+| Suite C02 (8 casos) | `cd software && npm run iam` | **8/8 pass, 0 fail** |
+| Regresión PR #30 | `node --test --test-name-pattern='desafioToken MFA\|proposito mfa' tests/iam.test.js` | **2/2 pass**: `Bearer desafioToken -> 401` en `/api/auth/perfil`, `/api/notas` y `/api/usuarios`; JWT con `proposito:'mfa'` firmado con el secreto de sesión -> `401` |
 | Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
 | Flujo real con servidor en `127.0.0.1:3000` | login → TOTP → perfil | `200` con tokens; replay `401`; código alterado `401` |
 | Cifrado en BD | consulta a `usuarios.totp_secreto_cifrado` | prefijo `v1:` = `true`; contiene base32 = `false` |
@@ -99,11 +101,17 @@ Evidencias:
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C02-03_iam_tests.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C02-05_smoke.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C02-06_ui_e2e.log`
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C02-07_regresion_bearer_401.log`
 - `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png`
 - `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png`
 
 ## 7. Límites y dependencias
 
+- **Aislamiento del desafío MFA:** el `desafioToken` se firma con
+  `scryptSync(JWT_SECRET, 'sga-mfa-desafio-v1', 32)`, clave distinta de la de sesión.
+  Además `requerirAutenticacion()` rechaza cualquier payload con `proposito` o
+  `tipo:'mfa'`. Un desafío no puede usarse como Bearer en `/api/notas`,
+  `/api/usuarios` ni `/api/auth/perfil` (regresión EV-...-07).
 - **C03/C04 pendientes en `main`:** la sesión se registra con `registrarSesion()` de v0.1
   (access de 24 h, refresh estático). Al fusionarse C03/C04 debe cambiarse por
   `emitirAccessToken`/`crearSesion`/`revocarSesionesPrevias` y volver a probar.

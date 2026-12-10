@@ -6,8 +6,10 @@ process.env.TOTP_VENTANA = process.env.TOTP_VENTANA || '1';
 
 const { describe, it, before, after } = require('node:test');
 const assert = require('node:assert/strict');
+const jwt = require('jsonwebtoken');
 const { generate } = require('otplib');
 const app = require('../src/app');
+const config = require('../src/config/env');
 const { query, closePool } = require('../src/config/db');
 const { provisionarTotpSemilla } = require('../db/provisionar_totp');
 const { obtenerSecreto, CORREO_SIN_TOTP } = require('../db/totp_lab');
@@ -85,6 +87,37 @@ describe('CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay', () => {
       'SELECT COUNT(*)::int AS total FROM sesiones WHERE usuario_id = 1 AND activa = TRUE'
     );
     assert.equal(sesiones.rows[0].total, 0);
+  });
+
+  it('el desafioToken MFA no autentica como Bearer en rutas protegidas', async () => {
+    const inicio = await login('admin1@example.test', 'AdminLab2026!');
+    assert.equal(inicio.status, 200);
+    assert.ok(inicio.body.desafioToken);
+
+    const rutas = ['/api/auth/perfil', '/api/notas', '/api/usuarios'];
+    for (const ruta of rutas) {
+      const res = await reqJson(ruta, {
+        headers: { Authorization: `Bearer ${inicio.body.desafioToken}` },
+      });
+      assert.equal(
+        res.status,
+        401,
+        `${ruta} acepto un desafioToken MFA como credencial de sesion`
+      );
+    }
+  });
+
+  it('rechaza un JWT con proposito mfa firmado con el secreto de sesion', async () => {
+    const forjado = jwt.sign(
+      { sub: 1, proposito: 'mfa', nonce: 'regresion-pr30' },
+      config.jwtSecret,
+      { algorithm: 'HS256', expiresIn: '5m' }
+    );
+
+    const res = await reqJson('/api/auth/perfil', {
+      headers: { Authorization: `Bearer ${forjado}` },
+    });
+    assert.equal(res.status, 401);
   });
 
   it('admin1 con codigo invalido recibe 401 sin crear sesion', async () => {
