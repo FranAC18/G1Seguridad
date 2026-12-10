@@ -1,6 +1,6 @@
 # Comando: npm run iam
-# Fecha: 2026-12-10T09:44:59-05:00
-# SHA probado: 4228eedb1705306210f0c4850c96c367e92869a2 (arbol limpio)
+# Fecha: 2026-12-10T12:39:21-05:00
+# SHA probado: f9772de9658acf3c59df660e8e456173d6c6c7d1 (arbol limpio)
 
 
 > sga-iam-laboratorio@0.1.0 iam
@@ -8,20 +8,21 @@
 
 [TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
 ▶ CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay
-  ✔ admin1 con contrasena valida recibe mfa_required y no una sesion (189.7859ms)
-  ✔ el desafioToken MFA no autentica como Bearer en rutas protegidas (45.0007ms)
-  ✔ rechaza un JWT con proposito mfa firmado con el secreto de sesion (4.1502ms)
-  ✔ admin1 con codigo invalido recibe 401 sin crear sesion (42.5814ms)
-  ✔ admin1 con codigo valido recibe tokens y usuario (134.6628ms)
-  ✔ reutilizar el mismo codigo TOTP responde 401 (anti-replay) (42.1985ms)
-  ✔ estudiante6 sin TOTP recibe enrolamiento con QR y puede habilitarlo (269.8032ms)
-  ✔ el secreto en BD esta cifrado con prefijo v1 y sin base32 legible (2.8928ms)
-✔ CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay (1331.9962ms)
-ℹ tests 8
+  ✔ admin1 con contrasena valida recibe mfa_required y no una sesion (183.5114ms)
+  ✔ el desafioToken MFA no autentica como Bearer en rutas protegidas (45.5407ms)
+  ✔ rechaza un JWT con proposito mfa firmado con el secreto de sesion (3.7504ms)
+  ✔ admin1 con codigo invalido recibe 401 sin crear sesion (48.9881ms)
+  ✔ admin1 con codigo valido recibe tokens y usuario (168.5167ms)
+  ✔ reutilizar el mismo codigo TOTP responde 401 (anti-replay) (30.7016ms)
+  ✔ estudiante6 sin TOTP recibe enrolamiento con QR y puede habilitarlo (247.08ms)
+  ✔ el secreto en BD esta cifrado con prefijo v1 y sin base32 legible (2.8712ms)
+  ✔ los secretos TOTP de laboratorio no cargan con NODE_ENV=production (140.1013ms)
+✔ CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay (1565.9223ms)
+ℹ tests 9
 ℹ suites 1
-ℹ pass 8
+ℹ pass 9
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2065.5668
+ℹ duration_ms 2408.4628
