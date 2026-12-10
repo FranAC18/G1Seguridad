@@ -87,7 +87,17 @@ function Invoke-Sga {
     $req.Headers.TryAddWithoutValidation('User-Agent', $UserAgent) | Out-Null
     if ($Token) { $req.Headers.TryAddWithoutValidation('Authorization', "Bearer $Token") | Out-Null }
     if ($null -ne $Cuerpo) {
-        $json = $Cuerpo | ConvertTo-Json -Compress -Depth 5
+        # Get-Content y otros cmdlets adjuntan NoteProperties (PSPath, PSDrive, PSProvider...)
+        # a cada cadena. Sin limpiarlas, ConvertTo-Json serializa todo ese arbol de metadatos
+        # y el cuerpo crece a megabytes: el servidor lo rechaza con 413/500 (PayloadTooLargeError).
+        # Se reconstruye el cuerpo con valores de cadena simples antes de serializar.
+        $cuerpoLimpio = [ordered]@{}
+        foreach ($clave in $Cuerpo.Keys) {
+            $valor = $Cuerpo[$clave]
+            if ($valor -is [string]) { $valor = [string]$valor }
+            $cuerpoLimpio[$clave] = $valor
+        }
+        $json = $cuerpoLimpio | ConvertTo-Json -Compress -Depth 5
         $req.Content = [System.Net.Http.StringContent]::new($json, [System.Text.Encoding]::UTF8, 'application/json')
     }
     $reloj = [System.Diagnostics.Stopwatch]::StartNew()
