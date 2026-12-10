@@ -9,8 +9,7 @@ Célula       : C3 — GRUPO_3_ENDURECIMIENTO
 Integrantes  : Omar  — backend, subdelegado de integraciones
                Landa — frontend, dueña del control CTL-T1-C02
 Repositorio  : https://github.com/FranAC18/G1Seguridad.git
-Ruta local   : C:\Users\User\Desktop\COMPARTIDA\SEGURIDAD INFORMATICA 2\
-               TAREAS\GRUPAL FIN CICLO\G1Seguridad
+Ruta en repo : GRUPO_3_ENDURECIMIENTO/01_plan_controles.md
 Base actual  : main = 270b7b2 (2026-12-09); tag v0.1-repo = 2c33c82
 Normas       : ISO/IEC 27002:2022 · NIST SP 800-53 Rev. 5 · NCI-CGE grupo 410
 Fuentes      : instruccion.txt
