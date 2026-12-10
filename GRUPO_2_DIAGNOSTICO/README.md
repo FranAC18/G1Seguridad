@@ -40,4 +40,4 @@ Línea base de referencia: `v0.1-repo`
 | [10_referencias_y_alcance.md](10_referencias_y_alcance.md) | Alcance ético y fuentes para revisión de normas |
 | [scripts](scripts/README.md) | Archivos usados para documentar ATA-01..06 |
 
-**Estado:** avance preliminar. INS-01 y ATA-02, ATA-03 y ATA-05 tienen resultados registrados; ATA-04 es parcial. ATA-01 y ATA-06 devolvieron HTTP 500 y no permiten conclusiones sobre los controles. Gate 2 permanece abierto.
+**Estado:** INS-01 y ATA-01, ATA-02, ATA-03, ATA-05 y ATA-06 tienen resultados concluyentes con evidencia. ATA-04 es parcial: falta el replay de un TOTP válido, pendiente de coordinar con C3. Una corrida previa de ATA-01 y ATA-06 dio HTTP 500 por un defecto del arnés, corregido en `scripts/comun.ps1` y repetido. Falta abrir el PR `[C2]`, la revisión externa y el tag `v0.2-diagnostico` (lo crea el DIR); Gate 2 permanece abierto hasta entonces.
