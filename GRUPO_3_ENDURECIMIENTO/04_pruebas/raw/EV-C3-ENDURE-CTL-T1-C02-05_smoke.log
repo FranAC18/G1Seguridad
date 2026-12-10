@@ -1,0 +1,29 @@
+EV-C3-ENDURE-CTL-T1-C02-05_smoke.log
+Fecha: 2026-12-10T08:26:35-05:00
+Estacion: Landa (Windows 10 x64)
+Rama: c3/landa/feat-ctl-t1-c02-totp
+SHA de referencia: 39494f4 (arbol de trabajo C02 sin commitear)
+
+$ cd software && npm run smoke
+
+
+> sga-iam-laboratorio@0.1.0 smoke
+> node --test tests/smoke.test.js
+
+▶ Smoke test SGA v0.1 — Gate 1
+  ✔ GET /api/health responde 200 y confirma conexion a PostgreSQL (138.0477ms)
+  ✔ POST /api/auth/login autentica cuentas ficticias y devuelve token (772.3765ms)
+  ✔ GET /api/auth/perfil rechaza sin token y responde 200 con Bearer valido (10.5121ms)
+  ✔ CRUD completo de matriculas y notas funciona y limpia sus datos de prueba (170.3206ms)
+  ✔ GET /api/notas lista al menos 12 registros sembrados (7.8575ms)
+  ✔ GET /api/materias y PATCH /api/usuarios/:id/estado funcionan y restauran estado (158.5766ms)
+  ✔ POST /api/auth/logout responde 200 (3.3086ms)
+✔ Smoke test SGA v0.1 — Gate 1 (1282.9575ms)
+ℹ tests 7
+ℹ suites 1
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11489.5142

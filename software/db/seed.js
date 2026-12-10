@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { query, closePool } = require('../src/config/db');
 const { rehashSemilla } = require('./seguridad_semilla');
+const { provisionarTotpSemilla } = require('./provisionar_totp');
 
 async function seed() {
   const seedPath = path.resolve(
@@ -14,6 +15,7 @@ async function seed() {
   await query(sql);
   console.log('[DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql');
   await rehashSemilla();
+  await provisionarTotpSemilla();
 }
 
 if (require.main === module) {

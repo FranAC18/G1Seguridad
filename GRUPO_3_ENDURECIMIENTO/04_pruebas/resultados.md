@@ -50,25 +50,45 @@ Evidencia cruda: `raw/EV-C3-ENDURE-F0-03_entorno.log`.
 `main = 270b7b2`, tag `v0.1-repo`, árbol versionado limpio, remoto HTTPS.
 Evidencia cruda: `raw/EV-C3-ENDURE-F0-01_git.log`.
 
+## CTL-T1-C02 — TOTP obligatorio (rama `c3/landa/feat-ctl-t1-c02-totp`)
+
+| Prueba | Comando | Resultado |
+|---|---|---|
+| Suite C02 | `cd software && npm run iam` | **6/6 pass, 0 fail** |
+| Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
+| Flujo real (servidor `127.0.0.1:3000`) | login → TOTP → perfil | `200` con tokens; replay `401`; código alterado `401` |
+| Cifrado en BD | `totp_secreto_cifrado` | prefijo `v1:` = `true`; base32 legible = `false` |
+| Interfaz | Chrome headless contra el servidor local | QR de enrolamiento y campo TOTP renderizados |
+
+Ficha: `02_controles/CTL-T1-C02.md`. Evidencias crudas:
+`raw/EV-C3-ENDURE-CTL-T1-C02-02_replay_401.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C02-03_iam_tests.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C02-05_smoke.log`;
+capturas `capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png` y
+`capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png`.
+
+Nota: las suites `iam` y `smoke` comparten la misma base; se ejecutan en serie, no en paralelo.
+
 ## Estado del checklist F0 (issue #19)
 
 | Ítem | Estado | Nota |
 |---|---|---|
 | F0-01 Omar: identidad | Hecho | `@OmarFProg`, correo real; PR #27 |
-| F0-02 Landa: identidad | Pendiente | Sin usuario GitHub ni correo |
-| F0-03 Contrato de módulos 4.2 | Pendiente | Requiere aprobación explícita de Landa |
+| F0-02 Landa: identidad | Hecho | `@Angellanda10`; correo `206247599+Angellanda10@users.noreply.github.com`; `push=true` verificado por API |
+| F0-03 Contrato de módulos 4.2 | Hecho (Landa) | Contrato 4.2/4.3 leído y aprobado; observación: C02 usa las firmas de v0.1 hasta que C03/C04 estén en `main` |
 | F0-04 Issues C01–C06 | Hecho | #20–#25 (+ #19 F0) |
 | F0-05 Entorno 7/7 | Hecho | Este documento |
-| F0-06 Revisión de diseño | Pendiente | Ligado a F0-03 |
+| F0-06 Revisión de diseño | Parcial | Aprobado por Landa; falta firma de Omar |
 | F0-07 Decisiones D-C3 | Hecho | D-16–D-20; PR #27 abierto |
-| F0-08 App TOTP | Pendiente | Acción de Landa/Omar en dispositivo |
+| F0-08 App TOTP | Parcial | Reloj validado contra `time.windows.com` (+0.55 s); app en teléfono pendiente de confirmación física |
 | F0-09 Plan, README y evidencias | Hecho en rama | PR #26; evidencias en `04_pruebas/raw/` |
 
 ## Bloqueos vigentes
 
 1. **Gate 2 abierto:** no se fusiona nada a `main`.
-2. **CODEOWNERS:** solo `@FranAC18` en C3 y `software/`; falta el usuario de Landa.
+2. **CODEOWNERS:** `@OmarFProg` y `@Angellanda10` ya figuran en C3 y `software/` (verificado en `.github/CODEOWNERS`); el README de C3 conserva la nota antigua.
 3. **C2:** sin `ATA-01..06` / `INS-01`; los campos "Antes" de las fichas quedan pendientes.
+4. **C03/C04:** al no estar en `main`, C02 registra la sesión con `registrarSesion()` de v0.1. Debe rebasarse y cambiar a las firmas del contrato 4.2 cuando Omar fusione esos controles.
 
 ## SHA256 de evidencias
 
@@ -79,4 +99,9 @@ acf0842c40102b2531b53c019e8a2c5f0dabc82fe76b780dec40c1756631c535  raw/EV-C3-ENDU
 d7be913d2881cb9b50502e49fee7ddacf033cf492faa4059d6e797da817dbc93  raw/EV-C3-ENDURE-CTL-T1-C01-01_tests.log
 39325e43456ca2ba6f15ce634c9646c9e31a9bba0b8c3d0cf58ea531238e9386  raw/EV-C3-ENDURE-CTL-T1-C01-02_ins01.log
 473ee64f44802f6b3a99943f6267971fd03a326e6f760f0ba33b8903eed0744b  raw/EV-C3-ENDURE-CTL-T1-C01-03_smoke.log
+94c31998307114d42703965a4ffa68717e117d35515813bdd67f9770203fbeb8  raw/EV-C3-ENDURE-CTL-T1-C02-02_replay_401.log
+c31385bc9558cd93014f06cbc58b594923e9f1031430bf8794ced8184121903b  raw/EV-C3-ENDURE-CTL-T1-C02-03_iam_tests.log
+374dccec209072ceacd4a90c5bb0207ed2d7bcc94988aadaa109e3d050381481  raw/EV-C3-ENDURE-CTL-T1-C02-05_smoke.log
+7d007022f085789d202c291c6cdd1a41a20e12657af26d7641e7a1f755ea4027  capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png
+f310446b424c423a3da2a3a96f85d06b8f88e138f0b92d8eac152d869f459b11  capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png
 ```
