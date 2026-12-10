@@ -31,6 +31,7 @@ const config = {
   },
   jwtSecret: process.env.JWT_SECRET || 'clave-laboratorio-sga-v01-solo-local',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h',
+  bcryptCost: Math.max(12, Number(process.env.BCRYPT_COST || 12) || 12),
 };
 
 module.exports = config;

@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { query, closePool } = require('../src/config/db');
+const { rehashSemilla } = require('./seguridad_semilla');
 
 async function seed() {
   const seedPath = path.resolve(
@@ -12,6 +13,7 @@ async function seed() {
   const sql = fs.readFileSync(seedPath, 'utf8');
   await query(sql);
   console.log('[DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql');
+  await rehashSemilla();
 }
 
 if (require.main === module) {

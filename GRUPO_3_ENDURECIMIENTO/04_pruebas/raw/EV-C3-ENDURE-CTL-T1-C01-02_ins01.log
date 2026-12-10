@@ -1,0 +1,21 @@
+EV-C3-ENDURE-CTL-T1-C01-02_ins01.log
+Fecha: 2026-12-10T15:29:01Z
+Estacion: Omar (Windows 10 x64)
+Comando: docker exec sga_iam_postgres psql -U postgres -d sga_iam_lab -c "SELECT id, correo, LEFT(password_hash,7) AS prefijo, LENGTH(password_hash) AS largo FROM usuarios ORDER BY id;"
+
+ id |          correo          | prefijo | largo 
+----+--------------------------+---------+-------
+  1 | admin1@example.test      | $2b$12$ |    60
+  2 | admin2@example.test      | $2b$12$ |    60
+  3 | docente1@example.test    | $2b$12$ |    60
+  4 | docente2@example.test    | $2b$12$ |    60
+  5 | docente3@example.test    | $2b$12$ |    60
+  6 | docente4@example.test    | $2b$12$ |    60
+  7 | estudiante1@example.test | $2b$12$ |    60
+  8 | estudiante2@example.test | $2b$12$ |    60
+  9 | estudiante3@example.test | $2b$12$ |    60
+ 10 | estudiante4@example.test | $2b$12$ |    60
+ 11 | estudiante5@example.test | $2b$12$ |    60
+ 12 | estudiante6@example.test | $2b$12$ |    60
+(12 rows)
+

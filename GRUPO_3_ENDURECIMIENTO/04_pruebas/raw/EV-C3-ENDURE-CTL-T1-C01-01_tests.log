@@ -1,0 +1,31 @@
+EV-C3-ENDURE-CTL-T1-C01-01_tests.log
+Fecha: 2026-12-10T15:28:48Z
+Estacion: Omar (Windows 10 x64)
+Rama: c3/omar/feat-ctl-t1-c01-bcrypt
+SHA de referencia: 39494f4 (base main; arbol de trabajo C01 antes del commit)
+Entorno: Node v24.22.1 | npm 11.19.1 | PostgreSQL 16-alpine
+
+$ npm run c01
+
+> sga-iam-laboratorio@0.1.0 c01
+> node --test tests/c01.test.js
+
+▶ CTL-T1-C01 — bcrypt, rehash y politica de contrasenas
+  ✔ genera y verifica bcrypt con coste 12 y 60 caracteres (1200.0208ms)
+  ✔ acepta un SHA-1 legado con comparacion de tiempo constante (1.6187ms)
+  ✔ necesitaRehash distingue bcrypt 12 de costes menores e invalidos (379.4961ms)
+  ✔ aplica la politica de 12..72 bytes y rechaza claves comunes (1.1803ms)
+  ✔ el hash senuelo tiene coste 12 y no valida una clave arbitraria (370.0167ms)
+[SEGURIDAD] Hashes migrados a bcrypt: 0
+  ✔ la semilla deja 12 hashes bcrypt y el rehash es idempotente (73.1833ms)
+  ✔ rehashea un SHA-1 legado en el primer login valido (1138.4391ms)
+  ✔ no rehashea cuando la contrasena es incorrecta (417.2897ms)
+✔ CTL-T1-C01 — bcrypt, rehash y politica de contrasenas (3682.9485ms)
+ℹ tests 8
+ℹ suites 1
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4558.0359
