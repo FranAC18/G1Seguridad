@@ -18,9 +18,11 @@ Debe devolver **10 identidades distintas**, una por integrante, sin cuentas comp
 | 6 | Jordy Caranqui | C4 | Pentester de verificación | `@JordyAC` | *(completar al aceptar)* | Invitado (write) |
 | 7 | Landa | C3 | Frontend / IAM UI | `@pendiente` | *(pendiente)* | Pendiente invitación |
 | 8 | Miguel | C2 | Responsable normativo / STRIDE | `@pendiente` | *(pendiente)* | Pendiente invitación |
-| 9 | Omar | C3 | Backend / Subdelegado Integraciones | `@pendiente` | *(pendiente)* | Pendiente invitación |
+| 9 | Omar Figueroa | C3 | Backend / Subdelegado Integraciones | `@OmarFProg` | `omar.figueroa@espoch.edu.ec` | Cuenta autenticada con acceso de escritura (push dry-run OK) |
 | 10 | Patricio | C2 | Pentester de diagnóstico | `@Patoexe` | *(completar al aceptar)* | Invitado (write) |
 
+> **Pendiente C3:** Landa debe confirmar usuario GitHub y correo de commit. Sin ese dato no se puede completar `/GRUPO_3_ENDURECIMIENTO/` ni `/software/` en `CODEOWNERS` (bloquea la aprobación de PR de C02 y de la UI). Responsable: Landa; seguimiento: Omar (#19).
+>
 > **Invitación adicional registrada en GitHub:** `@Alava2003` (write, pendiente confirmar a qué integrante de la tabla anterior corresponde para actualizar su fila y `CODEOWNERS`).
 
 ## Configuración recomendada por integrante
