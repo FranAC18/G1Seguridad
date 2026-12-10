@@ -1,0 +1,4 @@
+﻿"Prueba","Metrica","Valor","Unidad","Estado","Evidencia"
+"ATA-06","Cuentas accedidas con la contrasena filtrada","0 de 12","cuentas","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-02_powershell.log"
+"ATA-06","Cuentas accedidas (detalle)","ninguna","correos ficticios","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-02_powershell.log"
+"ATA-06","Respuestas por codigo HTTP","HTTP 500: 12","de 12 intentos","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-02_powershell.log"
