@@ -1,0 +1,13 @@
+ID,Riesgo,Activo,Probabilidad,Impacto,Severidad,Control,Tratamiento propuesto,Responsable
+R01,Intentos de acceso sin bloqueo,Cuentas,4,4,16,T1-C05,Bloqueo temporal,C3
+R02,Acceso sin segundo factor,Cuentas,4,4,16,T1-C02,Implementar TOTP,C3
+R03,Hash de contraseña rápido sin sal,Credenciales,4,5,20,T1-C01,Usar Argon2id o bcrypt,C3
+R04,Token utilizable despues del cierre,Sesiones,4,4,16,T1-C03,Revocar sesiones y tokens,C3
+R05,Refresh token reutilizable,Sesiones,4,4,16,T1-C03,Rotar y revocar refresh tokens,C3
+R06,Sesiones simultaneas sin control,Sesiones,3,3,9,T1-C04,Aplicar sesión unica,C3
+R07,Consulta de notas de otra persona,Calificaciones,4,4,16,T1-C06,Validar propiedad del recurso,C3
+R08,Modificacion de perfil ajeno,Datos de usuario,4,4,16,T1-C06,Verificar rol y propiedad,C3
+R09,Exposicion de listados completos,Datos academicos,4,4,16,T1-C06,Filtrar segun usuario y rol,C3
+R10,Mensajes que revelan estado de cuentas,Identidades,3,3,9,T1-C05,Usar respuestas genericas,C3
+R11,Renovacion de cuenta inactiva,Sesiones,4,4,16,T1-C03,Comprobar estado de la cuenta,C3
+R12,Desactivacion de cuenta ajena,Disponibilidad,4,4,16,T1-C06,Restringir cambio de estado,C3
