@@ -16,4 +16,4 @@ La referencia 410-13 numeral 3 trata la estandarización de identificación, aut
 
 ## Advertencia de comparabilidad
 
-Las capturas y logs corresponden a sus ejecuciones reales y a una referencia Git documentada. El hecho de que el árbol `software/` coincida con el tag no verifica íntegramente la imagen de Docker ejecutada. C4 debe acordar el mismo estado, herramientas y datos con C2 y C3, y registrar cualquier diferencia. En particular, ATA-01 y ATA-06 están afectados por respuestas HTTP 500, y ATA-04 no prueba la reutilización de un TOTP válido.
+Las capturas y logs corresponden a sus ejecuciones reales y a una referencia Git documentada. El hecho de que el árbol `software/` coincida con el tag no verifica íntegramente la imagen de Docker ejecutada. C4 debe acordar el mismo estado, herramientas y datos con C2 y C3, y registrar cualquier diferencia. En particular, ATA-04 no prueba la reutilización de un TOTP válido. Una corrida previa de ATA-01 y ATA-06 dio HTTP 500 por un defecto del arnés, ya corregido en `scripts/comun.ps1` y repetido con resultados concluyentes.

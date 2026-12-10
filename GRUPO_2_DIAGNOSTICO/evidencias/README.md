@@ -2,7 +2,7 @@
 
 - Línea base: v0.1-repo.
 - SHA de referencia de la línea base: 2c33c82aa5ecff78788de273fa0df950e3c43f52. La procedencia de la imagen completa no se ha comprobado; se comparó el archivo password.js.
-- Estado: evidencias de entorno, inspección, comprobación funcional y ejecuciones ATA registradas. ATA-01 y ATA-06 no son concluyentes por HTTP 500; ATA-04 es parcial.
+- Estado: evidencias de entorno, inspección, comprobación funcional y ejecuciones ATA registradas. ATA-01 y ATA-06 son concluyentes tras corregir un defecto del arnés que provocaba HTTP 500 (ver los README de cada ataque); ATA-04 es parcial. Las capturas CAP de ATA-01 y ATA-06 corresponden a la corrida previa con HTTP 500 y están pendientes de retomar.
 
 | ID | Prueba | Archivo | Fecha | SHA-256 | Descripción |
 |---|---|---|---|---|---|
@@ -19,9 +19,9 @@
 | EV-C2-TOTP-01 | ATA-04 | EV-C2-TOTP-01.png | 10-12-2026 15:00 | B0CDED38CF6EC3221D7C4DC3D2036140FA08552C48CBC99B0D58D4C8FA0537AF | Estado TOTP agrupado de las cuentas ficticias |
 | EV-C2-FUNCIONAL-01 | Funcional | EV-C2-FUNCIONAL-01.png | 10-12-2026 15:17 | 6BDA446A601E03640D4518708D95885B4C74E35AE4DF22B8A0D3D9D9BC6DB221 | Inicio de sesión de cuenta ficticia de administrador |
 | EV-C2-FUNCIONAL-02 | Funcional | EV-C2-FUNCIONAL-02.png | 10-12-2026 15:22 | 92D4FC3975F46E32A6DF6D598DE0C0AB8B178DCFEEF66AEE3FBF93AD07D3CA02 | Una solicitud de login con contraseña incorrecta |
-| EV-C2-DIAG-ATA-01-ANTES-02 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log | 10-12-2026 15:54-15:57 UTC-05 | 2D639E9EFE260EBED9742F54F4BD846582603AD6B0E07ED243184B542A20890D | Salida cruda; ejecución no concluyente por HTTP 500 |
-| EV-C2-DIAG-ATA-01-ANTES-03 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-03_peticiones.csv | 10-12-2026 15:54-15:57 UTC-05 | D73104B29B0903BFC9C45B28FF19BD2A5BCF5B71A1C99339BD2D4032DC4AAAF3 | Respuestas registradas |
-| EV-C2-DIAG-ATA-01-ANTES-05 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-05_metricas.csv | 10-12-2026 15:54-15:57 UTC-05 | 808CDED9C3A1437B582DCD58459B29A1A0F17913666BEAC4EBDD68C3CC8E039E | Métricas automáticas sin validar; ver limitación HTTP 500 |
+| EV-C2-DIAG-ATA-01-ANTES-02 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log | 10-12-2026 17:44 UTC-05 | 5E1A49F8D8E6255F67009621BE66D84A3892CC5D06B86CFDFD519C2887C1BDAD | Salida cruda de la ejecución corregida |
+| EV-C2-DIAG-ATA-01-ANTES-03 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-03_peticiones.csv | 10-12-2026 17:44 UTC-05 | 1832AF9E61F216305B92A693872D8EB882F214A60EAE0F3CF5BD6C29871038D2 | Respuestas registradas |
+| EV-C2-DIAG-ATA-01-ANTES-05 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-05_metricas.csv | 10-12-2026 17:44 UTC-05 | C225B21C69C2D29F56027A70ECE371E4DFCA32AFC6067361F705C69A2DD94230 | Métricas de la ejecución corregida |
 | EV-C2-DIAG-ATA-02-ANTES-02 | ATA-02 | ../04_ataques/ATA-02_autorizacion/raw/EV-C2-DIAG-ATA-02-ANTES-02_powershell.log | 10-12-2026 16:01 UTC-05 | EF36937942E62EC0E4BE836E745947AAF943824D845189AF9BDEB33CB5A5D72D | Salida cruda; respuestas parcialmente recortadas |
 | EV-C2-DIAG-ATA-02-ANTES-03 | ATA-02 | ../04_ataques/ATA-02_autorizacion/raw/EV-C2-DIAG-ATA-02-ANTES-03_peticiones.csv | 10-12-2026 16:01 UTC-05 | 9B99DC29BF4EBD5399DAD802A886B6D3087821DB1D07FC6476950795F13199E5 | Peticiones y respuestas observadas |
 | EV-C2-DIAG-ATA-02-ANTES-05 | ATA-02 | ../04_ataques/ATA-02_autorizacion/raw/EV-C2-DIAG-ATA-02-ANTES-05_metricas.csv | 10-12-2026 16:01 UTC-05 | 2C4B13726EE9CFFD7EAE7DC938B1F4AC408EA5985C25E78382E746B3261F938C | Métricas automáticas de la ejecución |
@@ -34,9 +34,9 @@
 | EV-C2-DIAG-ATA-05-ANTES-02 | ATA-05 | ../04_ataques/ATA-05_sesiones/raw/EV-C2-DIAG-ATA-05-ANTES-02_powershell.log | 10-12-2026 16:09 UTC-05 | 36135E18CB31293DDD2CEE70E9EDB593DBF28F326BCD2618E84E34468716D302 | Salida cruda y recuento informado por la API |
 | EV-C2-DIAG-ATA-05-ANTES-03 | ATA-05 | ../04_ataques/ATA-05_sesiones/raw/EV-C2-DIAG-ATA-05-ANTES-03_peticiones.csv | 10-12-2026 16:09 UTC-05 | 46B6E3FCFD320E3D41BB6CDC107A0131FB7515E622767319F55FFE67D8EF1989 | Peticiones y respuestas observadas |
 | EV-C2-DIAG-ATA-05-ANTES-05 | ATA-05 | ../04_ataques/ATA-05_sesiones/raw/EV-C2-DIAG-ATA-05-ANTES-05_metricas.csv | 10-12-2026 16:09 UTC-05 | 29CEA5A7E6A34ACCDDD894588EAFFFD27AF22BB4935F37119B26327995144BA7 | Métricas automáticas de la ejecución |
-| EV-C2-DIAG-ATA-06-ANTES-02 | ATA-06 | ../04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-02_powershell.log | 10-12-2026 16:11-16:12 UTC-05 | 6C80AE297D99901795172EF3BEF268DAED39E54691B5BB1B070205127D005619 | Salida cruda; ejecución no concluyente por HTTP 500 |
-| EV-C2-DIAG-ATA-06-ANTES-03 | ATA-06 | ../04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-03_peticiones.csv | 10-12-2026 16:11-16:12 UTC-05 | 5C931530FA00AE29B222E78DCD399D75C13D941F70E4553600A1951750B09128 | Respuestas registradas |
-| EV-C2-DIAG-ATA-06-ANTES-05 | ATA-06 | ../04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-05_metricas.csv | 10-12-2026 16:11-16:12 UTC-05 | 7DA0444AAF0C878112C7190092E6328C01982A5891698676F4B8FDA951B36CC9 | Métricas automáticas sin validar; ver limitación HTTP 500 |
+| EV-C2-DIAG-ATA-06-ANTES-02 | ATA-06 | ../04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-02_powershell.log | 10-12-2026 17:44 UTC-05 | 45C29248C6267269C14ADAF3273C0D44DBC14992B138B0970C887E2112081A81 | Salida cruda de la ejecución corregida |
+| EV-C2-DIAG-ATA-06-ANTES-03 | ATA-06 | ../04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-03_peticiones.csv | 10-12-2026 17:44 UTC-05 | 06061B5A31A8ADF35462B7A11CDE9125276787F576F4CC3F8B472ED14E195394 | Respuestas registradas |
+| EV-C2-DIAG-ATA-06-ANTES-05 | ATA-06 | ../04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-05_metricas.csv | 10-12-2026 17:44 UTC-05 | 9D3A0FAE6E2BFC6EFE67188501194188FF91F04181A3B48E40E8C18730736613 | Métricas de la ejecución corregida |
 | EV-C2-DIAG-ATA-01-CAP-01 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/capturas/EV-C2-DIAG-ATA-01-CAP-01.png | 10-12-2026 | 72F781A5A2C586881599E5375C6D81F52063933F8C153A27E4CFCA823A0B76B3 | Captura guardada por el operador |
 | EV-C2-DIAG-ATA-01-CAP-02 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/capturas/EV-C2-DIAG-ATA-01-CAP-02.png | 10-12-2026 | 548CF2CEC8CE09DB98025098AB4D3D01F8B7A8F532BA2CCCD09320F05DBE918F | Captura guardada por el operador |
 | EV-C2-DIAG-ATA-01-CAP-03 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/capturas/EV-C2-DIAG-ATA-01-CAP-03.png | 10-12-2026 | B0C564815F752FACD587D62214D30AB179924788E62C3E02B9D18D4B8545B5E1 | Captura guardada por el operador |

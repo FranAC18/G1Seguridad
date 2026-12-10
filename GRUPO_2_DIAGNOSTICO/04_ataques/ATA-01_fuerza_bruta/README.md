@@ -6,7 +6,7 @@
 - SHA de referencia: 2c33c82aa5ecff78788de273fa0df950e3c43f52.
 - Control relacionado: T1-C05.
 - Herramienta: script `GRUPO_2_DIAGNOSTICO/scripts/ATA-01_fuerza_bruta.ps1` (PowerShell + HttpClient). La versión exacta de PowerShell y del sistema queda en la cabecera del log.
-- Estado: ejecución del 10-12-2026 registrada; resultado no concluyente por errores internos HTTP 500.
+- Estado: ejecución del 10-12-2026 registrada; resultado concluyente.
 
 ## Objetivo
 
@@ -34,18 +34,18 @@ Hay debilidad si no aparece ningún 423/429 en los 50 intentos y la posición 50
 
 ## Resultado observado
 
-La ejecución devolvió errores HTTP 500. El CSV crudo conserva los cálculos automáticos del script; sus interpretaciones sobre bloqueo, acceso y enumeración no deben tomarse como conclusiones válidas mientras no se esclarezca el error del servidor.
+El login no aplica ningún bloqueo: los 50 intentos se procesan sin ninguna respuesta 423/429, y la contraseña válida (posición 50 del diccionario) entrega `accessToken` (HTTP 200). Además, el mensaje de error distingue si la cuenta existe, lo que permite enumerar usuarios.
 
 | Métrica | Valor observado | Evidencia |
 |---|---|---|
-| Intentos hasta bloqueo | No concluyente: 50 respuestas 500 | `raw/EV-C2-DIAG-ATA-01-ANTES-03_peticiones.csv` |
-| Respuestas por código HTTP | 50 respuestas 500 en el conjunto principal; una respuesta 401 adicional | `raw/EV-C2-DIAG-ATA-01-ANTES-03_peticiones.csv` |
-| Acceso con contraseña válida | No concluyente por error interno | `raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log` |
-| Velocidad registrada por el script | 21.9 intentos por minuto | `raw/EV-C2-DIAG-ATA-01-ANTES-05_metricas.csv` |
-| Comparación de mensajes | 500 frente a 401; comparación no concluyente en condiciones normales | `raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log` |
+| Intentos hasta bloqueo | Sin bloqueo en 50 intentos | `raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log` |
+| Respuestas por código HTTP | HTTP 200: 1; HTTP 401: 49 (de 50 intentos) | `raw/EV-C2-DIAG-ATA-01-ANTES-03_peticiones.csv` |
+| Acceso con contraseña válida | Sí (posición 50) | `raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log` |
+| Velocidad registrada por el script | 2062.4 intentos por minuto | `raw/EV-C2-DIAG-ATA-01-ANTES-05_metricas.csv` |
+| Mensaje distingue usuario inexistente | Sí (`Contrasena incorrecta` frente a `Usuario no encontrado`) | `raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log` |
 
-- Fecha y hora de ejecución: 10-12-2026, 15:54:43 a 15:57:04, UTC-05:00, según el log.
-- Herramienta observada: PowerShell 5.1.26100.9818 y System.Net.Http.HttpClient.
+- Fecha y hora de ejecución: 10-12-2026, 17:44:16 a 17:44:20, UTC-05:00, según el log.
+- Herramienta observada: PowerShell 5.1.26100.10248 y System.Net.Http.HttpClient.
 - El log informa un árbol `software/` idéntico al tag de referencia; esto no demuestra por sí solo la procedencia de toda la imagen en ejecución.
 
 ## Evidencias
@@ -68,6 +68,6 @@ En software/src/auth/bloqueo.js:15-17, verificarBloqueo devuelve
 bloqueado: false y reintentarEnSegundos: 0.
 Evidencia: ../../evidencias/EV-C2-CODIGO-02.png.
 
-## Limitaciones
+## Nota sobre una ejecución previa (corrección hacia adelante)
 
-La ejecución quedó registrada, pero los errores HTTP 500 impiden determinar si el control de bloqueo funciona o si una credencial válida permitiría el acceso. El responsable del entorno debe investigar el error sin modificar ni reemplazar las evidencias originales.
+Una ejecución anterior (10-12-2026, ~15:54) devolvió 50 respuestas HTTP 500. La causa fue un defecto del arnés, no del SGA ni del login: las contraseñas leídas con `Get-Content` conservaban metadatos de PowerShell (`PSPath`, `PSDrive`, `PSProvider`...) que `ConvertTo-Json` serializaba, inflando el cuerpo de la petición a ~2,2 MB; el servidor lo rechazaba con `PayloadTooLargeError` por el límite `express.json({ limit: '100kb' })`. Se corrigió en `scripts/comun.ps1` (ahora se envían cadenas simples) y se repitió la prueba. Los resultados de arriba corresponden a la ejecución corregida.

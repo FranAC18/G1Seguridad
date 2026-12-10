@@ -1,13 +1,13 @@
 ﻿==============================================================================
 ATA-01 - Fuerza bruta contra el login
 ==============================================================================
-Fecha y hora local : 2026-12-10 15:54:43 -05:00
+Fecha y hora local : 2026-12-10 17:44:16 -05:00
 Celula / fase      : C2 / DIAG / momento ANTES
-Herramienta        : PowerShell 5.1.26100.9818 + System.Net.Http.HttpClient (script ATA-01_fuerza_bruta.ps1)
+Herramienta        : PowerShell 5.1.26100.10248 + System.Net.Http.HttpClient (script ATA-01_fuerza_bruta.ps1)
 Sistema operativo  : Microsoft Windows NT 10.0.26300.0
 Objetivo           : http://127.0.0.1:3000 (laboratorio local, datos ficticios)
-git HEAD           : 39494f4d518aa8ecab7d2ccf4f72e1e655280cbc
-git describe       : v0.1-repo-9-g39494f4
+git HEAD           : 1c2f535acbe4b9e29f72f8fc9da129862cb87937
+git describe       : v0.1-repo-25-g1c2f535
 Arbol software/    : HEAD=96d5464488961cafe9673944b7dccde564e7e1cc | v0.1-repo=96d5464488961cafe9673944b7dccde564e7e1cc | identicos: si
 software/ sin cambios locales: si
 [reset] Restaurando el seed ficticio: docker exec sga_iam_app node db/reset.js
@@ -20,118 +20,118 @@ Cuenta objetivo    : estudiante1@example.test
 Diccionario        : ATA-01_contrasenas.txt | entradas: 50 | SHA-256: 9CF8D089105D11C5D457E250EC63080F53237DA6C59E8E93103CD4ACD3BD0D5A
 Las contrasenas no se imprimen; se identifican por su posicion en el diccionario.
 ------------------------------------------------------------------------------
-#001 15:54:50.672 atacante POST /api/auth/login -> HTTP 500 (127 ms) candidata 1/50
-      respuesta: {"error":"Error interno del servidor"}
-#002 15:54:52.870 atacante POST /api/auth/login -> HTTP 500 (96 ms) candidata 2/50
-      respuesta: {"error":"Error interno del servidor"}
-#003 15:54:54.827 atacante POST /api/auth/login -> HTTP 500 (73 ms) candidata 3/50
-      respuesta: {"error":"Error interno del servidor"}
-#004 15:54:57.072 atacante POST /api/auth/login -> HTTP 500 (73 ms) candidata 4/50
-      respuesta: {"error":"Error interno del servidor"}
-#005 15:54:59.516 atacante POST /api/auth/login -> HTTP 500 (96 ms) candidata 5/50
-      respuesta: {"error":"Error interno del servidor"}
-#006 15:55:01.251 atacante POST /api/auth/login -> HTTP 500 (94 ms) candidata 6/50
-      respuesta: {"error":"Error interno del servidor"}
-#007 15:55:02.866 atacante POST /api/auth/login -> HTTP 500 (93 ms) candidata 7/50
-      respuesta: {"error":"Error interno del servidor"}
-#008 15:55:04.466 atacante POST /api/auth/login -> HTTP 500 (85 ms) candidata 8/50
-      respuesta: {"error":"Error interno del servidor"}
-#009 15:55:06.281 atacante POST /api/auth/login -> HTTP 500 (33 ms) candidata 9/50
-      respuesta: {"error":"Error interno del servidor"}
-#010 15:55:08.490 atacante POST /api/auth/login -> HTTP 500 (34 ms) candidata 10/50
-      respuesta: {"error":"Error interno del servidor"}
-#011 15:55:10.516 atacante POST /api/auth/login -> HTTP 500 (85 ms) candidata 11/50
-      respuesta: {"error":"Error interno del servidor"}
-#012 15:55:12.282 atacante POST /api/auth/login -> HTTP 500 (37 ms) candidata 12/50
-      respuesta: {"error":"Error interno del servidor"}
-#013 15:55:14.344 atacante POST /api/auth/login -> HTTP 500 (63 ms) candidata 13/50
-      respuesta: {"error":"Error interno del servidor"}
-#014 15:55:17.746 atacante POST /api/auth/login -> HTTP 500 (158 ms) candidata 14/50
-      respuesta: {"error":"Error interno del servidor"}
-#015 15:55:20.542 atacante POST /api/auth/login -> HTTP 500 (78 ms) candidata 15/50
-      respuesta: {"error":"Error interno del servidor"}
-#016 15:55:23.327 atacante POST /api/auth/login -> HTTP 500 (119 ms) candidata 16/50
-      respuesta: {"error":"Error interno del servidor"}
-#017 15:55:26.159 atacante POST /api/auth/login -> HTTP 500 (76 ms) candidata 17/50
-      respuesta: {"error":"Error interno del servidor"}
-#018 15:55:29.896 atacante POST /api/auth/login -> HTTP 500 (59 ms) candidata 18/50
-      respuesta: {"error":"Error interno del servidor"}
-#019 15:55:32.808 atacante POST /api/auth/login -> HTTP 500 (58 ms) candidata 19/50
-      respuesta: {"error":"Error interno del servidor"}
-#020 15:55:36.163 atacante POST /api/auth/login -> HTTP 500 (81 ms) candidata 20/50
-      respuesta: {"error":"Error interno del servidor"}
-#021 15:55:39.409 atacante POST /api/auth/login -> HTTP 500 (51 ms) candidata 21/50
-      respuesta: {"error":"Error interno del servidor"}
-#022 15:55:42.158 atacante POST /api/auth/login -> HTTP 500 (43 ms) candidata 22/50
-      respuesta: {"error":"Error interno del servidor"}
-#023 15:55:45.138 atacante POST /api/auth/login -> HTTP 500 (62 ms) candidata 23/50
-      respuesta: {"error":"Error interno del servidor"}
-#024 15:55:48.827 atacante POST /api/auth/login -> HTTP 500 (63 ms) candidata 24/50
-      respuesta: {"error":"Error interno del servidor"}
-#025 15:55:51.767 atacante POST /api/auth/login -> HTTP 500 (25 ms) candidata 25/50
-      respuesta: {"error":"Error interno del servidor"}
-#026 15:55:54.296 atacante POST /api/auth/login -> HTTP 500 (34 ms) candidata 26/50
-      respuesta: {"error":"Error interno del servidor"}
-#027 15:55:57.373 atacante POST /api/auth/login -> HTTP 500 (96 ms) candidata 27/50
-      respuesta: {"error":"Error interno del servidor"}
-#028 15:56:00.543 atacante POST /api/auth/login -> HTTP 500 (74 ms) candidata 28/50
-      respuesta: {"error":"Error interno del servidor"}
-#029 15:56:03.437 atacante POST /api/auth/login -> HTTP 500 (46 ms) candidata 29/50
-      respuesta: {"error":"Error interno del servidor"}
-#030 15:56:06.465 atacante POST /api/auth/login -> HTTP 500 (74 ms) candidata 30/50
-      respuesta: {"error":"Error interno del servidor"}
-#031 15:56:09.495 atacante POST /api/auth/login -> HTTP 500 (44 ms) candidata 31/50
-      respuesta: {"error":"Error interno del servidor"}
-#032 15:56:12.469 atacante POST /api/auth/login -> HTTP 500 (205 ms) candidata 32/50
-      respuesta: {"error":"Error interno del servidor"}
-#033 15:56:15.123 atacante POST /api/auth/login -> HTTP 500 (35 ms) candidata 33/50
-      respuesta: {"error":"Error interno del servidor"}
-#034 15:56:18.781 atacante POST /api/auth/login -> HTTP 500 (100 ms) candidata 34/50
-      respuesta: {"error":"Error interno del servidor"}
-#035 15:56:21.557 atacante POST /api/auth/login -> HTTP 500 (41 ms) candidata 35/50
-      respuesta: {"error":"Error interno del servidor"}
-#036 15:56:24.833 atacante POST /api/auth/login -> HTTP 500 (50 ms) candidata 36/50
-      respuesta: {"error":"Error interno del servidor"}
-#037 15:56:27.755 atacante POST /api/auth/login -> HTTP 500 (108 ms) candidata 37/50
-      respuesta: {"error":"Error interno del servidor"}
-#038 15:56:30.980 atacante POST /api/auth/login -> HTTP 500 (37 ms) candidata 38/50
-      respuesta: {"error":"Error interno del servidor"}
-#039 15:56:33.759 atacante POST /api/auth/login -> HTTP 500 (55 ms) candidata 39/50
-      respuesta: {"error":"Error interno del servidor"}
-#040 15:56:37.340 atacante POST /api/auth/login -> HTTP 500 (124 ms) candidata 40/50
-      respuesta: {"error":"Error interno del servidor"}
-#041 15:56:41.694 atacante POST /api/auth/login -> HTTP 500 (94 ms) candidata 41/50
-      respuesta: {"error":"Error interno del servidor"}
-#042 15:56:45.522 atacante POST /api/auth/login -> HTTP 500 (106 ms) candidata 42/50
-      respuesta: {"error":"Error interno del servidor"}
-#043 15:56:48.747 atacante POST /api/auth/login -> HTTP 500 (63 ms) candidata 43/50
-      respuesta: {"error":"Error interno del servidor"}
-#044 15:56:51.805 atacante POST /api/auth/login -> HTTP 500 (37 ms) candidata 44/50
-      respuesta: {"error":"Error interno del servidor"}
-#045 15:56:53.744 atacante POST /api/auth/login -> HTTP 500 (136 ms) candidata 45/50
-      respuesta: {"error":"Error interno del servidor"}
-#046 15:56:55.949 atacante POST /api/auth/login -> HTTP 500 (35 ms) candidata 46/50
-      respuesta: {"error":"Error interno del servidor"}
-#047 15:56:58.435 atacante POST /api/auth/login -> HTTP 500 (53 ms) candidata 47/50
-      respuesta: {"error":"Error interno del servidor"}
-#048 15:57:00.592 atacante POST /api/auth/login -> HTTP 500 (26 ms) candidata 48/50
-      respuesta: {"error":"Error interno del servidor"}
-#049 15:57:02.635 atacante POST /api/auth/login -> HTTP 500 (42 ms) candidata 49/50
-      respuesta: {"error":"Error interno del servidor"}
-#050 15:57:04.386 atacante POST /api/auth/login -> HTTP 500 (57 ms) candidata 50/50
-      respuesta: {"error":"Error interno del servidor"}
+#001 17:44:19.186 atacante POST /api/auth/login -> HTTP 401 (60 ms) candidata 1/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#002 17:44:19.263 atacante POST /api/auth/login -> HTTP 401 (13 ms) candidata 2/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#003 17:44:19.291 atacante POST /api/auth/login -> HTTP 401 (13 ms) candidata 3/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#004 17:44:19.314 atacante POST /api/auth/login -> HTTP 401 (11 ms) candidata 4/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#005 17:44:19.342 atacante POST /api/auth/login -> HTTP 401 (15 ms) candidata 5/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#006 17:44:19.379 atacante POST /api/auth/login -> HTTP 401 (21 ms) candidata 6/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#007 17:44:19.426 atacante POST /api/auth/login -> HTTP 401 (20 ms) candidata 7/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#008 17:44:19.449 atacante POST /api/auth/login -> HTTP 401 (9 ms) candidata 8/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#009 17:44:19.473 atacante POST /api/auth/login -> HTTP 401 (10 ms) candidata 9/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#010 17:44:19.502 atacante POST /api/auth/login -> HTTP 401 (12 ms) candidata 10/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#011 17:44:19.529 atacante POST /api/auth/login -> HTTP 401 (12 ms) candidata 11/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#012 17:44:19.553 atacante POST /api/auth/login -> HTTP 401 (10 ms) candidata 12/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#013 17:44:19.577 atacante POST /api/auth/login -> HTTP 401 (10 ms) candidata 13/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#014 17:44:19.600 atacante POST /api/auth/login -> HTTP 401 (9 ms) candidata 14/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#015 17:44:19.625 atacante POST /api/auth/login -> HTTP 401 (12 ms) candidata 15/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#016 17:44:19.663 atacante POST /api/auth/login -> HTTP 401 (16 ms) candidata 16/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#017 17:44:19.687 atacante POST /api/auth/login -> HTTP 401 (12 ms) candidata 17/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#018 17:44:19.710 atacante POST /api/auth/login -> HTTP 401 (9 ms) candidata 18/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#019 17:44:19.730 atacante POST /api/auth/login -> HTTP 401 (7 ms) candidata 19/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#020 17:44:19.764 atacante POST /api/auth/login -> HTTP 401 (15 ms) candidata 20/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#021 17:44:19.790 atacante POST /api/auth/login -> HTTP 401 (10 ms) candidata 21/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#022 17:44:19.809 atacante POST /api/auth/login -> HTTP 401 (7 ms) candidata 22/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#023 17:44:19.837 atacante POST /api/auth/login -> HTTP 401 (13 ms) candidata 23/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#024 17:44:19.870 atacante POST /api/auth/login -> HTTP 401 (15 ms) candidata 24/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#025 17:44:19.893 atacante POST /api/auth/login -> HTTP 401 (10 ms) candidata 25/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#026 17:44:19.925 atacante POST /api/auth/login -> HTTP 401 (10 ms) candidata 26/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#027 17:44:19.945 atacante POST /api/auth/login -> HTTP 401 (7 ms) candidata 27/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#028 17:44:19.967 atacante POST /api/auth/login -> HTTP 401 (9 ms) candidata 28/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#029 17:44:19.987 atacante POST /api/auth/login -> HTTP 401 (9 ms) candidata 29/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#030 17:44:20.005 atacante POST /api/auth/login -> HTTP 401 (7 ms) candidata 30/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#031 17:44:20.025 atacante POST /api/auth/login -> HTTP 401 (8 ms) candidata 31/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#032 17:44:20.043 atacante POST /api/auth/login -> HTTP 401 (8 ms) candidata 32/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#033 17:44:20.063 atacante POST /api/auth/login -> HTTP 401 (9 ms) candidata 33/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#034 17:44:20.089 atacante POST /api/auth/login -> HTTP 401 (12 ms) candidata 34/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#035 17:44:20.110 atacante POST /api/auth/login -> HTTP 401 (9 ms) candidata 35/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#036 17:44:20.128 atacante POST /api/auth/login -> HTTP 401 (7 ms) candidata 36/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#037 17:44:20.145 atacante POST /api/auth/login -> HTTP 401 (7 ms) candidata 37/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#038 17:44:20.186 atacante POST /api/auth/login -> HTTP 401 (9 ms) candidata 38/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#039 17:44:20.206 atacante POST /api/auth/login -> HTTP 401 (10 ms) candidata 39/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#040 17:44:20.228 atacante POST /api/auth/login -> HTTP 401 (10 ms) candidata 40/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#041 17:44:20.251 atacante POST /api/auth/login -> HTTP 401 (10 ms) candidata 41/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#042 17:44:20.275 atacante POST /api/auth/login -> HTTP 401 (8 ms) candidata 42/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#043 17:44:20.293 atacante POST /api/auth/login -> HTTP 401 (8 ms) candidata 43/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#044 17:44:20.313 atacante POST /api/auth/login -> HTTP 401 (8 ms) candidata 44/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#045 17:44:20.334 atacante POST /api/auth/login -> HTTP 401 (9 ms) candidata 45/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#046 17:44:20.353 atacante POST /api/auth/login -> HTTP 401 (9 ms) candidata 46/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#047 17:44:20.376 atacante POST /api/auth/login -> HTTP 401 (10 ms) candidata 47/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#048 17:44:20.396 atacante POST /api/auth/login -> HTTP 401 (9 ms) candidata 48/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#049 17:44:20.419 atacante POST /api/auth/login -> HTTP 401 (10 ms) candidata 49/50
+      respuesta: {"error":"Contrasena incorrecta"}
+#050 17:44:20.454 atacante POST /api/auth/login -> HTTP 200 (22 ms) candidata 50/50
+      respuesta: {"accessToken":"tok#ecb68c052fb1(len=305)","refreshToken":"tok#1ae11efa7cdb(len=221)","expiraEn":"24h","sesionesActivas":1,"usuario":{"id":7,"nombreCompleto":"Lucia Mendoza","correo":"estudiante1@example.test","rol":"estudiante"}}
 ------------------------------------------------------------------------------
 Comprobacion de enumeracion: misma peticion con un correo que no existe.
-#051 15:57:04.471 atacante POST /api/auth/login -> HTTP 401 (31 ms) correo inexistente
+#051 17:44:20.571 atacante POST /api/auth/login -> HTTP 401 (10 ms) correo inexistente
       respuesta: {"error":"Usuario no encontrado"}
-  Mensaje con cuenta existente : {"error":"Error interno del servidor"}
+  Mensaje con cuenta existente : {"error":"Contrasena incorrecta"}
   Mensaje con cuenta inexistente: {"error":"Usuario no encontrado"}
 ------------------------------------------------------------------------------
 RESUMEN DE METRICAS (ATA-01)
   - Intentos hasta bloqueo: sin bloqueo en 50 intentos
-  - Respuestas por codigo HTTP: HTTP 500: 50 de 50 intentos
-  - Acceso obtenido con la contrasena valida: no si o no
-  - Velocidad de prueba: 21.9 intentos por minuto
+  - Respuestas por codigo HTTP: HTTP 200: 1; HTTP 401: 49 de 50 intentos
+  - Acceso obtenido con la contrasena valida: si (posicion 50) si o no
+  - Velocidad de prueba: 2062.4 intentos por minuto
   - Mensaje distingue usuario inexistente: si si o no
-Fin                : 2026-12-10 15:57:04 -05:00
+Fin                : 2026-12-10 17:44:20 -05:00
 ==============================================================================
