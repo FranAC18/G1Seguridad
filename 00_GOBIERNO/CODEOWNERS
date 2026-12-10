@@ -1,17 +1,17 @@
 # CODEOWNERS — Grupo 1 (G1Seguridad - SGA IAM)
-# Solo se incluyen colaboradores con acceso aceptado para mantener sintaxis 100% valida en GitHub.
-# Conforme acepten invitaciones (@Jefferxx, @Patoexe, @JordyAC, @Alava2003 y resto del equipo),
-# agregarlos por PR y mantener sincronizado con 00_GOBIERNO/CODEOWNERS (validado por CI).
+# Todos los usuarios listados tienen acceso write/admin activo en FranAC18/G1Seguridad.
+# Mantener sincronizado con 00_GOBIERNO/CODEOWNERS (validado por CI).
+# Pendiente: agregar @JordyAC a GRUPO_4_VERIFICACION y evidencias/ en cuanto acepte invitacion.
 
 *                                   @FranAC18
-/00_GOBIERNO/                       @FranAC18
-/.github/                           @FranAC18
-/GRUPO_1_DEFINICION_SOFTWARE/       @FranAC18
-/GRUPO_2_DIAGNOSTICO/               @FranAC18
-/GRUPO_3_ENDURECIMIENTO/            @FranAC18
-/GRUPO_4_VERIFICACION/              @FranAC18
-/GRUPO_5_DOCUMENTO/                 @Dalex08 @FranAC18
-/GRUPO_6_DIFUSION/                  @FranAC18
-/software/                          @FranAC18
-/plantilla/                         @Dalex08 @FranAC18
-/evidencias/                        @FranAC18
+/00_GOBIERNO/                       @FranAC18 @Jefferxx
+/.github/                           @FranAC18 @Jefferxx
+/GRUPO_1_DEFINICION_SOFTWARE/       @Jefferxx @FranAC18
+/GRUPO_2_DIAGNOSTICO/               @Patoexe @miguel2004-ctrl
+/GRUPO_3_ENDURECIMIENTO/            @OmarFProg @Angellanda10
+/GRUPO_4_VERIFICACION/              @Alava2003 @FranAC18
+/GRUPO_5_DOCUMENTO/                 @papasfritasdev @Dalex08
+/GRUPO_6_DIFUSION/                  @papasfritasdev @Alava2003
+/software/                          @OmarFProg @Angellanda10 @FranAC18
+/plantilla/                         @Dalex08 @papasfritasdev
+/evidencias/                        @Alava2003 @FranAC18
