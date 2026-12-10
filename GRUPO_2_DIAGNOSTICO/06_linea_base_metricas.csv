@@ -1,0 +1,20 @@
+Prueba,Metrica,Valor,Unidad,Estado,Evidencia
+ATA-01,Intentos hasta bloqueo,,intentos,No concluyente: HTTP 500,04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-03_peticiones.csv
+ATA-01,Respuestas por codigo HTTP,50 respuestas HTTP 500,de 50 intentos,Observado con error de servidor,04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-03_peticiones.csv
+ATA-01,Acceso obtenido con la contrasena valida,,si o no,No concluyente: HTTP 500,04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log
+ATA-01,Velocidad de prueba,21.9,intentos por minuto,Registrado por el script con error de servidor,04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-05_metricas.csv
+ATA-01,Mensaje distingue usuario inexistente,,si o no,No concluyente: respuestas 500 y 401,04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log
+ATA-02,Casos ajenos o reservados con HTTP 200,7,de 7 casos,Observado,04_ataques/ATA-02_autorizacion/raw/EV-C2-DIAG-ATA-02-ANTES-03_peticiones.csv
+ATA-02,Solicitud de escritura sobre recurso ajeno,HTTP 200,codigo HTTP,Observado; sin demostrar cambio de valores,04_ataques/ATA-02_autorizacion/raw/EV-C2-DIAG-ATA-02-ANTES-03_peticiones.csv
+ATA-03,Codigo HTTP de acceso tras logout,200,codigo HTTP,Observado,04_ataques/ATA-03_tokens/raw/EV-C2-DIAG-ATA-03-ANTES-03_peticiones.csv
+ATA-03,Refresh aceptado tras logout,si (HTTP 200),si o no,Observado,04_ataques/ATA-03_tokens/raw/EV-C2-DIAG-ATA-03-ANTES-03_peticiones.csv
+ATA-03,Refresh reutilizable,si (HTTP 200 y 200),si o no,Observado,04_ataques/ATA-03_tokens/raw/EV-C2-DIAG-ATA-03-ANTES-03_peticiones.csv
+ATA-03,Vida declarada del access token (exp menos iat),86400,segundos,Calculado a partir del token,04_ataques/ATA-03_tokens/raw/EV-C2-DIAG-ATA-03-ANTES-02_powershell.log
+ATA-04,Acceso sin codigo TOTP con cuenta no enrolada,si (HTTP 200),si o no,Observado,04_ataques/ATA-04_totp/raw/EV-C2-DIAG-ATA-04-ANTES-03_peticiones.csv
+ATA-04,Reutilizacion de codigo TOTP valido,,si o no,Pendiente: se uso un valor arbitrario y cuenta no enrolada,04_ataques/ATA-04_totp/raw/EV-C2-DIAG-ATA-04-ANTES-03_peticiones.csv
+ATA-05,Sesiones activas tras dos inicios (segun la API),2,sesiones,Observado,04_ataques/ATA-05_sesiones/raw/EV-C2-DIAG-ATA-05-ANTES-02_powershell.log
+ATA-05,Tokens que responden HTTP 200 tras 2 inicios,2,de 2 tokens,Observado,04_ataques/ATA-05_sesiones/raw/EV-C2-DIAG-ATA-05-ANTES-03_peticiones.csv
+ATA-06,Cuentas accedidas con la contrasena filtrada,,de 12 cuentas,No concluyente: HTTP 500 en las 12 solicitudes,04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-03_peticiones.csv
+ATA-06,Respuestas con error HTTP 500,12,de 12 solicitudes,Observado,04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-03_peticiones.csv
+INS-01,Formato de hash observado,40 caracteres hexadecimales minusculos,formato,Observado,evidencias/EV-C2-INS-04.png
+INS-01,Longitud del hash observado,40,caracteres,Observado,evidencias/EV-C2-INS-01.png
