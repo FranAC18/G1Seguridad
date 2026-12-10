@@ -1,12 +1,13 @@
 # Regresion PR #30: Bearer desafioToken MFA -> 401
 # Comando: node --test --test-name-pattern='desafioToken MFA|proposito mfa' tests/iam.test.js
-# Fecha: 2026-12-10T09:43:34-05:00
+# Fecha: 2026-12-10T09:45:05-05:00
+# SHA probado: 4228eedb1705306210f0c4850c96c367e92869a2 (arbol limpio)
 
 [TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
 ▶ CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay
-  ✔ el desafioToken MFA no autentica como Bearer en rutas protegidas (203.036ms)
-  ✔ rechaza un JWT con proposito mfa firmado con el secreto de sesion (6.2783ms)
-✔ CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay (741.1179ms)
+  ✔ el desafioToken MFA no autentica como Bearer en rutas protegidas (648.4743ms)
+  ✔ rechaza un JWT con proposito mfa firmado con el secreto de sesion (7.8227ms)
+✔ CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay (1718.8511ms)
 ℹ tests 2
 ℹ suites 1
 ℹ pass 2
@@ -14,4 +15,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1519.3571
+ℹ duration_ms 2849.5922
