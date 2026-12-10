@@ -20,7 +20,7 @@ Línea base de referencia: `v0.1-repo` (`2c33c82aa5ecff78788de273fa0df950e3c43f5
 
 ## Pendientes de Gate 2
 
-1. Retomar las capturas (CAP) de ATA-01 y ATA-06 de la ejecución corregida: las actuales corresponden a la corrida previa con HTTP 500.
+1. Hecho: las capturas CAP de ATA-01 y ATA-06 se retomaron de la ejecución corregida.
 2. Las capturas aportadas están indexadas con SHA-256; revisar la [trazabilidad normativa](10_referencias_y_alcance.md) con la célula normativa y el docente.
 3. Confirmar con C3 qué cuenta se enrola en TOTP para que C4 mida el replay de un código válido en v0.3 (propuesta: `estudiante5`).
 4. Confirmar los integrantes de C2 en el registro oficial: el usuario indicó Eduardo Gines y Miguel Segovia, mientras la guía menciona Patricio y Miguel.

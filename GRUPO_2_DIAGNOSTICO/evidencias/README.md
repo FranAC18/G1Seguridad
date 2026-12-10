@@ -2,7 +2,7 @@
 
 - Línea base: v0.1-repo.
 - SHA de referencia de la línea base: 2c33c82aa5ecff78788de273fa0df950e3c43f52. La procedencia de la imagen completa no se ha comprobado; se comparó el archivo password.js.
-- Estado: evidencias de entorno, inspección, comprobación funcional y ejecuciones ATA registradas. ATA-01 y ATA-06 son concluyentes tras corregir un defecto del arnés que provocaba HTTP 500 (ver los README de cada ataque); ATA-04 es parcial. Las capturas CAP de ATA-01 y ATA-06 corresponden a la corrida previa con HTTP 500 y están pendientes de retomar.
+- Estado: evidencias de entorno, inspección, comprobación funcional y ejecuciones ATA registradas. ATA-01 y ATA-06 son concluyentes tras corregir un defecto del arnés que provocaba HTTP 500 (ver los README de cada ataque); ATA-04 es parcial. Las capturas CAP de ATA-01 y ATA-06 se retomaron de la ejecución corregida.
 
 | ID | Prueba | Archivo | Fecha | SHA-256 | Descripción |
 |---|---|---|---|---|---|
@@ -37,9 +37,8 @@
 | EV-C2-DIAG-ATA-06-ANTES-02 | ATA-06 | ../04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-02_powershell.log | 10-12-2026 17:44 UTC-05 | 45C29248C6267269C14ADAF3273C0D44DBC14992B138B0970C887E2112081A81 | Salida cruda de la ejecución corregida |
 | EV-C2-DIAG-ATA-06-ANTES-03 | ATA-06 | ../04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-03_peticiones.csv | 10-12-2026 17:44 UTC-05 | 06061B5A31A8ADF35462B7A11CDE9125276787F576F4CC3F8B472ED14E195394 | Respuestas registradas |
 | EV-C2-DIAG-ATA-06-ANTES-05 | ATA-06 | ../04_ataques/ATA-06_credenciales/raw/EV-C2-DIAG-ATA-06-ANTES-05_metricas.csv | 10-12-2026 17:44 UTC-05 | 9D3A0FAE6E2BFC6EFE67188501194188FF91F04181A3B48E40E8C18730736613 | Métricas de la ejecución corregida |
-| EV-C2-DIAG-ATA-01-CAP-01 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/capturas/EV-C2-DIAG-ATA-01-CAP-01.png | 10-12-2026 | 72F781A5A2C586881599E5375C6D81F52063933F8C153A27E4CFCA823A0B76B3 | Captura guardada por el operador |
-| EV-C2-DIAG-ATA-01-CAP-02 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/capturas/EV-C2-DIAG-ATA-01-CAP-02.png | 10-12-2026 | 548CF2CEC8CE09DB98025098AB4D3D01F8B7A8F532BA2CCCD09320F05DBE918F | Captura guardada por el operador |
-| EV-C2-DIAG-ATA-01-CAP-03 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/capturas/EV-C2-DIAG-ATA-01-CAP-03.png | 10-12-2026 | B0C564815F752FACD587D62214D30AB179924788E62C3E02B9D18D4B8545B5E1 | Captura guardada por el operador |
+| EV-C2-DIAG-ATA-01-CAP-01 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/capturas/EV-C2-DIAG-ATA-01-CAP-01.png | 10-12-2026 | 66856FFCA66D133AD3D6F8396F6E25A31DB1C87921EB8F1DA26F080467AF6DA7 | Cabecera de la ejecución corregida |
+| EV-C2-DIAG-ATA-01-CAP-02 | ATA-01 | ../04_ataques/ATA-01_fuerza_bruta/capturas/EV-C2-DIAG-ATA-01-CAP-02.png | 10-12-2026 | 3102EBF632BDAADDEE9A7045A4C0611DD1A84C22B6F484A7C35EA9D4D89630B7 | Resumen y enumeración de la ejecución corregida |
 | EV-C2-DIAG-ATA-02-CAP-01 | ATA-02 | ../04_ataques/ATA-02_autorizacion/capturas/EV-C2-DIAG-ATA-02-CAP-01.png | 10-12-2026 | 07B040126EF0469636CE22219DC6B09F4DC668F6AABCB6CDD75A91F22AA89ED8 | Captura guardada por el operador |
 | EV-C2-DIAG-ATA-02-CAP-02 | ATA-02 | ../04_ataques/ATA-02_autorizacion/capturas/EV-C2-DIAG-ATA-02-CAP-02.png | 10-12-2026 | 2F96D1625FD78BDE52459B2B17C0FA1B3A97AB010689ACE5B25FDC3E7750C19B | Captura guardada por el operador |
 | EV-C2-DIAG-ATA-03-CAP-01 | ATA-03 | ../04_ataques/ATA-03_tokens/capturas/EV-C2-DIAG-ATA-03-CAP-01.png | 10-12-2026 | 3AC8118807157E9A622C8FD7B5EB961AD3202F7FABBB78D8AB5DA387D92F9BCE | Captura guardada por el operador |
@@ -48,5 +47,5 @@
 | EV-C2-DIAG-ATA-04-CAP-02 | ATA-04 | ../04_ataques/ATA-04_totp/capturas/EV-C2-DIAG-ATA-04-CAP-02.png | 10-12-2026 | D3385127B747DD9FB04B8DB86B558A83D28582BF8D9AC8A614B467C6CF3C3FCA | Captura guardada por el operador |
 | EV-C2-DIAG-ATA-05-CAP-01 | ATA-05 | ../04_ataques/ATA-05_sesiones/capturas/EV-C2-DIAG-ATA-05-CAP-01.png | 10-12-2026 | 7E8DCC0FA2D587ED10610D3FDE97C5EF8C674F775BE100D5C6E49CFC9B702176 | Captura guardada por el operador |
 | EV-C2-DIAG-ATA-05-CAP-02 | ATA-05 | ../04_ataques/ATA-05_sesiones/capturas/EV-C2-DIAG-ATA-05-CAP-02.png | 10-12-2026 | 5DFAE2FBCF756A3782287EE3A73BBDD8456EA6B3408E965D4BF53C0E5D17ED65 | Captura guardada por el operador |
-| EV-C2-DIAG-ATA-06-CAP-01 | ATA-06 | ../04_ataques/ATA-06_credenciales/capturas/EV-C2-DIAG-ATA-06-CAP-01.png | 10-12-2026 | 957F9684A48A88D416FC3522DDFFC4163989F4FF2156FD264B4717F7CF935E98 | Captura guardada por el operador |
-| EV-C2-DIAG-ATA-06-CAP-02 | ATA-06 | ../04_ataques/ATA-06_credenciales/capturas/EV-C2-DIAG-ATA-06-CAP-02.png | 10-12-2026 | 0D353AF906E71CA9CE1B0E3E55FF1D299D2593830C7398C04BAC3AEB231A0355 | Captura guardada por el operador |
+| EV-C2-DIAG-ATA-06-CAP-01 | ATA-06 | ../04_ataques/ATA-06_credenciales/capturas/EV-C2-DIAG-ATA-06-CAP-01.png | 10-12-2026 | 5233E916D5B4811E863D8344E4CB6E42397EF3342D4F0A26CF422F186A3D1071 | Cabecera de la ejecución corregida |
+| EV-C2-DIAG-ATA-06-CAP-02 | ATA-06 | ../04_ataques/ATA-06_credenciales/capturas/EV-C2-DIAG-ATA-06-CAP-02.png | 10-12-2026 | F7AE68465FCA7FE411FB8B12A19A898F908EAC91BAD0E939F4D89A45ACAEC2B7 | Cuentas comprometidas y resumen de la ejecución corregida |

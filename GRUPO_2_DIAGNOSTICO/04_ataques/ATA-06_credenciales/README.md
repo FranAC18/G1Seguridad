@@ -52,7 +52,7 @@ La contraseña compartida del seed abre 3 de las 12 cuentas (`docente3`, `estudi
 - `raw/EV-C2-DIAG-ATA-06-ANTES-02_powershell.log`: salida completa.
 - `raw/EV-C2-DIAG-ATA-06-ANTES-03_peticiones.csv`: una fila por petición.
 - `raw/EV-C2-DIAG-ATA-06-ANTES-05_metricas.csv`: métricas calculadas.
-- Capturas: `capturas/EV-C2-DIAG-ATA-06-CAP-01.png` y `-CAP-02.png` corresponden a la ejecución previa (HTTP 500); deben retomarse de la ejecución corregida.
+- Capturas: `capturas/EV-C2-DIAG-ATA-06-CAP-01.png` (cabecera) y `-CAP-02.png` (cuentas comprometidas y resumen), de la ejecución corregida.
 - SHA-256 de archivos crudos y capturas: registrados en `../../evidencias/README.md`.
 
 No se publican tokens ni secretos: el log usa huellas `tok#...`.
