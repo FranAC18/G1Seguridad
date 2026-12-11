@@ -64,6 +64,40 @@ UI: single-flight implementado en la rama `c3/landa/feat-ctl-t1-c03-ui-refresh`
 refresh 200 → logout 200; refresh revocado → 401, tokens limpiados y vuelta
 al login. Evidencia: `raw/EV-C3-ENDURE-CTL-T1-C03-06_ui_singleflight.log`.
 
+## CTL-T1-C06 — RBAC y autorización por objeto
+
+- **Fecha:** 2026-12-11
+- **Estación:** Omar (Windows 10 x64)
+- **Rama:** `c3/omar/feat-ctl-t1-c06-autorizacion-objeto`
+- **SHA de referencia:** `ea982aa` (base `main 412cb0c`)
+- **Entorno:** Node v24.22.1 · npm 11.19.1 · PostgreSQL 16-alpine (`127.0.0.1:5433`)
+
+| Prueba | Comando | Resultado |
+|---|---|---|
+| Suite C06 (15 casos) | `cd software && npm run c06` | **15/15 pass, 0 fail** |
+| Regresión C01 | `cd software && npm run c01` | **8/8 pass, 0 fail** |
+| Regresión C03 | `cd software && npm run c03` | **7/7 pass, 0 fail** |
+| Regresión C02 | `cd software && npm run iam` | **9/9 pass, 0 fail** |
+| Regresión C05 | `cd software && npm run c05` | **16/16 pass, 0 fail** |
+| Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
+| Sintaxis | `cd software && npm run check` | exit 0 |
+| Matriz HTTP | `node .tmp/c06_matrix.js` | 403/200/404 según rol y objeto |
+| Auditoría | `SELECT ... WHERE evento='ACCESO_DENEGADO'` | 12 filas revisadas, sin datos del recurso |
+
+Casos: notas propias/ajenas, perfiles propios/ajenos, matrículas,
+materias y notas de compañeros, auditoría solo admin, body con
+`rol`/`correo`/`activo`/`docente_id` inyectado, alta de nota por materia,
+404 sin datos y auditoría de cada 403.
+
+Evidencia cruda: `raw/EV-C3-ENDURE-CTL-T1-C06-01_tests.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C06-02_regresion.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C06-03_matriz_http.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C06-04_auditoria.log`.
+
+Ficha: `02_controles/CTL-T1-C06.md`. Matriz de permisos:
+`config/matriz_permisos.md`.
+UI: pendiente de la prueba de navegación y manejo de 403 de Landa (O-55).
+
 ## CTL-T1-C05 — Bloqueo temporal por intentos fallidos
 
 - **Fecha:** 2026-12-11
@@ -208,4 +242,8 @@ a9a5ae51b5bae534aa4c821e65cecd6201dca7f008fd92eaa94f90df13e3eff1  raw/EV-C3-ENDU
 9a7289555854fbc841ba26ff2ffbfed388e52b23e382a278605b06e1060b067e  raw/EV-C3-ENDURE-CTL-T1-C03-04_bd_hash.log
 43cd0cb9c9eb46b04b152bdf1f330fc2e4f95175d4973ba31f57ae85bd1c3357  raw/EV-C3-ENDURE-CTL-T1-C03-05_verificar_tokens.log
 b9798f3d7f2ccca5633af68e77dfbc07676f401cd2e17977786b50d709c7708c  raw/EV-C3-ENDURE-CTL-T1-C03-07_ttl_cap.log
+a5f0e7223336dcb4cdb8cad59ef02335f198f7376ffacdf87eceb1d4a7d9eb95  raw/EV-C3-ENDURE-CTL-T1-C06-01_tests.log
+2ff440d8a8502a3e64cdd245f684970f64b875500a0c8860512225d6453cabfe  raw/EV-C3-ENDURE-CTL-T1-C06-02_regresion.log
+575de987e6fc7673de7cb2744f972e998a0cdba843975d05701fc159f9599fd3  raw/EV-C3-ENDURE-CTL-T1-C06-03_matriz_http.log
+cb164a24459532f0819b72fc4486dbf8fe3a8364a2bc94cdec723a4d412cb5fc  raw/EV-C3-ENDURE-CTL-T1-C06-04_auditoria.log
 ```
