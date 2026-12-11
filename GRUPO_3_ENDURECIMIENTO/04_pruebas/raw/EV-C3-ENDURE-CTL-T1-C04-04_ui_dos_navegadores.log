@@ -1,0 +1,47 @@
+# CTL-T1-C04 — Prueba UI con dos navegadores
+
+- **Fecha local:** 2026-12-11 01:11 –05:00 (UTC 2026-12-11T06:11Z)
+- **Estación:** Landa (Windows 10 x64 10.0.19045)
+- **Rama:** `c3/omar/feat-ctl-t1-c04-sesion-unica`
+- **HEAD probado:** `7be9a27`
+- **Servidor:** `http://127.0.0.1:3700`, base aislada `sga_iam_lab_landa_c04`
+- **Chrome:** `158.0.0.0`; **Edge:** `158.0.0.0` (`Edg/158.0.0.0`)
+- **Perfiles:** Chrome headless administrado por omp; Edge con
+  `--user-data-dir` independiente.
+
+## Secuencia
+
+1. Chrome: login `admin1@example.test` con TOTP -> dashboard.
+2. Edge: login `admin1@example.test` con TOTP (código de otra ventana) -> dashboard.
+   En BD queda **1** sesión activa para admin1.
+3. Chrome, recarga completa:
+   - `GET /api/auth/perfil` -> **401**
+   - cuerpo: `{"error":"Sesion invalida o expirada","codigo":"sesion_invalida"}`
+   - localStorage sin tokens; vista de login visible.
+4. Edge: `GET /api/auth/perfil` -> **200**, `sesionesActivas=1`.
+5. Chrome, clic SPA en "Personas":
+   - `GET /api/usuarios` -> **401**
+   - la aplicación **permanece en la vista de Personas**; no vuelve al login.
+
+## Resultado
+
+- La sesión única funciona en servidor: el segundo login invalida el access de
+  Chrome y Edge conserva la sesión.
+- La recarga de Chrome vuelve al login (401 -> login).
+- **Hallazgo UI:** el clic SPA no redirige al login tras el 401. El PR UI #44
+  (single-flight + `sga:sesion-expirada`) corrige este comportamiento, pero no
+  está incluido en `7be9a27`.
+
+## Evidencia
+
+`capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png`
+
+- Panel 1: Edge con sesión activa de admin1.
+- Panel 2: Chrome tras clic SPA, 401 y app visible (sin redirección).
+- Panel 3: Chrome tras recarga, 401 y login visible.
+
+SHA256 del PNG:
+
+```text
+f1812cfd18c0bf09907fd078386d03b0f0519072339dc09da45c9d394b9ccd1e
+```
