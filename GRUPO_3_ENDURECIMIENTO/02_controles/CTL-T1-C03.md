@@ -111,6 +111,7 @@ Commit probado: `bdee487`, árbol limpio, Node v24.22.1, PostgreSQL 16.
 | Regresión C02 | `npm run iam` | **9/9 pass** |
 | Regresión C05 | `npm run c05` | **16/16 pass** |
 | Smoke | `npm run smoke` | **7/7 pass** |
+| Script de verificación | `npm run verificar-tokens` | **resultado=OK** |
 | Sintaxis | `npm run check` | exit 0 |
 
 Casos C03: access vencido, rotación con invalidación del access anterior,
@@ -123,6 +124,23 @@ refresh inexistente.
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C03-02_reutilizacion.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C03-03_logout.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C03-04_bd_hash.log`
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C03-05_verificar_tokens.log`
+
+Salida de `npm run verificar-tokens` (O-38):
+
+```text
+[CTL-T1-C03] Verificacion de tokens
+usuario=estudiante1@example.test config_access=15m config_refresh_dias=7
+access_ttl_segundos=900 access_tipo=access
+refresh_largo=64 refresh_es_jwt=false hash_largo=64
+rotacion=ok jti_rotado=true access_viejo=invalido access_nuevo=activo
+reutilizacion=reutilizado familia_revocada=si refresh_nuevo=invalido
+logout=ok access_tras_logout=invalido refresh_tras_logout=invalido
+resultado=OK
+```
+
+El script no se expone por HTTP, no imprime tokens en claro y limpia sus
+propias familias al terminar.
 
 La evidencia 04 se conserva como log crudo de la consulta (hash de 64 hex,
 ausencia del token claro y `sesiones.refresh_hash` legado en NULL); no se

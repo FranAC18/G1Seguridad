@@ -43,6 +43,7 @@ Ficha: `02_controles/CTL-T1-C01.md`.
 | Regresión C02 | `cd software && npm run iam` | **9/9 pass, 0 fail** |
 | Regresión C05 | `cd software && npm run c05` | **16/16 pass, 0 fail** |
 | Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
+| Script de verificación | `cd software && npm run verificar-tokens` | **resultado=OK** |
 | Sintaxis | `cd software && npm run check` | exit 0 |
 
 Casos: access vencido, rotación con access anterior inválido, reutilización
@@ -51,7 +52,8 @@ con familia revocada, logout real, hash SHA-256 en BD y refresh inexistente.
 Evidencia cruda: `raw/EV-C3-ENDURE-CTL-T1-C03-01_refresh_rotado.log`,
 `raw/EV-C3-ENDURE-CTL-T1-C03-02_reutilizacion.log`,
 `raw/EV-C3-ENDURE-CTL-T1-C03-03_logout.log`,
-`raw/EV-C3-ENDURE-CTL-T1-C03-04_bd_hash.log`.
+`raw/EV-C3-ENDURE-CTL-T1-C03-04_bd_hash.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C03-05_verificar_tokens.log`.
 
 Ficha: `02_controles/CTL-T1-C03.md`.
 UI: single-flight de refresh pendiente en la rama de Landa; el backend ya
@@ -199,4 +201,5 @@ f5d9487fef2af9a36d3f0c96c6728d0a5749411a9a0be9971261ca0e43e441e9  raw/EV-C3-ENDU
 a9a5ae51b5bae534aa4c821e65cecd6201dca7f008fd92eaa94f90df13e3eff1  raw/EV-C3-ENDURE-CTL-T1-C03-02_reutilizacion.log
 5981e78547509028fb5da06e4f40d5d18e3a87c7519663865c4328923088a50d  raw/EV-C3-ENDURE-CTL-T1-C03-03_logout.log
 9a7289555854fbc841ba26ff2ffbfed388e52b23e382a278605b06e1060b067e  raw/EV-C3-ENDURE-CTL-T1-C03-04_bd_hash.log
+43cd0cb9c9eb46b04b152bdf1f330fc2e4f95175d4973ba31f57ae85bd1c3357  raw/EV-C3-ENDURE-CTL-T1-C03-05_verificar_tokens.log
 ```
