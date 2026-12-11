@@ -55,6 +55,7 @@ Evidencia cruda: `raw/EV-C3-ENDURE-F0-01_git.log`.
 | Prueba | Comando | Resultado |
 |---|---|---|
 | Suite C02 | `cd software && npm run iam` | **9/9 pass, 0 fail** |
+| Repetición de Landa sobre `e657981` | `npm run reset`, `npm run iam`, `npm run smoke` en worktree limpio y base aislada | **iam 9/9 · smoke 7/7**, 0 fail (log `-08`) |
 | Aislamiento de secretos | subproceso con `NODE_ENV=production` que requiere `db/totp_lab.js` | **falla como se espera** |
 | Regresión PR #30 (Bearer desafío MFA) | `node --test --test-name-pattern='desafioToken MFA\|proposito mfa' tests/iam.test.js` | **2/2 pass**: `desafioToken` -> `401` en `/api/auth/perfil`, `/api/notas`, `/api/usuarios` |
 | Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
@@ -68,14 +69,15 @@ Ficha: `02_controles/CTL-T1-C02.md`. Evidencias crudas:
 `raw/EV-C3-ENDURE-CTL-T1-C02-03_iam_tests.log`,
 `raw/EV-C3-ENDURE-CTL-T1-C02-05_smoke.log`,
 `raw/EV-C3-ENDURE-CTL-T1-C02-06_ui_e2e.log`,
-`raw/EV-C3-ENDURE-CTL-T1-C02-07_regresion_bearer_401.log`;
+`raw/EV-C3-ENDURE-CTL-T1-C02-07_regresion_bearer_401.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C02-08_landa_e657981.log`;
 capturas `capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png` y
 `capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png`.
 
 Nota: las suites `iam` y `smoke` comparten la misma base; se ejecutan en serie, no en paralelo.
-Última ejecución sobre el árbol limpio de esta rama tras retirar el parámetro
-`ipOrigen` sin consumidor de `evaluarSegundoFactor()` (F-03 de la revisión de
-Omar); incluye el aislamiento de secretos TOTP de laboratorio.
+Última ejecución de Landa sobre `e65798109a263064ef0a84998daf1def350f1488`
+(árbol limpio) tras retirar el parámetro `ipOrigen` sin consumidor de
+`evaluarSegundoFactor()` (F-03 de la revisión de Omar); iam 9/9 y smoke 7/7.
 
 ## Estado del checklist F0 (issue #19)
 
@@ -93,9 +95,9 @@ Omar); incluye el aislamiento de secretos TOTP de laboratorio.
 
 ## Bloqueos vigentes
 
-1. **Gate 2 abierto:** no se fusiona nada a `main`; el merge lo ejecuta el DIR. El PR #30 (C02) está aprobado por Omar (2026-12-10) y el #32 (C01) por Landa, ambos pendientes del DIR.
+1. **Gate 2 abierto:** no se fusiona nada a `main`; el merge lo ejecuta el DIR. La aprobación de Omar en el PR #30 cubre `5a56972`; el head es `e657981` (dos commits de Omar y uno de Landa), por lo que requiere re-revisión independiente del DIR o de C4. El #32 (C01) lo aprobó Landa y sigue pendiente del DIR.
 2. **CODEOWNERS:** resuelto en #29 (`@OmarFProg` y `@Angellanda10` en C3 y `software/`); el README de C3 ya no conserva la nota antigua.
-3. **C2:** sin `ATA-01..06` / `INS-01`; los campos "Antes" de las fichas quedan pendientes.
+3. **C2:** `ATA-01`, `ATA-06` e `INS-01` publicados en el PR #33 (`779fa5b`), provisionales hasta que el DIR los fusione. Con eso, los campos "Antes" de las fichas ya se pueden citar con ruta y SHA.
 4. **C03/C04:** al no estar publicados en `origin` (`git branch -r` solo lista
    `main` y la rama C02 a la fecha de este informe), C02 registra la sesión con
    `registrarSesion()` de v0.1. El rebase y el cambio a las firmas del contrato 4.2
@@ -115,6 +117,7 @@ c158048e323c0f372931c35e75323dfd9954501b9d69360ddf13f96be3def1b7  raw/EV-C3-ENDU
 942f178b0e2ac8ae121f51e6687b5ac885915c88a17bfcf1724977a203f50aa4  raw/EV-C3-ENDURE-CTL-T1-C02-05_smoke.log
 711226e499f91feb105c9cb59f84096ba90e78d7cbbdff9268e53b290163d8ea  raw/EV-C3-ENDURE-CTL-T1-C02-06_ui_e2e.log
 ed95c494cf6f9c3c3edbe22ba2ccadd9d0d64031245c15b55dc2896afe1473a7  raw/EV-C3-ENDURE-CTL-T1-C02-07_regresion_bearer_401.log
+0e507e97c90026dbfb65034de8997fcb771f959a899ff4a5179fe2a31ea80096  raw/EV-C3-ENDURE-CTL-T1-C02-08_landa_e657981.log
 eb4e6cabcdf56b9cf698c75dda1678757ca293d88ee34978edfdebcc83bc05af  capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png
 f310446b424c423a3da2a3a96f85d06b8f88e138f0b92d8eac152d869f459b11  capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png
 ```
