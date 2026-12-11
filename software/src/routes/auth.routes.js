@@ -9,10 +9,11 @@ const {
   HASH_SENUELO,
 } = require('../auth/password');
 const { evaluarSegundoFactor } = require('../auth/totp');
-const { emitirParTokens, verificarToken } = require('../auth/tokens');
+const { hashRefreshToken } = require('../auth/tokens');
 const {
   contarSesionesActivas,
-  revocarSesionPorLogout,
+  revocarPorLogout,
+  rotarRefresh,
 } = require('../auth/sesiones');
 const { verificarBloqueo, registrarIntentoLogin, normalizarIp } = require('../auth/bloqueo');
 const { requerirAutenticacion } = require('../middleware/autenticacion');
@@ -129,7 +130,9 @@ router.post('/login', async (req, res, next) => {
   }
 });
 
-// POST /api/auth/refresh (v0.1: sin rotacion ni revocacion -> ATA-03 / CTL-T1-C03)
+// POST /api/auth/refresh — rota el refresh de un solo uso.
+// El refresh es opaco; solo se persiste su SHA-256. La reutilización revoca
+// la familia completa.
 router.post('/refresh', async (req, res, next) => {
   try {
     const refreshToken = String(req.body?.refreshToken || '').trim();
@@ -137,39 +140,43 @@ router.post('/refresh', async (req, res, next) => {
       return res.status(400).json({ error: 'refreshToken es obligatorio' });
     }
 
-    let payload;
-    try {
-      payload = verificarToken(refreshToken);
-    } catch (_err) {
-      return res.status(401).json({ error: 'Refresh token invalido o expirado' });
+    const resultado = await rotarRefresh({
+      tokenHash: hashRefreshToken(refreshToken),
+      ip: normalizarIp(req.ip),
+      ua: req.headers['user-agent'],
+    });
+
+    if (resultado.error === 'reutilizado') {
+      return res.status(401).json({
+        error: 'Refresh token reutilizado',
+        codigo: 'refresh_reutilizado',
+      });
     }
 
-    const resultado = await query(
-      `SELECT id, nombre_completo, correo, rol FROM usuarios WHERE id = $1`,
-      [payload.sub]
-    );
-    if (resultado.rowCount === 0) {
-      return res.status(401).json({ error: 'Usuario no encontrado' });
+    if (resultado.error) {
+      return res.status(401).json({
+        error: 'Refresh token invalido o expirado',
+        codigo: 'refresh_invalido',
+      });
     }
 
-    const nuevosTokens = emitirParTokens(resultado.rows[0]);
     return res.status(200).json({
-      accessToken: nuevosTokens.accessToken,
-      refreshToken, // v0.1: no rota ni invalida el refresh token anterior
-      expiraEn: nuevosTokens.expiraEn,
+      accessToken: resultado.accessToken,
+      refreshToken: resultado.refreshToken,
+      expiraEn: resultado.expiraEn,
     });
   } catch (err) {
     return next(err);
   }
 });
 
-// POST /api/auth/logout (v0.1: no revoca el token en servidor -> ATA-03)
+// POST /api/auth/logout — revoca la sesion y su familia en servidor.
 router.post('/logout', requerirAutenticacion, async (req, res, next) => {
   try {
-    await revocarSesionPorLogout(req.usuario.jti);
+    await revocarPorLogout(req.usuario.jti);
     return res.status(200).json({
       ok: true,
-      mensaje: 'Sesion cerrada en cliente',
+      mensaje: 'Sesion cerrada',
     });
   } catch (err) {
     return next(err);
@@ -192,7 +199,6 @@ router.get('/perfil', requerirAutenticacion, async (req, res, next) => {
     return res.status(200).json({
       usuario: resultado.rows[0],
       sesionesActivas,
-      jtiActual: req.usuario.jti,
     });
   } catch (err) {
     return next(err);

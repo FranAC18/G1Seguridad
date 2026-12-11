@@ -39,6 +39,9 @@ const config = {
   },
   jwtSecret: process.env.JWT_SECRET || 'clave-laboratorio-sga-v01-solo-local',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h',
+  // CTL-T1-C03: access corto y refresh opaco con TTL en dias.
+  accessTokenTtl: process.env.ACCESS_TOKEN_TTL || '15m',
+  refreshTokenTtlDias: Number(process.env.REFRESH_TOKEN_TTL_DIAS || 7),
   bcryptCost: Math.max(12, Number(process.env.BCRYPT_COST || 12) || 12),
   // CTL-T1-C05: minimos forzados; una variable no puede desactivar el bloqueo.
   bloqueo: {

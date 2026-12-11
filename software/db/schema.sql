@@ -61,6 +61,18 @@ CREATE TABLE IF NOT EXISTS sesiones (
     revocada_en TIMESTAMPTZ
 );
 
+-- CTL-T1-C03: refresh opaco de un solo uso, hash SHA-256 y familia.
+CREATE TABLE IF NOT EXISTS refresh_tokens (
+    id SERIAL PRIMARY KEY,
+    sesion_id INTEGER NOT NULL REFERENCES sesiones(id) ON DELETE CASCADE,
+    token_hash CHAR(64) NOT NULL UNIQUE,
+    familia_id VARCHAR(64) NOT NULL,
+    usado BOOLEAN NOT NULL DEFAULT FALSE,
+    reemplazado_por INTEGER,
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    expira_en TIMESTAMPTZ NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS intentos_login (
     id SERIAL PRIMARY KEY,
     correo VARCHAR(150) NOT NULL,
@@ -82,6 +94,8 @@ CREATE TABLE IF NOT EXISTS auditoria_iam (
 );
 
 CREATE INDEX IF NOT EXISTS idx_sesiones_usuario_activa ON sesiones (usuario_id, activa);
+CREATE INDEX IF NOT EXISTS idx_refresh_tokens_sesion ON refresh_tokens (sesion_id);
+CREATE INDEX IF NOT EXISTS idx_refresh_tokens_familia ON refresh_tokens (familia_id);
 CREATE INDEX IF NOT EXISTS idx_intentos_login_correo_fecha ON intentos_login (correo, creado_en DESC);
 CREATE INDEX IF NOT EXISTS idx_notas_estudiante ON notas (estudiante_id);
 CREATE INDEX IF NOT EXISTS idx_notas_docente ON notas (docente_id);
