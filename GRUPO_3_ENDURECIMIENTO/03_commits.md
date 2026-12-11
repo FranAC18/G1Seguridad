@@ -11,7 +11,7 @@
 | CTL-T1-C03 | `412cb0c` | Omar (`@OmarFProg`) | `c3/omar/feat-ctl-t1-c03-tokens-refresh` | #43 (fusionado; UI #44) | `software/src/auth/tokens.js`, `software/src/auth/sesiones.js`, `software/src/routes/auth.routes.js` | `EV-C3-ENDURE-CTL-T1-C03-01..07` |
 | CTL-T1-C04 | `55b9fb9` (head documental `e837106`) | Omar (`@OmarFProg`) | `c3/omar/feat-ctl-t1-c04-sesion-unica` | #46 (listo para revisión) | `software/src/auth/sesiones.js:70-134`, `software/src/routes/totp.routes.js:104-121` | `EV-C3-ENDURE-CTL-T1-C04-01..05` |
 | CTL-T1-C05 | `61c1b3b` | Omar (`@OmarFProg`) | `c3/omar/feat-ctl-t1-c05-bloqueo` | #36 (fusionado; UI #34, hashes #40) | `software/src/auth/bloqueo.js`, `software/src/routes/auth.routes.js` | `EV-C3-ENDURE-CTL-T1-C05-01..04`, `EV-C3-ENDURE-CTL-T1-C05-UI-*` |
-| CTL-T1-C06 | `ea982aa` (UI `4f5acef`) | Omar (`@OmarFProg`) | `c3/omar/feat-ctl-t1-c06-autorizacion-objeto` | #48 (borrador) | `software/src/middleware/autorizacion.js:40-238`, `software/src/routes/{notas,materias,matriculas,usuarios}.routes.js`, `software/public/js/app.js` | `EV-C3-ENDURE-CTL-T1-C06-01..05` |
+| CTL-T1-C06 | `ea982aa` (UI `4f5acef`) | Omar (`@OmarFProg`) | `c3/omar/feat-ctl-t1-c06-autorizacion-objeto` | #48 (listo para revisión) | `software/src/middleware/autorizacion.js:40-238`, `software/src/routes/{notas,materias,matriculas,usuarios}.routes.js`, `software/public/js/app.js` | `EV-C3-ENDURE-CTL-T1-C06-01..05` |
 
 ## Notas de integración
 

@@ -6,7 +6,7 @@
 - **Rama:** `c3/omar/feat-ctl-t1-c06-autorizacion-objeto`
 - **Commit de código:** `ea982aa` (base `main 412cb0c`); UI `4f5acef`
 - **Issue:** #25
-- **PR:** #48 (borrador)
+- **PR:** #48 (listo para revisión)
 - **Norma:** ISO/IEC 27002:2022 5.15, 5.18 y 8.3 ·
   NIST SP 800-53 Rev. 5 AC-3 y AC-6 ·
   NCI-CGE 410-13 num. 3-4 y 410-08 num. 5
