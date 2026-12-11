@@ -173,7 +173,8 @@ describe('Smoke test SGA v0.1 — Gate 1', () => {
       method: 'POST',
       body: JSON.stringify({ correo: 'estudiante6@example.test', contrasena: 'EstudioLab6!' }),
     });
-    assert.equal(loginInactivo.status, 403);
+    assert.equal(loginInactivo.status, 401);
+    assert.deepEqual(loginInactivo.body, { error: 'Credenciales invalidas' });
 
     // Reactivar estudiante6 (#12)
     const on = await reqJson('/api/usuarios/12/estado', {
