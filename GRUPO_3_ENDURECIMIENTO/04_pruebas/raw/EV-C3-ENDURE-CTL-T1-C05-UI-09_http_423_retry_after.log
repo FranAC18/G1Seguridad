@@ -1,0 +1,20 @@
+# CTL-T1-C05 - respuesta HTTP 423 con Retry-After
+# Fecha local: Thu Dec 10 2026 19:41:51 GMT-0500 (hora estándar de Colombia)
+# Fecha UTC:   2026-12-11T00:41:51.609Z
+# Estacion: Landa (Windows 10 x64 10.0.19045)
+# Worktree: .wt-c05-b4ad8a9
+# HEAD probado: b4ad8a96a014ef1813d85c8631d2fb57559178c5
+# git status --porcelain (vacio = limpio):
+# Servidor: http://127.0.0.1:3200 (DB aislada sga_iam_lab_landa_c05ui)
+
+## 5 fallos con contrasena incorrecta
+intento 1 -> 401
+intento 2 -> 401
+intento 3 -> 401
+intento 4 -> 401
+intento 5 -> 401
+
+## 6. intento con contrasena correcta
+HTTP/1.1 423 Locked
+Retry-After: 900
+{"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}

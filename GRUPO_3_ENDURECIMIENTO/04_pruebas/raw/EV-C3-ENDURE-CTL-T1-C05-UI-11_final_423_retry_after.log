@@ -1,0 +1,21 @@
+# CTL-T1-C05 - C05 integrado (C02 + UI 423)
+# Fecha local: Thu Dec 10 2026 20:55:00 GMT-0500 (hora estándar de Colombia)
+# Fecha UTC:   2026-12-11T01:55:00.580Z
+# Estacion: Landa (Windows 10 x64 10.0.19045)
+# Worktree: .wt-c05-final
+# HEAD probado: 01df00f560437846704450c7050ff9fba2da8c2e
+# UI 7e16371 (squash de #34); codigo C05 7f1b1c9
+# git status --porcelain (vacio = limpio):
+# Servidor: http://127.0.0.1:3400 (DB aislada sga_iam_lab_landa_c05final)
+
+## 5 fallos con contrasena incorrecta
+intento 1 -> 401
+intento 2 -> 401
+intento 3 -> 401
+intento 4 -> 401
+intento 5 -> 401
+
+## 6. intento con contrasena correcta
+HTTP/1.1 423 Locked
+Retry-After: 900
+{"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
