@@ -4,7 +4,7 @@
 - **Dueño:** Omar (backend)
 - **Revisora:** Landa (UI y revisión cruzada)
 - **Rama:** `c3/omar/feat-ctl-t1-c06-autorizacion-objeto`
-- **Commit de código:** `ea982aa` (base `main 412cb0c`); UI `4f5acef`
+- **Commit de código:** `ea982aa` (API) y `36775ec` (permisos de UI, base `main 96c2735`)
 - **Issue:** #25
 - **PR:** #48 (listo para revisión)
 - **Norma:** ISO/IEC 27002:2022 5.15, 5.18 y 8.3 ·
@@ -69,6 +69,19 @@
 - Todas las consultas son parametrizadas; el filtro no se concatena con datos
   del cliente.
 
+### UI por rol (`software/public/js/app.js`, `views.js`)
+
+- `cargarCatalogosBase` solo pide `/api/usuarios` si el rol es administrador;
+  un no administrador ya no provoca un 403 evitable al cargar las vistas.
+- Los filtros por estudiante/docente se ocultan fuera de administrador.
+- El estudiante ve las notas en solo lectura (inputs deshabilitados) y sin
+  acciones de guardar, editar o eliminar; no ve "Nueva nota", "Nueva
+  matrícula" ni el borrado de matrículas.
+- El docente conserva la edición de sus notas y no ve el borrado (solo admin),
+  ni Personas/Auditoría.
+- La UI sigue sin ser la barrera: toda acción se valida otra vez en el
+  servidor y un 403 se mantiene como 403.
+
 ### Hallazgo adicional cerrado (O-53)
 
 `GET /api/materias/:id` ya no entrega notas de compañeros a un estudiante:
@@ -114,7 +127,7 @@ La matriz operativa con resultados esperados está en
 
 ## 5. Pruebas
 
-Commit probado: `ea982aa`, árbol limpio, Node v24.22.1, PostgreSQL 16.
+Commit probado: `36775ec`, árbol limpio, Node v24.22.1, PostgreSQL 16.
 
 | Prueba | Comando | Resultado |
 |---|---|---|
@@ -124,7 +137,7 @@ Commit probado: `ea982aa`, árbol limpio, Node v24.22.1, PostgreSQL 16.
 | Regresión C02 | `npm run iam` | **9/9 pass** |
 | Regresión C05 | `npm run c05` | **16/16 pass** |
 | Smoke | `npm run smoke` | **7/7 pass** |
-| UI por rol | Chromium headless: estudiante, docente y admin | navegación y acciones correctas; 0 errores de consola |
+| UI por rol | Chromium headless: estudiante, docente y admin | navegación/acciones correctas; 0 errores de consola; 0 llamadas a `/api/usuarios` desde estudiante |
 | Sintaxis | `npm run check` | exit 0 |
 
 Casos cubiertos: 403 en notas/perfiles/matrículas/materias/auditoría;
@@ -140,7 +153,10 @@ materia sin notas de compañeros; alta de nota validada por materia; body con
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C06-03_matriz_http.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C06-04_auditoria.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C06-05_ui_roles.log`
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C06-08_ui_permisos.log`
 - `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C06-05_ui_estudiante.png`
+- `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C06-06_ui_admin.png`
+- `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C06-07_ui_docente.png`
 
 SHA256 en `04_pruebas/resultados.md`.
 
@@ -151,14 +167,15 @@ SHA256 en `04_pruebas/resultados.md`.
 - **R-C06-02 — Rol manipulado en el cliente.** El rol se lee de la BD en
   `verificarSesionActiva`; el body no puede imponerlo (prueba dedicada).
 - **R-C06-03 — Listados y navegación.** La UI oculta Personas/Auditoría a
-  no administradores y las acciones de escritura no permitidas
-  (`public/js/app.js`, `aplicarPermisosUi`). El servidor sigue denegando
-  aunque la UI falle; verificado con estudiante, docente y admin sin errores
-  de consola (evidencia 05).
+  no administradores, no pide `/api/usuarios` sin ser admin, oculta los
+  filtros de personas, deja al estudiante en solo lectura y no ofrece borrado
+  a quien no puede ejecutarlo. El servidor sigue denegando aunque la UI falle;
+  verificado con estudiante, docente y admin sin errores de consola
+  (evidencias 05 y 08).
 - **R-C06-04 — Docente y matrículas.** La matriz permite lectura de todas las
   matrículas al docente; no edición. Se mantiene el contrato acordado.
-- **R-C06-05 — Orden de integración.** C06 se basa en `main 412cb0c`; C04
-  (#46) debe integrarse antes según el orden C01→C05→C03→C04→C02→C06.
+- **R-C06-05 — Orden de integración.** C06 está rebasado sobre `main 96c2735`;
+  C04 (#46) debe integrarse antes según el orden C01→C05→C03→C04→C02→C06.
 
 ## 8. Trazabilidad
 

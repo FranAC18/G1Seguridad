@@ -3,7 +3,7 @@
 - **Fecha:** 2026-12-11
 - **Emisor:** C3 — Omar (`@OmarFProg`) y Landa (`@Angellanda10`)
 - **Receptor:** C4 — Jordy y Jordan
-- **Base para verificar:** `main 412cb0c` más C04 (#46) y C06 (rama) cuando el
+- **Base para verificar:** `main 96c2735` más C04 (#46) y C06 (#48) cuando el
   DIR los integre; tag de cierre `v0.3-endurecimiento` (lo crea el DIR).
 - **Regla:** todas las cuentas, contraseñas y secretos TOTP son ficticios de
   laboratorio; no hay datos reales.
@@ -15,9 +15,9 @@
 | CTL-T1-C01 | bcrypt coste 12, rehash y política de contraseñas | `02_controles/CTL-T1-C01.md`, `EV-C3-ENDURE-CTL-T1-C01-01..03` |
 | CTL-T1-C02 | TOTP obligatorio, enrolamiento y anti-replay | `02_controles/CTL-T1-C02.md`, `EV-C3-ENDURE-CTL-T1-C02-02..09` |
 | CTL-T1-C03 | access ≤ 15 min, refresh opaco rotativo y logout real | `02_controles/CTL-T1-C03.md`, `EV-C3-ENDURE-CTL-T1-C03-01..07` |
-| CTL-T1-C04 | sesión única por usuario y revocación atómica | `02_controles/CTL-T1-C04.md`, `EV-C3-ENDURE-CTL-T1-C04-01..05` |
+| CTL-T1-C04 | sesión única por usuario, revocación atómica y concurrencia | `02_controles/CTL-T1-C04.md`, `EV-C3-ENDURE-CTL-T1-C04-01..06` |
 | CTL-T1-C05 | bloqueo 5/15 min, `423` + `Retry-After` | `02_controles/CTL-T1-C05.md`, `EV-C3-ENDURE-CTL-T1-C05-01..04`, `EV-...-UI-*` |
-| CTL-T1-C06 | RBAC y autorización por objeto | `02_controles/CTL-T1-C06.md`, `EV-C3-ENDURE-CTL-T1-C06-01..04` |
+| CTL-T1-C06 | RBAC, autorización por objeto y UI por rol | `02_controles/CTL-T1-C06.md`, `EV-C3-ENDURE-CTL-T1-C06-01..08` |
 
 Matriz de permisos: `config/matriz_permisos.md`.
 Matriz de trazabilidad: `matriz_trazabilidad.csv`.
@@ -75,10 +75,11 @@ cuentas del `README.md` raíz. No se copian aquí para no duplicar la fuente.
 
 ## 6. Límites conocidos
 
-- **C04:** PR #46 listo para revisión; revisión de Landa y merge del DIR pendientes.
-- **C06:** PR #48 listo para revisión (`ea982aa` + UI `4f5acef`, 15/15);
-  revisión de Landa/DIR y merge del DIR pendientes. La UI de navegación/403
-  ya está verificada en la evidencia 05.
+- **C04:** PR #46 rebasado sobre `main 96c2735` (head `5163978`); 7/7 con
+  concurrencia serializada. Revisión de Landa y merge del DIR pendientes.
+- **C06:** PR #48 rebasado sobre `main 96c2735` (head `36775ec`); 15/15 y UI
+  por rol verificada (evidencias 05–08). Revisión de Landa/DIR y merge del DIR
+  pendientes.
 - **F0-08:** falta la confirmación física de la app TOTP en el teléfono; el
   reloj fue validado contra `time.windows.com`.
 - **C02:** mantiene las firmas de sesión de v0.1 en su rama histórica; el

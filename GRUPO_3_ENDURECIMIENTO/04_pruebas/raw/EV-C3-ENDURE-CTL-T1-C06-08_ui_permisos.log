@@ -1,0 +1,47 @@
+CTL-T1-C06 - verificacion UI por rol
+Fecha: 2026-12-11
+HEAD: 36775ec84b205abe837b84ed105bee57d2886546
+Base: main 96c2735
+Navegador: Chromium headless 158.0.0.0
+Servidor: http://127.0.0.1:3901
+BD: sga_iam_lab_omar_c06 (reset limpio antes de la prueba)
+
+Metodo:
+- Login real por UI con correo, contrasena y TOTP de laboratorio.
+- localStorage limpiado entre roles.
+- Se navega a Calificaciones y se inspecciona el DOM visible.
+- Para estudiante se limpian las peticiones antes de cargar la vista.
+
+admin1@example.test (administrador)
+  nav Personas: visible
+  nav Auditoria: visible
+  boton Nueva nota: visible
+  filas de notas: 6
+  acciones de nota: 6 (editar/eliminar)
+  inputs de nota habilitados: todos
+
+docente1@example.test (docente)
+  nav Personas: oculto
+  nav Auditoria: oculto
+  boton Nueva nota: visible
+  filas de notas: 4 (solo sus materias)
+  acciones de nota: 4 (editar; sin boton eliminar)
+  botones eliminar nota: 0
+  inputs de nota habilitados: todos
+
+estudiante1@example.test (estudiante)
+  nav Personas: oculto
+  nav Auditoria: oculto
+  boton Nueva nota: oculto
+  filtros por estudiante/docente: ocultos
+  filas de notas: 2 (solo propias)
+  acciones de nota: 0
+  inputs de nota: deshabilitados (4/4)
+  peticiones a /api/usuarios: 0
+
+Errores de consola: 0 en los tres roles.
+
+Evidencia 403 del servidor: EV-C3-ENDURE-CTL-T1-C06-03_matriz_http.log
+Capturas: EV-C3-ENDURE-CTL-T1-C06-05_ui_estudiante.png,
+           EV-C3-ENDURE-CTL-T1-C06-06_ui_admin.png,
+           EV-C3-ENDURE-CTL-T1-C06-07_ui_docente.png
