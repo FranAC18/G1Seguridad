@@ -4,7 +4,7 @@
 - **Dueño:** Omar (backend)
 - **Revisora:** Landa (UI y revisión cruzada)
 - **Rama:** `c3/omar/feat-ctl-t1-c06-autorizacion-objeto`
-- **Commit de código:** `ea982aa` (base `main 412cb0c`)
+- **Commit de código:** `ea982aa` (base `main 412cb0c`); UI `4f5acef`
 - **Issue:** #25
 - **Norma:** ISO/IEC 27002:2022 5.15, 5.18 y 8.3 ·
   NIST SP 800-53 Rev. 5 AC-3 y AC-6 ·
@@ -123,6 +123,7 @@ Commit probado: `ea982aa`, árbol limpio, Node v24.22.1, PostgreSQL 16.
 | Regresión C02 | `npm run iam` | **9/9 pass** |
 | Regresión C05 | `npm run c05` | **16/16 pass** |
 | Smoke | `npm run smoke` | **7/7 pass** |
+| UI por rol | Chromium headless: estudiante, docente y admin | navegación y acciones correctas; 0 errores de consola |
 | Sintaxis | `npm run check` | exit 0 |
 
 Casos cubiertos: 403 en notas/perfiles/matrículas/materias/auditoría;
@@ -137,6 +138,8 @@ materia sin notas de compañeros; alta de nota validada por materia; body con
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C06-02_regresion.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C06-03_matriz_http.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C06-04_auditoria.log`
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C06-05_ui_roles.log`
+- `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C06-05_ui_estudiante.png`
 
 SHA256 en `04_pruebas/resultados.md`.
 
@@ -146,9 +149,11 @@ SHA256 en `04_pruebas/resultados.md`.
   el recurso; el 404 solo aparece cuando el id no existe.
 - **R-C06-02 — Rol manipulado en el cliente.** El rol se lee de la BD en
   `verificarSesionActiva`; el body no puede imponerlo (prueba dedicada).
-- **R-C06-03 — Listados incompletos.** La UI debe manejar 403 y ocultar
-  navegación no permitida; el servidor ya deniega aunque la UI falle.
-  Verificación UI: pendiente de Landa (O-55 / CHK-L4).
+- **R-C06-03 — Listados y navegación.** La UI oculta Personas/Auditoría a
+  no administradores y las acciones de escritura no permitidas
+  (`public/js/app.js`, `aplicarPermisosUi`). El servidor sigue denegando
+  aunque la UI falle; verificado con estudiante, docente y admin sin errores
+  de consola (evidencia 05).
 - **R-C06-04 — Docente y matrículas.** La matriz permite lectura de todas las
   matrículas al docente; no edición. Se mantiene el contrato acordado.
 - **R-C06-05 — Orden de integración.** C06 se basa en `main 412cb0c`; C04

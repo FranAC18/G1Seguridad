@@ -82,6 +82,7 @@ al login. Evidencia: `raw/EV-C3-ENDURE-CTL-T1-C03-06_ui_singleflight.log`.
 | Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
 | Sintaxis | `cd software && npm run check` | exit 0 |
 | Matriz HTTP | `node .tmp/c06_matrix.js` | 403/200/404 según rol y objeto |
+| UI por rol | Chromium headless: estudiante, docente, admin | navegación/acciones correctas; 0 errores de consola |
 | Auditoría | `SELECT ... WHERE evento='ACCESO_DENEGADO'` | 12 filas revisadas, sin datos del recurso |
 
 Casos: notas propias/ajenas, perfiles propios/ajenos, matrículas,
@@ -96,7 +97,10 @@ Evidencia cruda: `raw/EV-C3-ENDURE-CTL-T1-C06-01_tests.log`,
 
 Ficha: `02_controles/CTL-T1-C06.md`. Matriz de permisos:
 `config/matriz_permisos.md`.
-UI: pendiente de la prueba de navegación y manejo de 403 de Landa (O-55).
+UI: navegación y acciones por rol verificadas en Chromium headless
+(estudiante, docente y admin) sin errores de consola;
+`raw/EV-C3-ENDURE-CTL-T1-C06-05_ui_roles.log` y
+`capturas/EV-C3-ENDURE-CTL-T1-C06-05_ui_estudiante.png`.
 
 ## CTL-T1-C05 — Bloqueo temporal por intentos fallidos
 
@@ -246,4 +250,6 @@ a5f0e7223336dcb4cdb8cad59ef02335f198f7376ffacdf87eceb1d4a7d9eb95  raw/EV-C3-ENDU
 2ff440d8a8502a3e64cdd245f684970f64b875500a0c8860512225d6453cabfe  raw/EV-C3-ENDURE-CTL-T1-C06-02_regresion.log
 575de987e6fc7673de7cb2744f972e998a0cdba843975d05701fc159f9599fd3  raw/EV-C3-ENDURE-CTL-T1-C06-03_matriz_http.log
 cb164a24459532f0819b72fc4486dbf8fe3a8364a2bc94cdec723a4d412cb5fc  raw/EV-C3-ENDURE-CTL-T1-C06-04_auditoria.log
+a2998fda9f065cf13b4655f4772a6e4cdf7550f2329cb55a255aeb875342e140  raw/EV-C3-ENDURE-CTL-T1-C06-05_ui_roles.log
+aa6150055b2d468c5b96d38775cb3f9a3f20dcb80ec5167a248f0ccfd1a7d362  capturas/EV-C3-ENDURE-CTL-T1-C06-05_ui_estudiante.png
 ```

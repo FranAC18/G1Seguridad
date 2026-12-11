@@ -26,7 +26,7 @@
 | T1-C03 | Access <= 15 min, refresh opaco rotativo | Omar | Fusionado en `main` — #43 (`412cb0c`, incluye UI #44) |
 | T1-C04 | Sesión única por usuario | Omar | Publicado en rama — PR #46 en borrador (`3a6571c`); 6/6 revalidado |
 | T1-C05 | Bloqueo 5/15 min, 423 + Retry-After | Omar | Fusionado en `main` — #36 (`61c1b3b`); hashes UI #40 (`7aeeb65`) |
-| T1-C06 | RBAC + autorización por objeto | Omar | Implementado en rama — `ea982aa`; suite 15/15; PR pendiente |
+| T1-C06 | RBAC + autorización por objeto | Omar | Implementado en rama — `ea982aa` + UI `4f5acef`; suite 15/15; PR pendiente |
 
 ## Entregables previstos (Gate 3 — `v0.3-endurecimiento`)
 
@@ -43,7 +43,7 @@
 - **Gate 2:** cerrado; tag `v0.2-diagnostico` creado y C05 fusionado en `main` (#36, `61c1b3b`). La corrección de hashes UI entró en #40 (`7aeeb65`).
 - **C03:** fusionado en `main` (`412cb0c`, #43) con UI #44 y tope TTL.
 - **C04:** PR #46 en borrador (`3a6571c`), base `main 412cb0c`; suite 6/6 y regresión completa revalidadas el 2026-12-11. Pendiente: revisión de Landa, marcar listo y merge del DIR.
-- **C06:** rama `c3/omar/feat-ctl-t1-c06-autorizacion-objeto` (`ea982aa`), suite 15/15 y regresión completa; ficha, matriz de permisos y evidencias listas. Pendiente: PR, revisión y merge del DIR; la UI de navegación/403 queda para Landa (O-55).
+- **C06:** rama `c3/omar/feat-ctl-t1-c06-autorizacion-objeto` (`ea982aa` + UI `4f5acef`), suite 15/15, regresión completa y UI por rol verificada; ficha, matriz de permisos y evidencias listas. Pendiente: PR, revisión y merge del DIR.
 - **C03/C04:** C02 quedó fusionado con las firmas de sesión de v0.1; el contrato 4.2 ya está cubierto por C03/C04.
 - **F0-08:** falta la confirmación física de la app TOTP en el teléfono.
 - **C05 UI:** evidencia incorporada en #37 (`431141f`); 4 PNG + 2 logs + README con SHA256 6/6 verificado.
