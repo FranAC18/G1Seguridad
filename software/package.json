@@ -14,9 +14,11 @@
     "seed": "node db/seed.js",
     "reset": "node db/reset.js",
     "smoke": "node --test tests/smoke.test.js",
+    "c01": "node --test tests/c01.test.js",
     "check": "node --check src/server.js && node --check src/app.js"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",

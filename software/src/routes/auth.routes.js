@@ -2,7 +2,11 @@
 
 const express = require('express');
 const { query } = require('../config/db');
-const { verificarContrasena } = require('../auth/password');
+const {
+  verificarContrasena,
+  necesitaRehash,
+  generarHashContrasena,
+} = require('../auth/password');
 const { requiereTotp, verificarCodigoTotp } = require('../auth/totp');
 const { emitirParTokens, verificarToken } = require('../auth/tokens');
 const {
@@ -58,6 +62,20 @@ router.post('/login', async (req, res, next) => {
     if (!valida) {
       await registrarIntentoLogin({ correo, ipOrigen, exitoso: false, motivo: 'contrasena_invalida' });
       return res.status(401).json({ error: 'Contrasena incorrecta' });
+    }
+
+    // CTL-T1-C01: migrar hashes SHA-1 legados en el primer login valido.
+    // No se rehashea antes de verificar ni cuando la contrasena es incorrecta.
+    if (
+      necesitaRehash(usuario.password_hash) &&
+      Buffer.byteLength(contrasena, 'utf8') <= 72
+    ) {
+      const nuevoHash = await generarHashContrasena(contrasena);
+      await query('UPDATE usuarios SET password_hash = $1 WHERE id = $2', [
+        nuevoHash,
+        usuario.id,
+      ]);
+      usuario.password_hash = nuevoHash;
     }
 
     // Gancho TOTP (inactivo en v0.1 -> ATA-04 / CTL-T1-C02)
