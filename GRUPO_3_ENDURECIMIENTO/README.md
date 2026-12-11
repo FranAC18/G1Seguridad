@@ -3,7 +3,7 @@
 - **Integrantes:** Omar (backend, subdelegado de integraciones) y Landa (frontend, dueña de CTL-T1-C02).
 - **Misión:** implementar los seis controles mínimos del Tema 1 (`T1-C01..C06`) en `software/`, con un commit atribuido por control, pruebas y evidencia, sin romper el SGA.
 - **Plan marco:** [`01_plan_controles.md`](01_plan_controles.md) (copia operativa de `PlanGeneralGrupo3.txt`, fases F0–F6).
-- **Estado:** F0 cerrado salvo F0-08 (confirmación física de la app TOTP). C01 y C02 implementados y publicados en PR; Gate 2 abierto: se desarrolla en ramas, no se fusiona todavía. PR #30 (C02) aprobado por Omar el 2026-12-10, pendiente de rebase sobre C03/C04; PR #32 (C01) aprobado por Landa.
+- **Estado:** F0 cerrado salvo F0-08 (confirmación física de la app TOTP). C01 y C02 ya están fusionados en `main` (`#32` → `9856ba6`; `#30` → `7b86b4b`). C05 está implementado en rama y su corrección UI se integró con `#34`; falta abrir el PR Draft de C05. Gate 2 sigue sin tag `v0.2-diagnostico`: no se fusiona C05 hasta que el DIR cierre la compuerta.
 
 ## Issues de la célula
 
@@ -21,11 +21,11 @@
 
 | CTL | Control | Dueño | Estado |
 |---|---|---|---|
-| T1-C01 | Hash lento (bcrypt 12), rehash y política | Omar | Implementado — PR #32 (pendiente merge del DIR) |
-| T1-C02 | TOTP obligatorio, QR, anti-replay | Landa | Implementado — PR #30 (aprobado por Omar; pendiente rebase C03/C04) |
+| T1-C01 | Hash lento (bcrypt 12), rehash y política | Omar | Fusionado en `main` — #32 (`9856ba6`) |
+| T1-C02 | TOTP obligatorio, QR, anti-replay | Landa | Fusionado en `main` — #30 (`7b86b4b`) |
 | T1-C03 | Access <= 15 min, refresh opaco rotativo | Omar | Pendiente |
 | T1-C04 | Sesión única por usuario | Omar | Pendiente |
-| T1-C05 | Bloqueo 5/15 min, 423 + Retry-After | Omar | Pendiente |
+| T1-C05 | Bloqueo 5/15 min, 423 + Retry-After | Omar | Implementado en rama — PR Draft pendiente; UI #34 (`7e16371`) |
 | T1-C06 | RBAC + autorización por objeto | Omar | Pendiente |
 
 ## Entregables previstos (Gate 3 — `v0.3-endurecimiento`)
@@ -40,12 +40,11 @@
 
 ## Bloqueos actuales
 
-- **Gate 2 (`v0.2-diagnostico`) abierto:** C3 no fusiona a `main` hasta que C2 congele el diagnóstico; el merge lo ejecuta el DIR.
-- **CODEOWNERS:** resuelto en #29 (`.github/CODEOWNERS` incluye a `@OmarFProg` y `@Angellanda10` para C3 y `software/`).
-- **Identidad de Landa:** registrada (`206247599+Angellanda10@users.noreply.github.com`); PR #31 pendiente de merge del DIR en `00_GOBIERNO/`.
-- **C03/C04:** aún no publicados en `origin`; el rebase de C02 y la migración al contrato 4.2 quedan pendientes de su fusión.
+- **Gate 2 (`v0.2-diagnostico`) sin tag:** C01 y C02 ya están en `main`; el tag y la fusión de C05 los ejecuta el DIR. No se fusiona C05 mientras la compuerta siga abierta.
+- **C03/C04:** aún no publicados en `origin`; C02 quedó fusionado con las firmas de v0.1 y el cambio al contrato 4.2 se hará al integrar C03/C04.
 - **F0-08:** falta la confirmación física de la app TOTP en el teléfono.
-- **C2:** sin `ATA-01..06` ni `INS-01`; los campos "Antes" de las fichas se completan con esa evidencia.
+- **C05 UI:** la captura de Landa está en su estación (`DesarrolloTareasLanda/evidencias_C05_UI_b4ad8a9/`); falta incorporarla al repositorio.
+- **C2:** atendido; `ATA-01..06` e `INS-01` están en `main` (`5d7c3ab`, #33).
 
 ## Reglas de trabajo
 
