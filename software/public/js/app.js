@@ -251,6 +251,23 @@ async function cargarPerfil() {
   badge.textContent = u.rol;
 }
 
+/**
+ * CTL-T1-C06: la UI no es la barrera de seguridad, pero oculta la navegación
+ * y las acciones que el servidor va a denegar (403). El rol sale del perfil
+ * validado por el backend, no de un valor del cliente.
+ */
+function aplicarPermisosUi(rol) {
+  const soloAdmin = new Set(['usuarios', 'auditoria']);
+  document.querySelectorAll('.nav-item[data-view]').forEach((btn) => {
+    const permitido = rol === 'administrador' || !soloAdmin.has(btn.dataset.view);
+    btn.classList.toggle('hidden', !permitido);
+  });
+
+  const puedeEditarNotas = rol === 'administrador' || rol === 'docente';
+  $('btn-nueva-nota').classList.toggle('hidden', !puedeEditarNotas);
+  $('btn-nueva-matricula').classList.toggle('hidden', rol !== 'administrador');
+}
+
 async function cargarCatalogosBase() {
   const [matRes, notasRes, usrRes, mtrRes] = await Promise.allSettled([
     apiFetch('/api/materias'),
@@ -555,6 +572,7 @@ async function cargarAuditoria() {
 async function iniciarPanel() {
   try {
     await cargarPerfil();
+    aplicarPermisosUi(state.perfilData.usuario.rol);
     await cargarCatalogosBase();
     $('login-view').classList.add('hidden');
     $('app-view').classList.remove('hidden');
