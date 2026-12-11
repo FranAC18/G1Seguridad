@@ -112,8 +112,8 @@ Evidencias: `raw/EV-C3-ENDURE-CTL-T1-C06-05_ui_roles.log`,
 - **Fecha:** 2026-12-11
 - **Estación:** Omar (Windows 10 x64)
 - **Rama:** `c3/omar/feat-ctl-t1-c04-sesion-unica`
-- **SHA de referencia:** `c969f97533045d252d69fb30aa99213112355d8b`
-- **Base:** `e5def6e` (C03 aprobado; provisional hasta el merge de #43)
+- **SHA de referencia:** `55b9fb9` (rebase de `c969f97` sobre main)
+- **Base:** `main 412cb0c` (C03 + UI #44 integrados)
 
 | Prueba | Comando | Resultado |
 |---|---|---|
@@ -129,7 +129,7 @@ Casos: segundo login TOTP desplaza al anterior, access previo 401,
 sesionesActivas=1, logout=0, TOTP inválido/reutilizado no revoca, rollback
 atómico sin huérfana y refresh desplazado 401.
 
-Evidencia cruda:
+Evidencia cruda (pre-rebase; árbol C04 idéntico):
 `raw/EV-C3-ENDURE-CTL-T1-C04-01_sesion_unica.log`,
 `raw/EV-C3-ENDURE-CTL-T1-C04-02_bd_sesiones.log`,
 `raw/EV-C3-ENDURE-CTL-T1-C04-03_atomicidad.log`,

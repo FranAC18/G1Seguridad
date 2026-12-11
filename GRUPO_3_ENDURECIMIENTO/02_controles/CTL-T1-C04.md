@@ -4,8 +4,8 @@
 - **Dueño:** Omar (backend)
 - **Revisora:** Landa (UI y revisión cruzada)
 - **Rama:** `c3/omar/feat-ctl-t1-c04-sesion-unica`
-- **Commit de código:** `c969f97533045d252d69fb30aa99213112355d8b`
-- **Base:** `e5def6e` (C03 aprobado; base provisional hasta el merge de #43)
+- **Commit de código:** `55b9fb9` (rebase de `c969f97` sobre main)
+- **Base:** `main 412cb0c` (C03 + UI #44 integrados)
 - **Issue:** #23
 - **Norma:** ISO/IEC 27002:2022 5.15 · NIST SP 800-53 Rev. 5 AC-10 ·
   NCI-CGE 410-13 num. 2
@@ -115,6 +115,10 @@ C04-10 dos navegadores/UI: sesión única OK; hallazgo SPA sin redirección,
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log`
 
 SHA256 de 01–04 en `04_pruebas/resultados.md`.
+
+Nota de rebase: las evidencias 01–04 se generaron antes del rebase sobre
+`c969f97`/`7be9a27`. El rebase no cambió el árbol de C04 (diff idéntico) y el
+baseline posterior sobre `55b9fb9` volvió a pasar.
 
 ## 6. Riesgos y límites
 
