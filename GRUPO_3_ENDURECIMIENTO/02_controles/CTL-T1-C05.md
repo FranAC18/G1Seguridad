@@ -133,9 +133,13 @@ Commit probado: `0852e9f`, árbol limpio, Node v24.22.1, PostgreSQL 16.
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-02_http_423.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-03_smoke.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-04_50_intentos.log`
-- `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C05-05_ui_423.png` (captura de
-  Landa en `DesarrolloTareasLanda/evidencias_C05_UI_b4ad8a9/`; pendiente de
-  incorporar al repositorio)
+- `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C05-UI-06_estudiante1_423.png`
+- `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C05-UI-07_inexistente_423.png`
+- `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C05-UI-08_inactiva_401.png`
+- `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C05-UI-10_fix_423_con_segundos.png`
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-UI-09_http_423_retry_after.log`
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-UI-11_final_423_retry_after.log`
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-UI-README.md` (SHA256 6/6 OK)
 
 SHA256 en `04_pruebas/resultados.md`.
 
@@ -153,8 +157,8 @@ SHA256 en `04_pruebas/resultados.md`.
   es aceptable en el volumen del laboratorio y se documenta como límite.
 - **R-C05-05 — UI sin segundos (resuelto).** `software/public/js/app.js:586-596`
   muestra `HTTP 423 · Cuenta temporalmente bloqueada. Reintenta en N s` desde
-  el PR #34 (`479585c`, autoría Landa, aprobado por el DIR). Queda incorporar
-  la captura de Landa al repositorio.
+  el PR #34 (`7e16371`, autoría Landa). La evidencia UI se incorporó en el
+  PR #37 (`431141f`); SHA256 6/6 verificado.
 
 ## 7. Trazabilidad
 

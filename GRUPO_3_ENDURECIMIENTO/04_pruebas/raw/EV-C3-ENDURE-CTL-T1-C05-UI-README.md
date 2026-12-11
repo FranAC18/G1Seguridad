@@ -62,6 +62,12 @@ f2413f05f3cafba12bff5a99c5ab16e102690c5ead3b5df62488c587d63ce257  GRUPO_3_ENDURE
 77406a55df422e50d6a9287c0a093d6f6ae427924abe4c3e6117939540d0d6f9  GRUPO_3_ENDURECIMIENTO/04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C05-UI-07_inexistente_423.png
 71af4837dd458ff77c391462b72a6e311bb22328d365b8f58237aad539d43aaa  GRUPO_3_ENDURECIMIENTO/04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C05-UI-08_inactiva_401.png
 7e8590099f7c98d88aa4cbc51a14d841c751a4b24db0f995d020b9f31c5b3046  GRUPO_3_ENDURECIMIENTO/04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C05-UI-10_fix_423_con_segundos.png
-249282ba406d656d9de979847833444a3e0a908f0b8ed721596bc549ea5199a2  GRUPO_3_ENDURECIMIENTO/04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-UI-09_http_423_retry_after.log
-b82b0d310dd7de288dbc5e3a9a14d7e498d05a6323eac917d2a378762d993255  GRUPO_3_ENDURECIMIENTO/04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-UI-11_final_423_retry_after.log
+f8c8c84fd81026022efb439b44fb6e4a71e94aa700e07b43633f3400b483fc83  GRUPO_3_ENDURECIMIENTO/04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-UI-09_http_423_retry_after.log
+c547c4c8f323834da71b705b3c8515a7889f70148a6d48e919e8b3809e8c8c68  GRUPO_3_ENDURECIMIENTO/04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-UI-11_final_423_retry_after.log
 ```
+
+## 6. Corrección de hashes
+
+2026-12-11: los SHA256 de los logs 09 y 11 se recalcularon sobre los blobs
+fusionados en #37 (`431141f`); los valores anteriores del README no
+correspondían a esos archivos. Verificación final: `sha256sum -c` 6/6 OK.
