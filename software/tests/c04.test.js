@@ -175,6 +175,41 @@ describe('CTL-T1-C04 — creación única atómica', () => {
     assert.equal(nuevoHash.rows[0].total, 1);
   });
 
+  it('serializa logins concurrentes y deja una sola sesión activa', async () => {
+    const intentos = Array.from({ length: 5 }, () =>
+      crearSesionUnica({
+        usuarioId: USUARIO_ID,
+        jti: crypto.randomUUID(),
+        familiaId: crypto.randomUUID(),
+        ip: '127.0.0.1',
+        ua: 'c04-concurrente',
+        expiraEn: new Date(Date.now() + 60 * 60 * 1000),
+        refreshToken: generarRefreshToken(),
+      })
+    );
+
+    const resultados = await Promise.allSettled(intentos);
+    assert.ok(resultados.every((resultado) => resultado.status === 'fulfilled'));
+
+    assert.equal(await contarSesionesActivas(USUARIO_ID), 1);
+
+    const sesiones = await query(
+      'SELECT activa FROM sesiones WHERE usuario_id = $1 ORDER BY id',
+      [USUARIO_ID]
+    );
+    assert.equal(sesiones.rows.length, 5);
+    assert.equal(sesiones.rows.filter((fila) => fila.activa).length, 1);
+
+    const refresh = await query(
+      `SELECT usado FROM refresh_tokens rt
+       JOIN sesiones s ON s.id = rt.sesion_id
+       WHERE s.usuario_id = $1`,
+      [USUARIO_ID]
+    );
+    assert.equal(refresh.rows.length, 5);
+    assert.equal(refresh.rows.filter((fila) => fila.usado === false).length, 1);
+  });
+
   it('si falla la inserción, el rollback conserva las sesiones previas', async () => {
     const previa1 = await nuevaSesion();
     const previa2 = await nuevaSesion();

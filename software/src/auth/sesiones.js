@@ -71,6 +71,11 @@ async function guardarRefreshToken({ sesionId, familiaId, token, expiraEn }) {
  * CTL-T1-C04: revoca las sesiones previas y crea la nueva sesion + refresh en
  * una sola transaccion. Si falla cualquier insercion, el rollback conserva
  * las sesiones anteriores activas y sus refresh tokens sin usar.
+ *
+ * El FOR UPDATE sobre la fila del usuario serializa los logins concurrentes:
+ * el segundo login espera al COMMIT del primero y revoca la sesion que este
+ * acaba de crear. Sin ese bloqueo, dos transacciones simultaneas no ven la
+ * sesion no confirmada de la otra y ambas terminan activas.
  */
 async function crearSesionUnica({
   usuarioId,
@@ -91,6 +96,14 @@ async function crearSesionUnica({
 
   try {
     await client.query('BEGIN');
+
+    const usuario = await client.query(
+      'SELECT id FROM usuarios WHERE id = $1 FOR UPDATE',
+      [usuarioId]
+    );
+    if (usuario.rowCount === 0) {
+      throw new Error('Usuario no encontrado');
+    }
 
     await client.query(
       `WITH revocadas AS (
