@@ -5,6 +5,7 @@
 - **Revisora:** Landa (UI y contrato 401/423)
 - **Rama:** `c3/omar/feat-ctl-t1-c05-bloqueo`
 - **Commit de código:** `0852e9fdc9ce1c1962f63d598cf2d1a097cdf263` (merge de `main 7b86b4b`, con C02)
+- **Head final de rama:** `810c24bfc9eb6597ce636346036ca2e70bb5c5c7` (merge del squash remoto de #34; árbol de código idéntico al probado)
 - **Commits C05:** `7f1b1c9` (servidor) y `479585c` (UI, autoría Landa, PR #34)
 - **Base:** `main 7b86b4b` (incluye C01, C2 y C02)
 - **Norma:** ISO/IEC 27002:2022 8.5 · NIST SP 800-53 Rev. 5 AC-7 ·
