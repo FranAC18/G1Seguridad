@@ -6,6 +6,7 @@ const {
   verificarContrasena,
   necesitaRehash,
   generarHashContrasena,
+  HASH_SENUELO,
 } = require('../auth/password');
 const { evaluarSegundoFactor } = require('../auth/totp');
 const { emitirParTokens, verificarToken } = require('../auth/tokens');
@@ -13,28 +14,44 @@ const {
   contarSesionesActivas,
   revocarSesionPorLogout,
 } = require('../auth/sesiones');
-const { verificarBloqueo, registrarIntentoLogin } = require('../auth/bloqueo');
+const { verificarBloqueo, registrarIntentoLogin, normalizarIp } = require('../auth/bloqueo');
 const { requerirAutenticacion } = require('../middleware/autenticacion');
 
 const router = express.Router();
+
+async function auditarBloqueo({ ipOrigen, reintentarEnSegundos }) {
+  try {
+    await query(
+      `INSERT INTO auditoria_iam (usuario_id, evento, recurso, resultado, ip_origen, detalle)
+       VALUES (NULL, 'BLOQUEO_LOGIN', '/api/auth/login', 'denegado', $1, $2)`,
+      [ipOrigen, `reintentarEnSegundos=${reintentarEnSegundos}`]
+    );
+  } catch (_err) {
+    // La auditoria no debe convertir el 423 en un 500.
+  }
+}
 
 // POST /api/auth/login
 router.post('/login', async (req, res, next) => {
   try {
     const correo = String(req.body?.correo || '').trim().toLowerCase();
     const contrasena = String(req.body?.contrasena || '');
-    const ipOrigen = req.ip || '127.0.0.1';
+    const ipOrigen = normalizarIp(req.ip);
 
     if (!correo || !contrasena) {
       return res.status(400).json({ error: 'Debe proporcionar correo y contrasena' });
     }
 
-    // Gancho de bloqueo (inactivo en v0.1 -> ATA-01 / CTL-T1-C05)
+    // CTL-T1-C05: el bloqueo se evalua antes de buscar al usuario y antes de
+    // verificar la contrasena. Un intento bloqueado no se registra.
     const estadoBloqueo = await verificarBloqueo(correo, ipOrigen);
     if (estadoBloqueo.bloqueado) {
+      const segundos = estadoBloqueo.reintentarEnSegundos;
+      await auditarBloqueo({ ipOrigen, reintentarEnSegundos: segundos });
+      res.set('Retry-After', String(segundos));
       return res.status(423).json({
-        error: 'Cuenta temporalmente bloqueada por intentos fallidos',
-        reintentarEnSegundos: estadoBloqueo.reintentarEnSegundos,
+        error: 'Cuenta temporalmente bloqueada',
+        reintentarEnSegundos: segundos,
       });
     }
 
@@ -47,20 +64,23 @@ router.post('/login', async (req, res, next) => {
     );
 
     if (resultado.rowCount === 0) {
+      // Consumir el mismo coste bcrypt que un usuario real para no filtrar
+      // la existencia del correo por temporizacion.
+      await verificarContrasena(contrasena, HASH_SENUELO);
       await registrarIntentoLogin({ correo, ipOrigen, exitoso: false, motivo: 'usuario_no_existe' });
-      // LINEA BASE v0.1: mensaje distinto permite enumeracion de usuarios
-      return res.status(401).json({ error: 'Usuario no encontrado' });
+      return res.status(401).json({ error: 'Credenciales invalidas' });
     }
 
     const usuario = resultado.rows[0];
     if (!usuario.activo) {
-      return res.status(403).json({ error: 'Cuenta inactiva' });
+      await registrarIntentoLogin({ correo, ipOrigen, exitoso: false, motivo: 'cuenta_inactiva' });
+      return res.status(401).json({ error: 'Credenciales invalidas' });
     }
 
     const valida = await verificarContrasena(contrasena, usuario.password_hash);
     if (!valida) {
       await registrarIntentoLogin({ correo, ipOrigen, exitoso: false, motivo: 'contrasena_invalida' });
-      return res.status(401).json({ error: 'Contrasena incorrecta' });
+      return res.status(401).json({ error: 'Credenciales invalidas' });
     }
 
     // CTL-T1-C01: migrar hashes SHA-1 legados en el primer login valido.

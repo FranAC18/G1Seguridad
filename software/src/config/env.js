@@ -17,6 +17,14 @@ for (const ruta of rutasEnv) {
   }
 }
 
+// CTL-T1-C05: un valor ausente usa el default; uno invalido o bajo se acota
+// al minimo. Una variable no puede desactivar el bloqueo.
+function enteroConMinimo(valor, defecto, minimo) {
+  if (valor === undefined || valor === null || valor === '') return defecto;
+  const numero = Number(valor);
+  return Number.isFinite(numero) ? Math.max(minimo, numero) : minimo;
+}
+
 const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
   host: process.env.HOST || '127.0.0.1',
@@ -32,6 +40,12 @@ const config = {
   jwtSecret: process.env.JWT_SECRET || 'clave-laboratorio-sga-v01-solo-local',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h',
   bcryptCost: Math.max(12, Number(process.env.BCRYPT_COST || 12) || 12),
+  // CTL-T1-C05: minimos forzados; una variable no puede desactivar el bloqueo.
+  bloqueo: {
+    umbral: enteroConMinimo(process.env.BLOQUEO_UMBRAL, 5, 5),
+    ventanaMin: enteroConMinimo(process.env.BLOQUEO_VENTANA_MIN, 15, 1),
+    duracionMin: enteroConMinimo(process.env.BLOQUEO_DURACION_MIN, 15, 1),
+  },
   totp: {
     issuer: process.env.TOTP_ISSUER || 'SGA-IAM-Lab',
     ventana: Number(process.env.TOTP_VENTANA || 1),

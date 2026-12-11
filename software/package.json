@@ -15,6 +15,7 @@
     "reset": "node db/reset.js",
     "smoke": "node --test tests/smoke.test.js",
     "c01": "node --test tests/c01.test.js",
+    "c05": "node --test tests/c05.test.js",
     "iam": "node --test tests/iam.test.js",
     "check": "node --check src/server.js && node --check src/app.js"
   },

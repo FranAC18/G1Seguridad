@@ -584,7 +584,14 @@ $('login-form').addEventListener('submit', async (ev) => {
     }),
   });
   if (!res.ok) {
-    mostrarErrorLogin(`HTTP ${res.status} · ${res.data.error || 'Error de acceso'}`);
+    let mensaje = `HTTP ${res.status} · ${res.data.error || 'Error de acceso'}`;
+    if (res.status === 423) {
+      const segundos = Number(res.data.reintentarEnSegundos);
+      if (Number.isFinite(segundos) && segundos > 0) {
+        mensaje += `. Reintenta en ${segundos} s`;
+      }
+    }
+    mostrarErrorLogin(mensaje);
     return;
   }
 

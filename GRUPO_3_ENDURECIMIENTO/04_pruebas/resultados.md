@@ -28,6 +28,36 @@ Evidencia cruda: `raw/EV-C3-ENDURE-CTL-T1-C01-01_tests.log`,
 
 Ficha: `02_controles/CTL-T1-C01.md`.
 
+## CTL-T1-C05 — Bloqueo temporal por intentos fallidos
+
+- **Fecha:** 2026-12-11
+- **Estación:** Omar (Windows 10 x64)
+- **Rama:** `c3/omar/feat-ctl-t1-c05-bloqueo`
+- **SHA de referencia:** `0852e9fdc9ce1c1962f63d598cf2d1a097cdf263`
+- **Base:** `main 7b86b4b` (incluye C01, C2 y C02)
+
+| Prueba | Comando | Resultado |
+|---|---|---|
+| Suite C05 | `cd software && npm run c05` | **16/16 pass, 0 fail** |
+| Regresión C01 | `cd software && npm run c01` | **8/8 pass, 0 fail** |
+| Regresión C02 | `cd software && npm run iam` | **9/9 pass, 0 fail** |
+| Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
+| Sintaxis | `cd software && npm run check` | exit 0 |
+| 50 intentos | cliente HTTP local | 1-5 → 401; 6-50 → 423; `Retry-After` 899-900 |
+| Intento bloqueado | `intentos_login` | 5 filas; el intento bloqueado no se inserta |
+| Auditoría | `auditoria_iam` | `BLOQUEO_LOGIN`, `denegado`, sin correo ni clave |
+
+Evidencia cruda: `raw/EV-C3-ENDURE-CTL-T1-C05-01_tests.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C05-02_http_423.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C05-03_smoke.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C05-04_50_intentos.log`.
+
+Ficha: `02_controles/CTL-T1-C05.md`.
+UI: `L-C05-03` ejecutado por Landa sobre `b4ad8a9`; R-C05-05 corregido en
+el PR #34 (`479585c`), que muestra `Reintenta en N s` en
+`public/js/app.js:586-596`. La captura queda en la estación de Landa y debe
+incorporarse al repositorio.
+
 ## F0-05 / O-02 — Entorno y línea base
 
 | Comando | Resultado |
@@ -109,8 +139,8 @@ Nota: las suites `iam` y `smoke` comparten la misma base; se ejecutan en serie, 
 
 ## Bloqueos vigentes
 
-1. **Gate 2:** `main` avanzó a `17532a1` con C01 (#32) y C2 (#33). PR #30 rebasado a `7179052`; la aprobación de FranAC18 cubría `11795e2`, por lo que el head rebasado requiere re-revisión. No se fusiona nada sin Gate 2.
-2. **CODEOWNERS:** resuelto en #29 (`@OmarFProg` y `@Angellanda10` en C3 y `software/`); el README de C3 ya no conserva la nota antigua.
+1. **Gate 2:** `main` avanzó a `7b86b4b` con C01 (#32), C2 (#33) y C02 (#30). El tag `v0.2-diagnostico` sigue ausente; C05 no se fusiona hasta que el DIR cierre Gate 2.
+2. **CODEOWNERS:** resuelto en #29 (`@OmarFProg` y `@Angellanda10` en C3 y `software/`).
 3. **C2:** `ATA-01`, `ATA-06` e `INS-01` ya están en `main` (`5d7c3ab`, PR #33). Los campos "Antes" se citan con ruta y SHA.
 4. **C03/C04:** no existen todavía; C02 registra la sesión con `registrarSesion()` de v0.1. El cambio a las firmas del contrato 4.2 queda pendiente de que Omar publique esos controles.
 
@@ -132,4 +162,8 @@ ed95c494cf6f9c3c3edbe22ba2ccadd9d0d64031245c15b55dc2896afe1473a7  raw/EV-C3-ENDU
 b35623e7155adb05e2bf99924c9b3f7b6407e4f62a3426f048bc90843e689bd8  raw/EV-C3-ENDURE-CTL-T1-C02-09_rebase_landa_7179052.log
 eb4e6cabcdf56b9cf698c75dda1678757ca293d88ee34978edfdebcc83bc05af  capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png
 f310446b424c423a3da2a3a96f85d06b8f88e138f0b92d8eac152d869f459b11  capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png
+e8830b6608fd4d453e84962ce47f3831e44633622ee47f17eb185e7187f5947c  raw/EV-C3-ENDURE-CTL-T1-C05-01_tests.log
+ee8a314c79cd979b16a418fb2d4d0c9e93b861e447b25e770e053bdf9f663098  raw/EV-C3-ENDURE-CTL-T1-C05-02_http_423.log
+650f1a97fb1310cb820b8afd083f2fa7931fe1b4f505a8265ecb15735c4daf2e  raw/EV-C3-ENDURE-CTL-T1-C05-03_smoke.log
+f5d9487fef2af9a36d3f0c96c6728d0a5749411a9a0be9971261ca0e43e441e9  raw/EV-C3-ENDURE-CTL-T1-C05-04_50_intentos.log
 ```
