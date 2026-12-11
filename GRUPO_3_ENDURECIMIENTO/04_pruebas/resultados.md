@@ -118,6 +118,7 @@ Evidencias: `raw/EV-C3-ENDURE-CTL-T1-C06-05_ui_roles.log`,
 | Prueba | Comando | Resultado |
 |---|---|---|
 | Suite C04 | `cd software && npm run c04` | **6/6 pass, 0 fail** |
+| Revalidación del head `3a6571c` | `npm run reset && npm run c04` | **6/6 pass, 0 fail** |
 | Regresión C01 | `cd software && npm run c01` | **8/8 pass, 0 fail** |
 | Regresión C03 | `cd software && npm run c03` | **7/7 pass, 0 fail** |
 | Regresión C02 | `cd software && npm run iam` | **9/9 pass, 0 fail** |
@@ -135,6 +136,10 @@ Evidencia cruda (pre-rebase; árbol C04 idéntico):
 `raw/EV-C3-ENDURE-CTL-T1-C04-03_atomicidad.log`,
 `capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png`,
 `raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log`.
+
+Revalidación sobre el head rebasado `3a6571c` (2026-12-11): `c04` 6/6,
+`c01` 8/8, `c03` 7/7, `iam` 9/9, `c05` 16/16 y `smoke` 7/7; log
+`raw/EV-C3-ENDURE-CTL-T1-C04-05_rerun.log`.
 
 Ficha: `02_controles/CTL-T1-C04.md`.
 UI: dos navegadores ejecutada por Landa sobre `7be9a27`; sesión única OK.
@@ -300,6 +305,7 @@ b89b04a07142053f3120db0e85df0396f09abd9ffbab4878f00994f35d5b8e3d  capturas/EV-C3
 0aa904a71206c3d6a240c06f56bf7bd86f9817ab4d5afdb52e80ae0bb4f297c3  raw/EV-C3-ENDURE-CTL-T1-C04-03_atomicidad.log
 f1812cfd18c0bf09907fd078386d03b0f0519072339dc09da45c9d394b9ccd1e  capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png
 e5630b8e0341ac478f39d60e6c1bf0d23e45a77f07499dae2b792c1a568520e8  raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log
+cc46e2de18d24d66fac292bdb846ea382e3493a27b404639c7b57774d0f8a5e4  raw/EV-C3-ENDURE-CTL-T1-C04-05_rerun.log
 ```
 
 ## C06 — permisos de UI y rebase final (2026-12-11)

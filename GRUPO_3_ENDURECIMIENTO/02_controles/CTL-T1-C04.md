@@ -83,6 +83,7 @@ Commit probado: `c969f97`, árbol limpio, Node v24.22.1, PostgreSQL 16.
 | Prueba | Comando | Resultado |
 |---|---|---|
 | Suite C04 | `npm run c04` | **6/6 pass** |
+| Revalidación del head `3a6571c` (2026-12-11) | `npm run reset && npm run c04` | **6/6 pass, 0 fail** |
 | Regresión C01 | `npm run c01` | **8/8 pass** |
 | Regresión C03 | `npm run c03` | **7/7 pass** |
 | Regresión C02 | `npm run iam` | **9/9 pass** |
@@ -113,6 +114,8 @@ C04-10 dos navegadores/UI: sesión única OK; hallazgo SPA sin redirección,
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-03_atomicidad.log`
 - `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log`
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-05_rerun.log` (revalidación sobre
+  `3a6571c`: c04 6/6 y regresión completa)
 
 SHA256 de 01–04 en `04_pruebas/resultados.md`.
 
