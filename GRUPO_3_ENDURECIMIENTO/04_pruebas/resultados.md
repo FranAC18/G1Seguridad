@@ -34,7 +34,7 @@ Ficha: `02_controles/CTL-T1-C01.md`.
 - **Estación:** Omar (Windows 10 x64)
 - **Rama:** `c3/omar/feat-ctl-t1-c05-bloqueo`
 - **SHA de referencia:** `0852e9fdc9ce1c1962f63d598cf2d1a097cdf263`
-- **Head final de rama:** `810c24bfc9eb6597ce636346036ca2e70bb5c5c7` (árbol de código idéntico al probado)
+- **Head final de rama:** `a5eff065c47bc21ba55d12e4b4af590f3cb40899` (solo documentación; árbol de código idéntico al probado)
 - **Base:** `main 7b86b4b` (incluye C01, C2 y C02)
 
 | Prueba | Comando | Resultado |
