@@ -1,0 +1,56 @@
+# Verificacion de Landa sobre e657981 (sin ipOrigen en C02)
+# Fecha local: Thu Dec 10 2026 19:08:00 GMT-0500 (hora estándar de Colombia)
+# Fecha UTC:   2026-12-11T00:08:00.344Z
+# Estacion: Landa (Windows 10 x64 10.0.19045)
+# Ramá: c3/landa/feat-ctl-t1-c02-totp
+# HEAD: e65798109a263064ef0a84998daf1def350f1488
+# git status --porcelain (vacio = limpio):
+# DB aislada: sga_iam_lab_landa_f9772de
+
+## npm run iam
+
+> sga-iam-laboratorio@0.1.0 iam
+> node --test tests/iam.test.js
+
+[TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+▶ CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay
+  ✔ admin1 con contrasena valida recibe mfa_required y no una sesion (1060.666ms)
+  ✔ el desafioToken MFA no autentica como Bearer en rutas protegidas (87.2776ms)
+  ✔ rechaza un JWT con proposito mfa firmado con el secreto de sesion (3.8743ms)
+  ✔ admin1 con codigo invalido recibe 401 sin crear sesion (99.3413ms)
+  ✔ admin1 con codigo valido recibe tokens y usuario (143.951ms)
+  ✔ reutilizar el mismo codigo TOTP responde 401 (anti-replay) (39.2647ms)
+  ✔ estudiante6 sin TOTP recibe enrolamiento con QR y puede habilitarlo (361.7228ms)
+  ✔ el secreto en BD esta cifrado con prefijo v1 y sin base32 legible (2.1945ms)
+  ✔ los secretos TOTP de laboratorio no cargan con NODE_ENV=production (404.813ms)
+✔ CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay (2745.9959ms)
+ℹ tests 9
+ℹ suites 1
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5323.3965
+## npm run smoke
+
+> sga-iam-laboratorio@0.1.0 smoke
+> node --test tests/smoke.test.js
+
+▶ Smoke test SGA v0.1 — Gate 1
+  ✔ GET /api/health responde 200 y confirma conexion a PostgreSQL (118.9262ms)
+  ✔ POST /api/auth/login autentica cuentas ficticias y devuelve token (582.7623ms)
+  ✔ GET /api/auth/perfil rechaza sin token y responde 200 con Bearer valido (12.3796ms)
+  ✔ CRUD completo de matriculas y notas funciona y limpia sus datos de prueba (175.7833ms)
+  ✔ GET /api/notas lista al menos 12 registros sembrados (22.8128ms)
+  ✔ GET /api/materias y PATCH /api/usuarios/:id/estado funcionan y restauran estado (76.7145ms)
+  ✔ POST /api/auth/logout responde 200 (5.929ms)
+✔ Smoke test SGA v0.1 — Gate 1 (1012.4138ms)
+ℹ tests 7
+ℹ suites 1
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1772.1463

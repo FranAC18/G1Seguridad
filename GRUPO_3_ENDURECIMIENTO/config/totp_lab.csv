@@ -1,0 +1,13 @@
+correo,secreto_base32,estado
+admin1@example.test,Y4HEJ4FBBANGPELB4VJO5SJW52QDVBJL,habilitado
+admin2@example.test,WMSMRNGMERO5Y33D5ZEEO6AYGUGSSKKI,habilitado
+docente1@example.test,SMTF6NKLITMOFZAT72YMNPUA3V5DPHL4,habilitado
+docente2@example.test,FLUSM3OWPH72B3NM5LTO3XKCYL6HQHTJ,habilitado
+docente3@example.test,OU2UKZJ7WV77XDVDVKSF4IXDE3CRDH3L,habilitado
+docente4@example.test,PTMKEZFQWXH7DPALGPO64SC5RUDEMJU4,habilitado
+estudiante1@example.test,PD5CWNZURHSEN4MARJPJJ7URBJCMBYLJ,habilitado
+estudiante2@example.test,QDOO77HOEDVUFZC6FIAJJOUCR52XXUH6,habilitado
+estudiante3@example.test,HV55EMQQZJ4ZR3KV66VNVQTAC5D6MU7W,habilitado
+estudiante4@example.test,MNTKYLFAG2N7AMAKJLAF3XGOIJB3L5TR,habilitado
+estudiante5@example.test,IWCJMNY747Z3RHOQRZP7C5I3FFVGJIT2,habilitado
+estudiante6@example.test,H4VVYLM4MOAISG5NTIT7IWKY3WXUDQI5,no provisionado (se genera en el enrolamiento)

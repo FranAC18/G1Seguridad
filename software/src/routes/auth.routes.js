@@ -8,10 +8,9 @@ const {
   generarHashContrasena,
   HASH_SENUELO,
 } = require('../auth/password');
-const { requiereTotp, verificarCodigoTotp } = require('../auth/totp');
+const { evaluarSegundoFactor } = require('../auth/totp');
 const { emitirParTokens, verificarToken } = require('../auth/tokens');
 const {
-  registrarSesion,
   contarSesionesActivas,
   revocarSesionPorLogout,
 } = require('../auth/sesiones');
@@ -37,7 +36,6 @@ router.post('/login', async (req, res, next) => {
   try {
     const correo = String(req.body?.correo || '').trim().toLowerCase();
     const contrasena = String(req.body?.contrasena || '');
-    const codigoTotp = req.body?.codigoTotp ? String(req.body.codigoTotp).trim() : null;
     const ipOrigen = normalizarIp(req.ip);
 
     if (!correo || !contrasena) {
@@ -58,7 +56,8 @@ router.post('/login', async (req, res, next) => {
     }
 
     const resultado = await query(
-      `SELECT id, nombre_completo, correo, rol, password_hash, totp_habilitado, activo
+      `SELECT id, nombre_completo, correo, rol, password_hash, totp_habilitado,
+              totp_secreto_cifrado, activo
        FROM usuarios
        WHERE correo = $1`,
       [correo]
@@ -98,40 +97,33 @@ router.post('/login', async (req, res, next) => {
       usuario.password_hash = nuevoHash;
     }
 
-    // Gancho TOTP (inactivo en v0.1 -> ATA-04 / CTL-T1-C02)
-    if (requiereTotp(usuario)) {
-      if (!codigoTotp) {
-        return res.status(200).json({ mfa_required: true, mensaje: 'Se requiere codigo TOTP' });
-      }
-      const totpValido = await verificarCodigoTotp(usuario, codigoTotp);
-      if (!totpValido) {
-        return res.status(401).json({ error: 'Codigo TOTP invalido o reutilizado' });
-      }
+    await registrarIntentoLogin({
+      correo,
+      ipOrigen,
+      exitoso: true,
+      motivo: 'password_ok_mfa_pendiente',
+    });
+
+    // CTL-T1-C02: la contrasena no crea sesion. Solo el segundo factor
+    // (POST /api/auth/totp/verificar) emite access y refresh tokens.
+    const factor = await evaluarSegundoFactor(usuario);
+    if (factor.estado === 'enrolamiento_requerido') {
+      return res.status(200).json({
+        mfa_enrolamiento_requerido: true,
+        desafioToken: factor.desafioToken,
+        otpauthUri: factor.otpauthUri,
+        qrDataUrl: factor.qrDataUrl,
+      });
     }
 
-    const tokens = emitirParTokens(usuario);
-    await registrarSesion({
-      usuarioId: usuario.id,
-      jti: tokens.jti,
-      ipOrigen,
-      userAgent: req.headers['user-agent'],
-    });
-    await registrarIntentoLogin({ correo, ipOrigen, exitoso: true, motivo: 'login_ok' });
+    if (factor.estado === 'verificacion_requerida') {
+      return res.status(200).json({
+        mfa_required: true,
+        desafioToken: factor.desafioToken,
+      });
+    }
 
-    const sesionesActivas = await contarSesionesActivas(usuario.id);
-
-    return res.status(200).json({
-      accessToken: tokens.accessToken,
-      refreshToken: tokens.refreshToken,
-      expiraEn: tokens.expiraEn,
-      sesionesActivas,
-      usuario: {
-        id: usuario.id,
-        nombreCompleto: usuario.nombre_completo,
-        correo: usuario.correo,
-        rol: usuario.rol,
-      },
-    });
+    return res.status(500).json({ error: 'No fue posible iniciar el segundo factor' });
   } catch (err) {
     return next(err);
   }

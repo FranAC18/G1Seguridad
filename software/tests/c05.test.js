@@ -274,7 +274,7 @@ describe('CTL-T1-C05 — login HTTP 423/401 y auditoria', () => {
 
     const respuesta = await login(CORREO_OK, CLAVE_OK);
     assert.equal(respuesta.status, 200);
-    assert.ok(respuesta.body.accessToken);
+    assert.ok(respuesta.body.mfa_required || respuesta.body.accessToken);
   });
 
   it('50 intentos: los 5 primeros 401 y los 45 siguientes 423', async () => {
