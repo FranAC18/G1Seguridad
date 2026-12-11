@@ -4,8 +4,9 @@
 - **Dueño:** Omar (backend)
 - **Revisora:** Landa (UI y contrato 401/423)
 - **Rama:** `c3/omar/feat-ctl-t1-c05-bloqueo`
-- **Commit de código:** `7f1b1c92a57d81ead4038542c42f7f052a1f78df`
-- **Base:** `main 17532a1` (incluye C01 y el diagnóstico C2)
+- **Commit de código:** `0852e9fdc9ce1c1962f63d598cf2d1a097cdf263` (merge de `main 7b86b4b`, con C02)
+- **Commits C05:** `7f1b1c9` (servidor) y `479585c` (UI, autoría Landa, PR #34)
+- **Base:** `main 7b86b4b` (incluye C01, C2 y C02)
 - **Norma:** ISO/IEC 27002:2022 8.5 · NIST SP 800-53 Rev. 5 AC-7 ·
   NCI-CGE 410-13 num. 3
 - **Ataques:** ATA-01 (fuerza bruta) y ATA-06 (credential stuffing)
@@ -75,15 +76,15 @@ Ninguna variable desactiva el control.
 
 `software/src/routes/auth.routes.js`:
 
-- `:23-33` auditoría `BLOQUEO_LOGIN`; un fallo de auditoría no convierte el
+- `:22-32` auditoría `BLOQUEO_LOGIN`; un fallo de auditoría no convierte el
   423 en 500.
-- `:47-58` evalúa el bloqueo antes de buscar al usuario; responde
+- `:45-56` evalúa el bloqueo antes de buscar al usuario; responde
   `423` + `Retry-After` y no inserta un intento nuevo.
-- `:67-73` usuario inexistente: verifica contra `HASH_SENUELO` para igualar
+- `:66-72` usuario inexistente: verifica contra `HASH_SENUELO` para igualar
   el coste y responde `401 { "error": "Credenciales invalidas" }`.
-- `:75-79` cuenta inactiva: registra `cuenta_inactiva` y responde el mismo
+- `:74-78` cuenta inactiva: registra `cuenta_inactiva` y responde el mismo
   401 (antes 403 y sin registro).
-- `:81-85` contraseña incorrecta: mismo 401 genérico.
+- `:80-84` contraseña incorrecta: mismo 401 genérico.
 - El rehash de C01 se conserva después de validar la contraseña.
 
 ### Pruebas
@@ -113,12 +114,13 @@ inactiva de 403 a 401 genérico.
 
 ## 4. Resultados
 
-Commit probado: `7f1b1c9`, árbol limpio, Node v24.22.1, PostgreSQL 16.
+Commit probado: `0852e9f`, árbol limpio, Node v24.22.1, PostgreSQL 16.
 
 | Prueba | Comando | Resultado |
 |---|---|---|
 | Suite C05 | `npm run c05` | **16/16 pass, 0 fail** |
 | Regresión C01 | `npm run c01` | **8/8 pass, 0 fail** |
+| Regresión C02 | `npm run iam` | **9/9 pass, 0 fail** |
 | Smoke | `npm run smoke` | **7/7 pass, 0 fail** |
 | Sintaxis | `npm run check` | exit 0 |
 | 50 intentos | cliente HTTP local | 1-5 → 401; 6-50 → 423; `Retry-After` 899-900 |
@@ -131,8 +133,9 @@ Commit probado: `7f1b1c9`, árbol limpio, Node v24.22.1, PostgreSQL 16.
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-02_http_423.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-03_smoke.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C05-04_50_intentos.log`
-- `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C05-05_ui_423.png` (pendiente,
-  L-C05-03 de Landa)
+- `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C05-05_ui_423.png` (captura de
+  Landa en `DesarrolloTareasLanda/evidencias_C05_UI_b4ad8a9/`; pendiente de
+  incorporar al repositorio)
 
 SHA256 en `04_pruebas/resultados.md`.
 
@@ -148,11 +151,10 @@ SHA256 en `04_pruebas/resultados.md`.
   `trust proxy`; `req.ip` es la dirección de socket.
 - **R-C05-04 — Índice por IP.** No existe índice por `ip_origen`; la consulta
   es aceptable en el volumen del laboratorio y se documenta como límite.
-- **R-C05-05 — UI sin segundos.** `software/public/js/app.js:474-476` muestra
-  `HTTP 423 · Cuenta temporalmente bloqueada`, pero no
-  `reintentarEnSegundos`. El contrato 2.4 exige mostrarlo; requiere un PR UI
-  separado, con autoría de Landa, o una aceptación explícita del DIR. C05
-  servidor no se declara UI-completo hasta resolverlo.
+- **R-C05-05 — UI sin segundos (resuelto).** `software/public/js/app.js:586-596`
+  muestra `HTTP 423 · Cuenta temporalmente bloqueada. Reintenta en N s` desde
+  el PR #34 (`479585c`, autoría Landa, aprobado por el DIR). Queda incorporar
+  la captura de Landa al repositorio.
 
 ## 7. Trazabilidad
 

@@ -1,35 +1,35 @@
 # Comando: npm run c05
-# Fecha: 2026-12-11T00:29:46Z (UTC)
+# Fecha: 2026-12-11T01:13:53Z (UTC)
 # Estacion: Omar (Windows 10 x64)
 # Rama: c3/omar/feat-ctl-t1-c05-bloqueo
-# SHA probado: 7f1b1c92a57d81ead4038542c42f7f052a1f78df (arbol limpio)
+# SHA probado: 0852e9fdc9ce1c1962f63d598cf2d1a097cdf263 (merge de main 7b86b4b, con C02)
 
 
 > sga-iam-laboratorio@0.1.0 c05
 > node --test tests/c05.test.js
 
 ▶ CTL-T1-C05 — configuracion del bloqueo
-  ✔ sin variables usa 5 fallos, 15 minutos de ventana y 15 de duracion (104.1263ms)
-  ✔ respeta valores validos por encima del minimo (133.1333ms)
-  ✔ no baja de 5/1/1 con cero, negativos o texto (743.475ms)
-✔ CTL-T1-C05 — configuracion del bloqueo (982.5829ms)
+  ✔ sin variables usa 5 fallos, 15 minutos de ventana y 15 de duracion (90.3722ms)
+  ✔ respeta valores validos por encima del minimo (95.9022ms)
+  ✔ no baja de 5/1/1 con cero, negativos o texto (620.9393ms)
+✔ CTL-T1-C05 — configuracion del bloqueo (808.9971ms)
 ▶ CTL-T1-C05 — bloqueo por correo e IP
-  ✔ 4 fallos no bloquean; el quinto bloquea por correo (292.3437ms)
-  ✔ 5 fallos de otra cuenta desde la misma IP bloquean por IP (581.66ms)
-  ✔ 5 fallos de la misma cuenta desde otra IP bloquean por correo (616.8666ms)
-  ✔ totp_invalido no cuenta para el bloqueo de contrasena (262.5186ms)
-  ✔ un motivo fuera de la lista blanca no cuenta (603.8437ms)
-  ✔ la ventana vencida desbloquea automaticamente (642.0858ms)
-  ✔ un login exitoso no borra los fallos de la ventana (406.7747ms)
-  ✔ normaliza correo e IPv4 mapeada al registrar y al verificar (266.9089ms)
-✔ CTL-T1-C05 — bloqueo por correo e IP (3674.5251ms)
+  ✔ 4 fallos no bloquean; el quinto bloquea por correo (292.6144ms)
+  ✔ 5 fallos de otra cuenta desde la misma IP bloquean por IP (274.1353ms)
+  ✔ 5 fallos de la misma cuenta desde otra IP bloquean por correo (314.9172ms)
+  ✔ totp_invalido no cuenta para el bloqueo de contrasena (325.1796ms)
+  ✔ un motivo fuera de la lista blanca no cuenta (326.1826ms)
+  ✔ la ventana vencida desbloquea automaticamente (272.7752ms)
+  ✔ un login exitoso no borra los fallos de la ventana (326.5723ms)
+  ✔ normaliza correo e IPv4 mapeada al registrar y al verificar (249.3938ms)
+✔ CTL-T1-C05 — bloqueo por correo e IP (2383.5941ms)
 ▶ CTL-T1-C05 — login HTTP 423/401 y auditoria
-  ✔ 401 identico para inexistente, inactiva y contrasena incorrecta (1317.7994ms)
-  ✔ 5 fallos + 6.o intento devuelven 423 con Retry-After y sin tokens (2499.5064ms)
-  ✔ un intento bloqueado no se registra ni extiende la ventana (3544.3675ms)
-  ✔ al vencer la ventana el login vuelve a evaluarse (3025.915ms)
-  ✔ 50 intentos: los 5 primeros 401 y los 45 siguientes 423 (4845.0533ms)
-✔ CTL-T1-C05 — login HTTP 423/401 y auditoria (15673.5463ms)
+  ✔ 401 identico para inexistente, inactiva y contrasena incorrecta (1093.4654ms)
+  ✔ 5 fallos + 6.o intento devuelven 423 con Retry-After y sin tokens (2563.3464ms)
+  ✔ un intento bloqueado no se registra ni extiende la ventana (3571.7987ms)
+  ✔ al vencer la ventana el login vuelve a evaluarse (2862.7795ms)
+  ✔ 50 intentos: los 5 primeros 401 y los 45 siguientes 423 (3908.1426ms)
+✔ CTL-T1-C05 — login HTTP 423/401 y auditoria (14354.5438ms)
 ℹ tests 16
 ℹ suites 3
 ℹ pass 16
@@ -37,4 +37,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 20888.6862
+ℹ duration_ms 18363.5511

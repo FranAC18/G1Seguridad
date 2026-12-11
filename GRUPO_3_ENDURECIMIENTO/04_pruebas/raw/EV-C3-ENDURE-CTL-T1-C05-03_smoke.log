@@ -1,22 +1,22 @@
 # Comando: npm run smoke
-# Fecha: 2026-12-11T00:30:19Z (UTC)
+# Fecha: 2026-12-11T01:14:25Z (UTC)
 # Estacion: Omar (Windows 10 x64)
 # Rama: c3/omar/feat-ctl-t1-c05-bloqueo
-# SHA probado: 7f1b1c92a57d81ead4038542c42f7f052a1f78df (arbol limpio)
+# SHA probado: 0852e9fdc9ce1c1962f63d598cf2d1a097cdf263 (merge de main 7b86b4b, con C02)
 
 
 > sga-iam-laboratorio@0.1.0 smoke
 > node --test tests/smoke.test.js
 
 ▶ Smoke test SGA v0.1 — Gate 1
-  ✔ GET /api/health responde 200 y confirma conexion a PostgreSQL (96.2571ms)
-  ✔ POST /api/auth/login autentica cuentas ficticias y devuelve token (994.9887ms)
-  ✔ GET /api/auth/perfil rechaza sin token y responde 200 con Bearer valido (17.416ms)
-  ✔ CRUD completo de matriculas y notas funciona y limpia sus datos de prueba (149.4641ms)
-  ✔ GET /api/notas lista al menos 12 registros sembrados (9.422ms)
-  ✔ GET /api/materias y PATCH /api/usuarios/:id/estado funcionan y restauran estado (162.704ms)
-  ✔ POST /api/auth/logout responde 200 (3.416ms)
-✔ Smoke test SGA v0.1 — Gate 1 (1449.3309ms)
+  ✔ GET /api/health responde 200 y confirma conexion a PostgreSQL (130.2075ms)
+  ✔ POST /api/auth/login autentica cuentas ficticias y devuelve token (1368.1116ms)
+  ✔ GET /api/auth/perfil rechaza sin token y responde 200 con Bearer valido (11.8701ms)
+  ✔ CRUD completo de matriculas y notas funciona y limpia sus datos de prueba (166.8001ms)
+  ✔ GET /api/notas lista al menos 12 registros sembrados (13.7199ms)
+  ✔ GET /api/materias y PATCH /api/usuarios/:id/estado funcionan y restauran estado (253.7756ms)
+  ✔ POST /api/auth/logout responde 200 (3.4843ms)
+✔ Smoke test SGA v0.1 — Gate 1 (1965.8756ms)
 ℹ tests 7
 ℹ suites 1
 ℹ pass 7
@@ -24,4 +24,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2602.7702
+ℹ duration_ms 2713.6229

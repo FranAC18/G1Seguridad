@@ -33,13 +33,14 @@ Ficha: `02_controles/CTL-T1-C01.md`.
 - **Fecha:** 2026-12-11
 - **Estación:** Omar (Windows 10 x64)
 - **Rama:** `c3/omar/feat-ctl-t1-c05-bloqueo`
-- **SHA de referencia:** `7f1b1c92a57d81ead4038542c42f7f052a1f78df`
-- **Base:** `main 17532a1` (incluye C01 y el diagnóstico C2)
+- **SHA de referencia:** `0852e9fdc9ce1c1962f63d598cf2d1a097cdf263`
+- **Base:** `main 7b86b4b` (incluye C01, C2 y C02)
 
 | Prueba | Comando | Resultado |
 |---|---|---|
 | Suite C05 | `cd software && npm run c05` | **16/16 pass, 0 fail** |
 | Regresión C01 | `cd software && npm run c01` | **8/8 pass, 0 fail** |
+| Regresión C02 | `cd software && npm run iam` | **9/9 pass, 0 fail** |
 | Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
 | Sintaxis | `cd software && npm run check` | exit 0 |
 | 50 intentos | cliente HTTP local | 1-5 → 401; 6-50 → 423; `Retry-After` 899-900 |
@@ -52,9 +53,10 @@ Evidencia cruda: `raw/EV-C3-ENDURE-CTL-T1-C05-01_tests.log`,
 `raw/EV-C3-ENDURE-CTL-T1-C05-04_50_intentos.log`.
 
 Ficha: `02_controles/CTL-T1-C05.md`.
-UI: pendiente `L-C05-03` (Landa); el formulario muestra el 423 pero aún no
-los segundos de reintento (`public/js/app.js:474-476`), requiere PR UI
-separado.
+UI: `L-C05-03` ejecutado por Landa sobre `b4ad8a9`; R-C05-05 corregido en
+el PR #34 (`479585c`), que muestra `Reintenta en N s` en
+`public/js/app.js:586-596`. La captura queda en la estación de Landa y debe
+incorporarse al repositorio.
 
 ## F0-05 / O-02 — Entorno y línea base
 
@@ -160,8 +162,8 @@ ed95c494cf6f9c3c3edbe22ba2ccadd9d0d64031245c15b55dc2896afe1473a7  raw/EV-C3-ENDU
 b35623e7155adb05e2bf99924c9b3f7b6407e4f62a3426f048bc90843e689bd8  raw/EV-C3-ENDURE-CTL-T1-C02-09_rebase_landa_7179052.log
 eb4e6cabcdf56b9cf698c75dda1678757ca293d88ee34978edfdebcc83bc05af  capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png
 f310446b424c423a3da2a3a96f85d06b8f88e138f0b92d8eac152d869f459b11  capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png
-57b4dc9ad63910076dbd8866fbea4d288e3eec63feafe918e5202759af15cdfb  raw/EV-C3-ENDURE-CTL-T1-C05-01_tests.log
-b6b0f47a4f6e9c7d94d87a26a70a21e042dfb380b5344b908779b5a8c1695440  raw/EV-C3-ENDURE-CTL-T1-C05-02_http_423.log
-7bf63bc9ddc41031266e590bc0c8828dec63cfbc303b068554f8583a7bd59f67  raw/EV-C3-ENDURE-CTL-T1-C05-03_smoke.log
-3bbac6f4b642ade7ae86fb85df0ac2b9eb7ca8017e94186256e38cc7450118be  raw/EV-C3-ENDURE-CTL-T1-C05-04_50_intentos.log
+e8830b6608fd4d453e84962ce47f3831e44633622ee47f17eb185e7187f5947c  raw/EV-C3-ENDURE-CTL-T1-C05-01_tests.log
+ee8a314c79cd979b16a418fb2d4d0c9e93b861e447b25e770e053bdf9f663098  raw/EV-C3-ENDURE-CTL-T1-C05-02_http_423.log
+650f1a97fb1310cb820b8afd083f2fa7931fe1b4f505a8265ecb15735c4daf2e  raw/EV-C3-ENDURE-CTL-T1-C05-03_smoke.log
+f5d9487fef2af9a36d3f0c96c6728d0a5749411a9a0be9971261ca0e43e441e9  raw/EV-C3-ENDURE-CTL-T1-C05-04_50_intentos.log
 ```

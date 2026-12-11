@@ -1,20 +1,20 @@
 # Comando: node - (cliente HTTP local contra app.listen(0))
-# Fecha: 2026-12-11T00:30:37Z (UTC)
+# Fecha: 2026-12-11T01:14:43Z (UTC)
 # Estacion: Omar (Windows 10 x64)
 # Rama: c3/omar/feat-ctl-t1-c05-bloqueo
-# SHA probado: 7f1b1c92a57d81ead4038542c42f7f052a1f78df (arbol limpio)
+# SHA probado: 0852e9fdc9ce1c1962f63d598cf2d1a097cdf263 (merge de main 7b86b4b, con C02)
 
-POST /api/auth/login 401 435.616 ms - 34
+POST /api/auth/login 401 455.508 ms - 34
 Intento 1 (clave incorrecta): HTTP 401 body={"error":"Credenciales invalidas"}
-POST /api/auth/login 401 466.276 ms - 34
+POST /api/auth/login 401 503.953 ms - 34
 Intento 2 (clave incorrecta): HTTP 401 body={"error":"Credenciales invalidas"}
-POST /api/auth/login 401 403.559 ms - 34
+POST /api/auth/login 401 430.176 ms - 34
 Intento 3 (clave incorrecta): HTTP 401 body={"error":"Credenciales invalidas"}
-POST /api/auth/login 401 488.367 ms - 34
+POST /api/auth/login 401 404.630 ms - 34
 Intento 4 (clave incorrecta): HTTP 401 body={"error":"Credenciales invalidas"}
-POST /api/auth/login 401 437.549 ms - 34
+POST /api/auth/login 401 406.119 ms - 34
 Intento 5 (clave incorrecta): HTTP 401 body={"error":"Credenciales invalidas"}
-POST /api/auth/login 423 22.690 ms - 69
+POST /api/auth/login 423 29.898 ms - 69
 Intento 6 (clave correcta): HTTP 423 Retry-After=900 body={"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
 Filas en intentos_login: 5 (el intento bloqueado no se inserta)
 Auditoria BLOQUEO_LOGIN: {"evento":"BLOQUEO_LOGIN","recurso":"/api/auth/login","resultado":"denegado","detalle":"reintentarEnSegundos=900"}
