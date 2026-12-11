@@ -112,7 +112,9 @@ describe('CTL-T1-C01 — bcrypt, rehash y politica de contrasenas', () => {
 
     const res = await login(CORREO_TEMP, CLAVE_TEMP);
     assert.equal(res.status, 200);
-    assert.ok(res.body.accessToken);
+    // CTL-T1-C02: la contrasena valida no emite sesion; exige segundo factor.
+    assert.equal(res.body.accessToken, undefined);
+    assert.equal(res.body.mfa_enrolamiento_requerido, true);
 
     const despues = await query(
       'SELECT password_hash FROM usuarios WHERE id = 999'

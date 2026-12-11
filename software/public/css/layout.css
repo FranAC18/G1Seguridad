@@ -105,6 +105,18 @@ code {
   letter-spacing: -0.02em;
 }
 
+.qr {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin: 0 auto;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
 .quick-bar {
   margin-top: var(--space-5);
   padding-top: var(--space-4);

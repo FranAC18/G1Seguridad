@@ -32,6 +32,8 @@ import { renderReportesGenerales, renderMiPerfil, abrirFichaPersona } from './re
 
 const POR_PAGINA = 6;
 
+let desafioMfa = null;
+
 const state = {
   perfilData: null,
   materias: [],
@@ -64,6 +66,116 @@ function mostrarLogin() {
   $('app-view').classList.add('hidden');
   $('login-view').classList.remove('hidden');
   $('sidebar').classList.remove('open');
+}
+
+function restaurarFormularioLogin() {
+  $('login-totp').classList.add('hidden');
+  const qr = $('login-totp-qr');
+  qr.removeAttribute('src');
+  qr.classList.add('hidden');
+  $('login-totp-codigo').value = '';
+  $('login-form').classList.remove('hidden');
+  const quickBar = document.querySelector('.quick-bar');
+  if (quickBar) quickBar.classList.remove('hidden');
+}
+
+function prepararSegundoFactor(data, modo) {
+  desafioMfa = data.desafioToken;
+  mostrarErrorLogin('');
+  $('login-form').classList.add('hidden');
+  const quickBar = document.querySelector('.quick-bar');
+  if (quickBar) quickBar.classList.add('hidden');
+
+  const qr = $('login-totp-qr');
+  if (modo === 'enrolar' && data.qrDataUrl) {
+    qr.src = data.qrDataUrl;
+    qr.classList.remove('hidden');
+    $('login-totp-mensaje').textContent =
+      'Escanee el código QR con su aplicación TOTP y escriba el código de 6 dígitos.';
+  } else {
+    qr.removeAttribute('src');
+    qr.classList.add('hidden');
+    $('login-totp-mensaje').textContent =
+      'Ingrese el código de 6 dígitos de su aplicación TOTP.';
+  }
+
+  $('login-totp').classList.remove('hidden');
+  $('login-totp-codigo').value = '';
+  $('login-totp-codigo').focus();
+}
+
+function cancelarSegundoFactor() {
+  desafioMfa = null;
+  restaurarFormularioLogin();
+  $('login-contrasena').value = '';
+  mostrarErrorLogin('');
+  $('login-correo').focus();
+}
+
+function desafioExpirado(token) {
+  try {
+    const parte = String(token).split('.')[1];
+    const base64 = parte.replace(/-/g, '+').replace(/_/g, '/');
+    const payload = JSON.parse(atob(base64 + '='.repeat((4 - (base64.length % 4)) % 4)));
+    return !payload.exp || payload.exp * 1000 <= Date.now();
+  } catch (_err) {
+    return true;
+  }
+}
+
+function volverALoginPorDesafioVencido() {
+  desafioMfa = null;
+  restaurarFormularioLogin();
+  $('login-contrasena').value = '';
+  mostrarErrorLogin('La verificación expiró. Inicie sesión de nuevo.');
+  $('login-correo').focus();
+}
+
+async function verificarSegundoFactor() {
+  if (!desafioMfa) {
+    volverALoginPorDesafioVencido();
+    return;
+  }
+
+  if (desafioExpirado(desafioMfa)) {
+    volverALoginPorDesafioVencido();
+    return;
+  }
+
+  const codigo = $('login-totp-codigo').value.trim();
+  if (!/^\d{6}$/.test(codigo)) {
+    mostrarErrorLogin('Ingrese un código de 6 dígitos');
+    $('login-totp-codigo').focus();
+    return;
+  }
+
+  const res = await apiRequest('/api/auth/totp/verificar', {
+    method: 'POST',
+    body: JSON.stringify({ desafioToken: desafioMfa, codigo }),
+  });
+
+  if (!res.ok) {
+    if (res.status === 401) {
+      if (desafioExpirado(desafioMfa)) {
+        volverALoginPorDesafioVencido();
+        return;
+      }
+      mostrarErrorLogin('Código inválido. Intente de nuevo.');
+      $('login-totp-codigo').value = '';
+      $('login-totp-codigo').focus();
+      return;
+    }
+    mostrarErrorLogin('No fue posible verificar el código. Intente de nuevo.');
+    return;
+  }
+
+  guardarTokens(res.data.accessToken, res.data.refreshToken);
+  desafioMfa = null;
+  restaurarFormularioLogin();
+  $('login-contrasena').value = '';
+  mostrarErrorLogin('');
+  toast(`Sesión iniciada (${res.data.usuario.rol})`);
+  await iniciarPanel();
 }
 
 function sincronizarFiltrosNotas() {
@@ -475,9 +587,27 @@ $('login-form').addEventListener('submit', async (ev) => {
     mostrarErrorLogin(`HTTP ${res.status} · ${res.data.error || 'Error de acceso'}`);
     return;
   }
-  guardarTokens(res.data.accessToken, res.data.refreshToken);
-  toast(`Sesión iniciada (${res.data.usuario.rol})`);
-  await iniciarPanel();
+
+  if (res.data.mfa_enrolamiento_requerido) {
+    prepararSegundoFactor(res.data, 'enrolar');
+    return;
+  }
+
+  if (res.data.mfa_required) {
+    prepararSegundoFactor(res.data, 'verificar');
+    return;
+  }
+
+  mostrarErrorLogin('Respuesta de autenticación no reconocida');
+});
+
+$('btn-login-totp').addEventListener('click', verificarSegundoFactor);
+$('btn-login-totp-cancelar').addEventListener('click', cancelarSegundoFactor);
+$('login-totp-codigo').addEventListener('keydown', (ev) => {
+  if (ev.key === 'Enter') {
+    ev.preventDefault();
+    verificarSegundoFactor();
+  }
 });
 
 $('btn-logout').addEventListener('click', async () => {
@@ -487,6 +617,9 @@ $('btn-logout').addEventListener('click', async () => {
     // Limpieza local garantizada
   }
   limpiarTokens();
+  desafioMfa = null;
+  restaurarFormularioLogin();
+  $('login-contrasena').value = '';
   mostrarLogin();
   toast('Sesión cerrada');
 });
