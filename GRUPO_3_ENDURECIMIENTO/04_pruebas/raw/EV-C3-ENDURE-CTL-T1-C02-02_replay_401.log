@@ -1,0 +1,43 @@
+EV-C3-ENDURE-CTL-T1-C02-02_replay_401.log
+Fecha: 2026-12-10T08:26:26-05:00
+Estacion: Landa (Windows 10 x64)
+Rama: c3/landa/feat-ctl-t1-c02-totp
+SHA de referencia: 39494f4 (arbol de trabajo C02 sin commitear)
+Entorno: Node v24.22.1 | npm 11.19.1 | PostgreSQL 16-alpine (127.0.0.1:5433)
+Servidor: http://127.0.0.1:3000 (codigo de la rama C02)
+
+Objetivo: demostrar que un codigo TOTP valido crea la sesion y que
+reutilizar el mismo codigo (mismo paso) responde 401 sin emitir tokens.
+Los valores de los codigos TOTP no se registran en este log.
+
+$ POST /api/auth/login (admin1@example.test, contrasena ficticia)
+HTTP 200
+mfa_required=true accessToken=false
+
+$ node scripts/totp_lab.js admin1@example.test   # codigo vigente (no se imprime)
+codigo_generado=si longitud=6
+
+$ POST /api/auth/totp/verificar (codigo valido, primer uso)
+HTTP 200
+accessToken=emitido refreshToken=emitido rol=administrador
+
+$ POST /api/auth/totp/verificar (mismo codigo, mismo paso, segundo uso)
+HTTP 401
+respuesta={"error":"Codigo invalido o expirado"}
+accessToken=ausente
+
+$ POST /api/auth/totp/verificar (codigo de 6 digitos alterado)
+HTTP 401
+respuesta={"error":"Codigo invalido o expirado"}
+
+$ GET /api/auth/perfil con el accessToken del primer uso
+HTTP 200
+correo=admin1@example.test rol=administrador sesionesActivas=2
+
+$ consulta BD: prefijo del secreto y ausencia de base32 legible
+prefijo_v1=true
+contiene_base32=false
+longitud_cifrado=89
+
+RESULTADO: primer uso=200, replay=401, codigo_alterado=401, perfil=200
+CRITERIO: replay y codigo invalido devuelven 401; la sesion solo se crea con codigo valido.

@@ -46,6 +46,12 @@ const config = {
     ventanaMin: enteroConMinimo(process.env.BLOQUEO_VENTANA_MIN, 15, 1),
     duracionMin: enteroConMinimo(process.env.BLOQUEO_DURACION_MIN, 15, 1),
   },
+  totp: {
+    issuer: process.env.TOTP_ISSUER || 'SGA-IAM-Lab',
+    ventana: Number(process.env.TOTP_VENTANA || 1),
+    period: Number(process.env.TOTP_PERIOD || 30),
+    encKey: process.env.TOTP_ENC_KEY || '',
+  },
 };
 
 module.exports = config;

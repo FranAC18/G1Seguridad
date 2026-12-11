@@ -16,6 +16,7 @@
     "smoke": "node --test tests/smoke.test.js",
     "c01": "node --test tests/c01.test.js",
     "c05": "node --test tests/c05.test.js",
+    "iam": "node --test tests/iam.test.js",
     "check": "node --check src/server.js && node --check src/app.js"
   },
   "dependencies": {
@@ -24,6 +25,8 @@
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "morgan": "^1.10.0",
-    "pg": "^8.13.1"
+    "otplib": "^13.6.0",
+    "pg": "^8.13.1",
+    "qrcode": "^1.5.4"
   }
 }

@@ -3,7 +3,7 @@
 - **Integrantes:** Omar (backend, subdelegado de integraciones) y Landa (frontend, dueña de CTL-T1-C02).
 - **Misión:** implementar los seis controles mínimos del Tema 1 (`T1-C01..C06`) en `software/`, con un commit atribuido por control, pruebas y evidencia, sin romper el SGA.
 - **Plan marco:** [`01_plan_controles.md`](01_plan_controles.md) (copia operativa de `PlanGeneralGrupo3.txt`, fases F0–F6).
-- **Estado:** F0 en ejecución (2026-12-09). Entorno local verde: `npm run smoke` 7/7 y `/api/health` OK. Pendiente: identidad de Landa, CODEOWNERS, aprobación del contrato 4.2 y app TOTP. Gate 2 abierto: se desarrolla en ramas, no se fusiona todavía.
+- **Estado:** F0 cerrado salvo F0-08 (confirmación física de la app TOTP). C01 y C02 implementados y publicados en PR; Gate 2 abierto: se desarrolla en ramas, no se fusiona todavía. PR #30 (C02) aprobado por Omar el 2026-12-10, pendiente de rebase sobre C03/C04; PR #32 (C01) aprobado por Landa.
 
 ## Issues de la célula
 
@@ -21,8 +21,8 @@
 
 | CTL | Control | Dueño | Estado |
 |---|---|---|---|
-| T1-C01 | Hash lento (bcrypt 12), rehash y política | Omar | Pendiente |
-| T1-C02 | TOTP obligatorio, QR, anti-replay | Landa | Pendiente |
+| T1-C01 | Hash lento (bcrypt 12), rehash y política | Omar | Implementado — PR #32 (pendiente merge del DIR) |
+| T1-C02 | TOTP obligatorio, QR, anti-replay | Landa | Implementado — PR #30 (aprobado por Omar; pendiente rebase C03/C04) |
 | T1-C03 | Access <= 15 min, refresh opaco rotativo | Omar | Pendiente |
 | T1-C04 | Sesión única por usuario | Omar | Pendiente |
 | T1-C05 | Bloqueo 5/15 min, 423 + Retry-After | Omar | Pendiente |
@@ -40,9 +40,11 @@
 
 ## Bloqueos actuales
 
-- **Gate 2 (`v0.2-diagnostico`) abierto:** C3 no fusiona a `main` hasta que C2 congele el diagnóstico.
-- **CODEOWNERS:** `.github/CODEOWNERS` y `00_GOBIERNO/CODEOWNERS` solo incluyen `@FranAC18` para C3 y `software/`; falta agregar a Omar (`@OmarFProg`) y a Landa.
-- **Landa:** usuario GitHub y correo de commit pendientes en `00_GOBIERNO/IDENTIDADES_GIT.md`.
+- **Gate 2 (`v0.2-diagnostico`) abierto:** C3 no fusiona a `main` hasta que C2 congele el diagnóstico; el merge lo ejecuta el DIR.
+- **CODEOWNERS:** resuelto en #29 (`.github/CODEOWNERS` incluye a `@OmarFProg` y `@Angellanda10` para C3 y `software/`).
+- **Identidad de Landa:** registrada (`206247599+Angellanda10@users.noreply.github.com`); PR #31 pendiente de merge del DIR en `00_GOBIERNO/`.
+- **C03/C04:** aún no publicados en `origin`; el rebase de C02 y la migración al contrato 4.2 quedan pendientes de su fusión.
+- **F0-08:** falta la confirmación física de la app TOTP en el teléfono.
 - **C2:** sin `ATA-01..06` ni `INS-01`; los campos "Antes" de las fichas se completan con esa evidencia.
 
 ## Reglas de trabajo

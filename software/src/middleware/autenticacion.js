@@ -18,6 +18,13 @@ function requerirAutenticacion(req, res, next) {
   const token = authHeader.slice(7).trim();
   try {
     const payload = verificarToken(token);
+
+    // Defensa en profundidad (hallazgo PR #30): un desafio MFA nunca es una
+    // credencial de sesion. Aunque su firma fuese valida, se rechaza aqui.
+    if (payload.proposito || payload.tipo === 'mfa') {
+      return res.status(401).json({ error: 'Token invalido o expirado' });
+    }
+
     req.usuario = {
       id: payload.sub,
       correo: payload.correo,

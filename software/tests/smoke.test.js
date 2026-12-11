@@ -6,11 +6,41 @@ const { describe, it, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const app = require('../src/app');
 const { closePool } = require('../src/config/db');
+const { generate } = require('otplib');
+const { obtenerSecreto } = require('../db/totp_lab');
 
 let server;
 let baseUrl;
 let tokenAdmin;
 let tokenEstudiante1;
+
+async function loginConTotp(correo, contrasena) {
+  const inicio = await reqJson('/api/auth/login', {
+    method: 'POST',
+    body: JSON.stringify({ correo, contrasena }),
+  });
+
+  if (inicio.status !== 200 || inicio.body.accessToken) {
+    return inicio;
+  }
+
+  if (!inicio.body.mfa_required) {
+    throw new Error(`Login sin desafio TOTP para ${correo}`);
+  }
+
+  const codigo = await generate({
+    secret: obtenerSecreto(correo),
+    period: Number(process.env.TOTP_PERIOD || 30),
+  });
+
+  return reqJson('/api/auth/totp/verificar', {
+    method: 'POST',
+    body: JSON.stringify({
+      desafioToken: inicio.body.desafioToken,
+      codigo,
+    }),
+  });
+}
 
 async function reqJson(ruta, opciones = {}) {
   const res = await fetch(`${baseUrl}${ruta}`, {
@@ -48,25 +78,13 @@ describe('Smoke test SGA v0.1 — Gate 1', () => {
   });
 
   it('POST /api/auth/login autentica cuentas ficticias y devuelve token', async () => {
-    const adminLogin = await reqJson('/api/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({
-        correo: 'admin1@example.test',
-        contrasena: 'AdminLab2026!',
-      }),
-    });
+    const adminLogin = await loginConTotp('admin1@example.test', 'AdminLab2026!');
     assert.equal(adminLogin.status, 200);
     assert.ok(adminLogin.body.accessToken);
     assert.equal(adminLogin.body.usuario.rol, 'administrador');
     tokenAdmin = adminLogin.body.accessToken;
 
-    const estLogin = await reqJson('/api/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({
-        correo: 'estudiante1@example.test',
-        contrasena: 'Estudiante123',
-      }),
-    });
+    const estLogin = await loginConTotp('estudiante1@example.test', 'Estudiante123');
     assert.equal(estLogin.status, 200);
     assert.equal(estLogin.body.usuario.rol, 'estudiante');
     tokenEstudiante1 = estLogin.body.accessToken;
