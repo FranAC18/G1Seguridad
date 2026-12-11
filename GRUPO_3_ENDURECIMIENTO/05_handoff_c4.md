@@ -75,7 +75,7 @@ cuentas del `README.md` raíz. No se copian aquí para no duplicar la fuente.
 
 ## 6. Límites conocidos
 
-- **C04:** PR #46 listo para revisión (`e837106`); revisión de Landa y merge del DIR pendientes.
+- **C04:** PR #46 listo para revisión; revisión de Landa y merge del DIR pendientes.
 - **C06:** PR #48 listo para revisión (`ea982aa` + UI `4f5acef`, 15/15);
   revisión de Landa/DIR y merge del DIR pendientes. La UI de navegación/403
   ya está verificada en la evidencia 05.
