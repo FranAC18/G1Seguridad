@@ -43,7 +43,7 @@
 - **Gate 2 (`v0.2-diagnostico`) sin tag:** C01 y C02 ya están en `main`; el tag y la fusión de C05 los ejecuta el DIR. No se fusiona C05 mientras la compuerta siga abierta.
 - **C03/C04:** aún no publicados en `origin`; C02 quedó fusionado con las firmas de v0.1 y el cambio al contrato 4.2 se hará al integrar C03/C04.
 - **F0-08:** falta la confirmación física de la app TOTP en el teléfono.
-- **C05 UI:** la captura de Landa está en su estación (`DesarrolloTareasLanda/evidencias_C05_UI_b4ad8a9/`); falta incorporarla al repositorio.
+- **C05 UI:** evidencia incorporada en #37 (`431141f`); 4 PNG + 2 logs + README con SHA256 6/6 verificado.
 - **C2:** atendido; `ATA-01..06` e `INS-01` están en `main` (`5d7c3ab`, #33).
 
 ## Reglas de trabajo

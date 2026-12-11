@@ -54,9 +54,9 @@ Evidencia cruda: `raw/EV-C3-ENDURE-CTL-T1-C05-01_tests.log`,
 
 Ficha: `02_controles/CTL-T1-C05.md`.
 UI: `L-C05-03` ejecutado por Landa sobre `b4ad8a9`; R-C05-05 corregido en
-el PR #34 (`479585c`), que muestra `Reintenta en N s` en
-`public/js/app.js:586-596`. La captura queda en la estación de Landa y debe
-incorporarse al repositorio.
+el PR #34 (`7e16371`), que muestra `Reintenta en N s` en
+`public/js/app.js:586-596`. Evidencia incorporada en el PR #37 (`431141f`);
+SHA256 6/6 verificado en `raw/EV-C3-ENDURE-CTL-T1-C05-UI-README.md`.
 
 ## F0-05 / O-02 — Entorno y línea base
 
