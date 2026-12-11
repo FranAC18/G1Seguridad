@@ -86,7 +86,6 @@ router.post('/verificar', async (req, res, next) => {
     const factor = await evaluarSegundoFactor(usuario, {
       codigoTotp: codigo,
       desafioToken,
-      ipOrigen,
     });
 
     if (factor.estado !== 'ok') {

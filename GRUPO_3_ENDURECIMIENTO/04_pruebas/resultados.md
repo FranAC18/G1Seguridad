@@ -73,7 +73,9 @@ capturas `capturas/EV-C3-ENDURE-CTL-T1-C02-01_qr_enrolamiento.png` y
 `capturas/EV-C3-ENDURE-CTL-T1-C02-04_login_dos_pasos.png`.
 
 Nota: las suites `iam` y `smoke` comparten la misma base; se ejecutan en serie, no en paralelo.
-Última ejecución sobre `f9772de9658acf3c59df660e8e456173d6c6c7d1` (árbol limpio); incluye el aislamiento de secretos TOTP de laboratorio y el paso de `ipOrigen` para C05.
+Última ejecución sobre el árbol limpio de esta rama tras retirar el parámetro
+`ipOrigen` sin consumidor de `evaluarSegundoFactor()` (F-03 de la revisión de
+Omar); incluye el aislamiento de secretos TOTP de laboratorio.
 
 ## Estado del checklist F0 (issue #19)
 

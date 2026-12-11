@@ -221,34 +221,30 @@ async function asegurarSecretoPendiente(usuario) {
  * Estados: 'verificacion_requerida', 'enrolamiento_requerido',
  *          'codigo_invalido', 'desafio_invalido', 'ok'.
  */
-async function evaluarSegundoFactor(
-  usuario,
-  { codigoTotp, desafioToken, ipOrigen } = {}
-) {
+async function evaluarSegundoFactor(usuario, { codigoTotp, desafioToken } = {}) {
   const codigo = codigoTotp === undefined || codigoTotp === null
     ? ''
     : String(codigoTotp).trim();
 
   if (codigo) {
     if (!desafioToken) {
-      return { estado: 'desafio_invalido', ipOrigen };
+      return { estado: 'desafio_invalido' };
     }
 
     let payload;
     try {
       payload = verificarDesafio(desafioToken);
     } catch (_err) {
-      return { estado: 'desafio_invalido', ipOrigen };
+      return { estado: 'desafio_invalido' };
     }
 
     if (String(payload.sub) !== String(usuario.id)) {
-      return { estado: 'desafio_invalido', ipOrigen };
+      return { estado: 'desafio_invalido' };
     }
 
     const resultado = await verificarYConsumirCodigo(usuario, codigo);
     if (!resultado.ok) {
-      // ipOrigen queda disponible para el bloqueo por intentos de C05.
-      return { estado: 'codigo_invalido', motivo: resultado.motivo, ipOrigen };
+      return { estado: 'codigo_invalido', motivo: resultado.motivo };
     }
 
     if (!usuario.totp_habilitado) {
