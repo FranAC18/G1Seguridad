@@ -104,7 +104,6 @@ export function renderMiPerfil({ perfilData, notas, materias }) {
   $('perfil-id').textContent = `#${u.id}`;
   $('perfil-sesiones').textContent = String(perfilData.sesionesActivas);
   $('perfil-totp').textContent = u.totp_habilitado ? 'Activo' : 'Inactivo';
-  $('perfil-jti').textContent = perfilData.jtiActual || '-';
 
   const tbody = $('mi-perfil-notas-tbody');
   let propias = notas;
