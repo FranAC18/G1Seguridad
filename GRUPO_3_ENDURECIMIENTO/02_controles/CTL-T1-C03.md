@@ -4,7 +4,7 @@
 - **Dueño:** Omar (backend)
 - **Revisora:** Landa (UI y revisión cruzada)
 - **Rama:** `c3/omar/feat-ctl-t1-c03-tokens-refresh`
-- **Commit de código:** `bdee487470cb95fea2f575c5f72e6286589c1718`
+- **Commit de código:** `6a94dfd066221bdce40698ea4bd1efff9810f51c` (fix TTL; base funcional `bdee487`)
 - **Base:** `main cea2b18` (C01, C05 y C02 integrados)
 - **Norma:** ISO/IEC 27002:2022 8.5 · NIST SP 800-53 Rev. 5 AC-12 y SC-23 ·
   NCI-CGE 410-13 num. 12
@@ -32,9 +32,10 @@ UNIQUE`, `familia_id`, `usado`, `reemplazado_por` y expiración. Índices en
 
 ### Configuración
 
-`software/src/config/env.js:42-44`:
+`software/src/config/env.js:61-64`:
 
-- `accessTokenTtl = ACCESS_TOKEN_TTL || '15m'`.
+- `accessTokenTtl`: `ACCESS_TOKEN_TTL` acotado a 900 s; un valor mayor,
+  invalido o vacio vuelve a `15m`.
 - `refreshTokenTtlDias = REFRESH_TOKEN_TTL_DIAS || 7`.
 
 ### Tokens
@@ -106,7 +107,7 @@ Commit probado: `bdee487`, árbol limpio, Node v24.22.1, PostgreSQL 16.
 
 | Prueba | Comando | Resultado |
 |---|---|---|
-| Suite C03 | `npm run c03` | **6/6 pass** |
+| Suite C03 | `npm run c03` | **7/7 pass** |
 | Regresión C01 | `npm run c01` | **8/8 pass** |
 | Regresión C02 | `npm run iam` | **9/9 pass** |
 | Regresión C05 | `npm run c05` | **16/16 pass** |
@@ -125,6 +126,7 @@ refresh inexistente.
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C03-03_logout.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C03-04_bd_hash.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C03-05_verificar_tokens.log`
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C03-07_ttl_cap.log`
 
 Salida de `npm run verificar-tokens` (O-38):
 
@@ -141,6 +143,20 @@ resultado=OK
 
 El script no se expone por HTTP, no imprime tokens en claro y limpia sus
 propias familias al terminar.
+
+Salida de `EV-C3-ENDURE-CTL-T1-C03-07_ttl_cap.log`:
+
+```text
+ACCESS_TOKEN_TTL=sin variable -> 15m
+ACCESS_TOKEN_TTL=1s -> 1s
+ACCESS_TOKEN_TTL=900s -> 900s
+ACCESS_TOKEN_TTL=15m -> 15m
+ACCESS_TOKEN_TTL=14m -> 14m
+ACCESS_TOKEN_TTL=901s -> 15m
+ACCESS_TOKEN_TTL=30m -> 15m
+ACCESS_TOKEN_TTL=1h -> 15m
+ACCESS_TOKEN_TTL=texto -> 15m
+```
 
 La evidencia 04 se conserva como log crudo de la consulta (hash de 64 hex,
 ausencia del token claro y `sesiones.refresh_hash` legado en NULL); no se
