@@ -56,8 +56,11 @@ Evidencia cruda: `raw/EV-C3-ENDURE-CTL-T1-C03-01_refresh_rotado.log`,
 `raw/EV-C3-ENDURE-CTL-T1-C03-05_verificar_tokens.log`.
 
 Ficha: `02_controles/CTL-T1-C03.md`.
-UI: single-flight de refresh pendiente en la rama de Landa; el backend ya
-devuelve `refresh_reutilizado` y `sesion_invalida`.
+UI: single-flight implementado en la rama `c3/landa/feat-ctl-t1-c03-ui-refresh`
+(`13f3f95`). Con `ACCESS_TOKEN_TTL=1s`: 4 requests concurrentes → 4×401,
+**1** refresh 200 y 4 reintentos con datos; logout con access vencido →
+refresh 200 → logout 200; refresh revocado → 401, tokens limpiados y vuelta
+al login. Evidencia: `raw/EV-C3-ENDURE-CTL-T1-C03-06_ui_singleflight.log`.
 
 ## CTL-T1-C05 — Bloqueo temporal por intentos fallidos
 

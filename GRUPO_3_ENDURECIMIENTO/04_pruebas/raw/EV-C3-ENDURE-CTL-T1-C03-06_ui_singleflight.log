@@ -1,0 +1,45 @@
+# CTL-T1-C03 — UI single-flight de refresh
+
+- **Fecha local:** 2026-12-10 21:10 –05:00 (UTC 2026-12-11T02:10Z)
+- **Estación:** Landa (Windows 10 x64 10.0.19045)
+- **Rama:** `c3/landa/feat-ctl-t1-c03-ui-refresh`
+- **HEAD probado:** `13f3f95` (base C03 `970f474`)
+- **Servidor:** `http://127.0.0.1:3600`, base aislada
+  `sga_iam_lab_landa_c03ui`, `ACCESS_TOKEN_TTL=1s` para forzar el 401.
+- **Navegador:** Chromium headless administrado por omp.
+
+## 1. Cuatro requests concurrentes con el access vencido
+
+```text
+GET /api/notas       -> 401
+GET /api/materias    -> 401
+GET /api/usuarios    -> 401
+GET /api/auditoria   -> 401
+POST /api/auth/refresh -> 200   (una sola llamada)
+GET /api/auditoria   -> 200
+GET /api/notas       -> 304 (servido desde caché; fetch lo entrega como 200)
+GET /api/materias    -> 304
+GET /api/usuarios    -> 304
+refresh_token rotado = true
+```
+
+Resultado: una sola promesa de refresh compartida; los cuatro requests se
+reintentan una vez y devuelven datos.
+
+## 2. Logout con access vencido
+
+```text
+POST /api/auth/logout -> 401   (access vencido)
+POST /api/auth/refresh -> 200  (single-flight)
+POST /api/auth/logout -> 200   (reintento único)
+GET /api/auth/perfil -> 401
+POST /api/auth/refresh -> 401  (refresh revocado por logout)
+```
+
+Resultado: tokens locales eliminados, vista de login visible y mensaje
+`La sesión expiró. Inicie sesión de nuevo.` Sin bucles de refresh.
+
+## 3. Retiro de jtiActual
+
+`/api/auth/perfil` no devuelve `jtiActual`; se retiró la línea de
+`public/js/reports.js` y la fila JTI de `public/index.html`.
