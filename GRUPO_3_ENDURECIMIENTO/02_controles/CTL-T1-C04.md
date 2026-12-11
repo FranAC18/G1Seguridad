@@ -4,8 +4,8 @@
 - **Dueño:** Omar (backend)
 - **Revisora:** Landa (UI y revisión cruzada)
 - **Rama:** `c3/omar/feat-ctl-t1-c04-sesion-unica`
-- **Commit de código:** `55b9fb9` (rebase de `c969f97` sobre main)
-- **Base:** `main 412cb0c` (C03 + UI #44 integrados)
+- **Commit de código:** `5163978` (serialización de concurrencia, sobre `55b9fb9`)
+- **Base:** `main 96c2735` (rebase final; C03 + UI #44 integrados)
 - **Issue:** #23
 - **Norma:** ISO/IEC 27002:2022 5.15 · NIST SP 800-53 Rev. 5 AC-10 ·
   NCI-CGE 410-13 num. 2
@@ -44,6 +44,13 @@ Dentro de `BEGIN`/`COMMIT`:
 Cualquier error ejecuta `ROLLBACK`: las sesiones previas siguen activas y sus
 refresh tokens no se consumen. No se crea una sesión huérfana.
 
+La transacción, por sí sola, no serializa dos logins simultáneos: ambas
+transacciones pueden leer el estado anterior a su `COMMIT` y dejar dos sesiones
+activas. El helper toma `SELECT ... FOR UPDATE` sobre la fila del usuario antes
+de revocar; el segundo login espera al `COMMIT` del primero y revoca la sesión
+recién creada. La prueba concurrente con 5 llamadas deja exactamente una sesión
+activa y un refresh sin usar.
+
 ### Integración TOTP
 
 `software/src/routes/totp.routes.js:104-121`: después de
@@ -78,11 +85,12 @@ Un TOTP inválido, vencido o reutilizado retorna antes y no toca las sesiones.
 
 ## 4. Pruebas
 
-Commit probado: `c969f97`, árbol limpio, Node v24.22.1, PostgreSQL 16.
+Commit probado: `5163978`, árbol limpio, Node v24.22.1, PostgreSQL 16.
 
 | Prueba | Comando | Resultado |
 |---|---|---|
-| Suite C04 | `npm run c04` | **6/6 pass** |
+| Suite C04 | `npm run c04` | **7/7 pass** |
+| Concurrencia (5 logins simultáneos) | incluida en `npm run c04` | **1 sesión activa, 1 refresh sin usar** |
 | Revalidación del head `3a6571c` (2026-12-11) | `npm run reset && npm run c04` | **6/6 pass, 0 fail** |
 | Regresión C01 | `npm run c01` | **8/8 pass** |
 | Regresión C03 | `npm run c03` | **7/7 pass** |
@@ -105,6 +113,7 @@ C04-8  reutilizar código TOTP -> 401 sin revocar
 C04-9  refresh de sesión desplazada -> 401
 C04-10 dos navegadores/UI: sesión única OK; hallazgo SPA sin redirección,
        corregido por PR UI #44 (no incluido en 7be9a27)
+C04-11 cinco crearSesionUnica concurrentes -> 1 activa y 1 refresh sin usar
 ```
 
 ## 5. Evidencias
@@ -116,8 +125,10 @@ C04-10 dos navegadores/UI: sesión única OK; hallazgo SPA sin redirección,
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-05_rerun.log` (revalidación sobre
   `3a6571c`: c04 6/6 y regresión completa)
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-06_concurrencia.log` (head
+  `5163978`: c04 7/7, incluida la prueba concurrente)
 
-SHA256 de 01–04 en `04_pruebas/resultados.md`.
+SHA256 en `04_pruebas/resultados.md`.
 
 Nota de rebase: las evidencias 01–04 se generaron antes del rebase sobre
 `c969f97`/`7be9a27`. El rebase no cambió el árbol de C04 (diff idéntico) y el
@@ -132,9 +143,10 @@ baseline posterior sobre `55b9fb9` volvió a pasar.
   rollback; prueba C04-7.
 - **R-C04-03 — Anti-replay TOTP.** El mismo código no sirve para el segundo
   login. Se usa `TOTP_PERIOD=1` en pruebas; no se desactiva el anti-replay.
-- **R-C04-04 — Concurrencia.** Dos logins simultáneos deben dejar una sola
-  sesión; la transacción lo garantiza, falta prueba concurrente explícita si
-  el tiempo lo permite.
+- **R-C04-04 — Concurrencia.** Mitigado: `SELECT ... FOR UPDATE` sobre la
+  fila del usuario serializa los logins; prueba C04-11 con 5 llamadas
+  simultáneas deja una sola sesión activa y un solo refresh sin usar. Sin el
+  bloqueo, la prueba reproducía 5 sesiones activas.
 - **R-C04-05 — UI.** El primer navegador recibe 401 y la recarga vuelve al
   login. Hallazgo: el clic SPA no redirigía tras el 401 en `7be9a27`. El PR UI
   #44 (single-flight + `sga:sesion-expirada`) lo corrige; debe integrarse antes
@@ -149,4 +161,4 @@ baseline posterior sobre `55b9fb9` volvió a pasar.
 - Subplan: `PlanEndurecimento_Grupo_3_Omar.txt` §7 (O-40 a O-47)
 - Decisiones: D-C3-06, D-C3-10, D-C3-14
 - Orden de integración: C01 → C05 → C03 → C04 → C02 → C06
-- Base provisional: C03 `e5def6e`; rebasar cuando #43 entre a main
+- Base final: `main 96c2735` (rebase del 2026-12-11)

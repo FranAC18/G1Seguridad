@@ -3,7 +3,7 @@
 - **Integrantes:** Omar (backend, subdelegado de integraciones) y Landa (frontend, dueña de CTL-T1-C02).
 - **Misión:** implementar los seis controles mínimos del Tema 1 (`T1-C01..C06`) en `software/`, con un commit atribuido por control, pruebas y evidencia, sin romper el SGA.
 - **Plan marco:** [`01_plan_controles.md`](01_plan_controles.md) (copia operativa de `PlanGeneralGrupo3.txt`, fases F0–F6).
-- **Estado:** F0 cerrado salvo F0-08 (confirmación física de la app TOTP). C01, C02 y C05 están fusionados en `main`: #32 (`9856ba6`), #30 (`7b86b4b`) y #36 (`61c1b3b`). Gate 2 cerrado con tag `v0.2-diagnostico`; la corrección de hashes de la evidencia UI se fusionó en #40 (`7aeeb65`). C03 está fusionado en `main` (`412cb0c`, #43, con UI #44). C04 está publicado en `c3/omar/feat-ctl-t1-c04-sesion-unica` (PR #46), rebasado sobre `main 96c2735`, con concurrencia serializada (7/7). C06 está publicado en `c3/omar/feat-ctl-t1-c06-autorizacion-objeto` (PR #48), rebasado sobre `main 96c2735`, con suite 15/15 y UI por rol verificada.
+- **Estado:** F0 cerrado salvo F0-08 (confirmación física de la app TOTP). C01, C02 y C05 están fusionados en `main`: #32 (`9856ba6`), #30 (`7b86b4b`) y #36 (`61c1b3b`). Gate 2 cerrado con tag `v0.2-diagnostico`; la corrección de hashes de la evidencia UI se fusionó en #40 (`7aeeb65`). C03 está fusionado en `main` (`412cb0c`, #43, con UI #44). C04 está publicado en `c3/omar/feat-ctl-t1-c04-sesion-unica` (PR #46), rebasado sobre `main 6644403`, con concurrencia serializada (7/7) y pendiente de merge del DIR. C06 está fusionado en `main` (#48, `6644403`), con suite 15/15 y UI por rol verificada.
 
 ## Issues de la célula
 
@@ -42,11 +42,11 @@
 
 - **Gate 2:** cerrado; tag `v0.2-diagnostico` creado y C05 fusionado en `main` (#36, `61c1b3b`). La corrección de hashes UI entró en #40 (`7aeeb65`).
 - **C03:** fusionado en `main` (`412cb0c`, #43) con UI #44 y tope TTL.
-- **C04:** PR #46, rebasado sobre `main 96c2735` (head `5163978`); suite 7/7 con prueba concurrente y regresión completa. Pendiente: revisión de Landa y merge del DIR.
-- **C06:** PR #48, rebasado sobre `main 96c2735` (head `36775ec`); suite 15/15, regresión completa y UI por rol verificada (0 llamadas a `/api/usuarios` sin ser admin); ficha, matriz de permisos y evidencias listas. Pendiente: revisión de Landa/DIR y merge del DIR.
+- **C04:** PR #46, rebasado sobre `main 6644403`; suite 7/7 (incluye 5 logins concurrentes → 1 sesión) y regresión completa el 2026-12-11. Pendiente: merge del DIR.
+- **C06:** fusionado en `main` (#48, `6644403`); suite 15/15, regresión completa y UI por rol verificada (0 llamadas a `/api/usuarios` sin ser admin).
 - **C03/C04:** C02 quedó fusionado con las firmas de sesión de v0.1; el contrato 4.2 ya está cubierto por C03/C04.
 - **F0-08:** falta la confirmación física de la app TOTP en el teléfono.
-- **C04 UI:** captura de dos navegadores incorporada; hallazgo SPA sin redirección tras 401, corregido por #44. Integrar #44 antes de C04 en main.
+- **C04 UI:** evidencia de dos navegadores incorporada; el hallazgo SPA quedó corregido por #44, presente en `main 6644403`.
 - **C05 UI:** evidencia incorporada en #37 (`431141f`); 4 PNG + 2 logs + README con SHA256 6/6 verificado.
 - **C2:** atendido; `ATA-01..06` e `INS-01` están en `main` (`5d7c3ab`, #33).
 

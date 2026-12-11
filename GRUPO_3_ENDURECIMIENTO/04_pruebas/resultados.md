@@ -261,7 +261,9 @@ Nota: las suites `iam` y `smoke` comparten la misma base; se ejecutan en serie, 
 1. **Gate 2:** cerrado; tag `v0.2-diagnostico` creado. C05 fusionado en `main` (#36, `61c1b3b`); la corrección de hashes UI entró en #40 (`7aeeb65`).
 2. **CODEOWNERS:** resuelto en #29 (`@OmarFProg` y `@Angellanda10` en C3 y `software/`).
 3. **C2:** `ATA-01`, `ATA-06` e `INS-01` ya están en `main` (`5d7c3ab`, PR #33). Los campos "Antes" se citan con ruta y SHA.
-4. **C03/C04:** no implementados todavía; C02 registra la sesión con `registrarSesion()` de v0.1. El cambio a las firmas del contrato 4.2 queda pendiente de que Omar publique esos controles.
+4. **C03/C04:** C03 está fusionado en `main` (`412cb0c`, #43). C04 está en
+   PR #46, rebasado sobre `main 96c2735` y con la concurrencia serializada;
+   pendiente de revisión y merge del DIR.
 
 ## SHA256 de evidencias
 
@@ -306,6 +308,7 @@ b89b04a07142053f3120db0e85df0396f09abd9ffbab4878f00994f35d5b8e3d  capturas/EV-C3
 f1812cfd18c0bf09907fd078386d03b0f0519072339dc09da45c9d394b9ccd1e  capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png
 e5630b8e0341ac478f39d60e6c1bf0d23e45a77f07499dae2b792c1a568520e8  raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log
 cc46e2de18d24d66fac292bdb846ea382e3493a27b404639c7b57774d0f8a5e4  raw/EV-C3-ENDURE-CTL-T1-C04-05_rerun.log
+c1355eeecf4c1a5717071460b2ddaa75d59be669760991d282627d1db897ab81  raw/EV-C3-ENDURE-CTL-T1-C04-06_concurrencia.log
 ```
 
 ## C06 — permisos de UI y rebase final (2026-12-11)
@@ -318,3 +321,15 @@ cc46e2de18d24d66fac292bdb846ea382e3493a27b404639c7b57774d0f8a5e4  raw/EV-C3-ENDU
   0 peticiones a `/api/usuarios` desde estudiante.
 - **Resultados:** `c06` 15/15; `c01` 8/8; `c03` 7/7; `c05` 16/16; `iam` 9/9;
   `smoke` 7/7; `check` exit 0.
+
+## C04 — concurrencia y rebase final (2026-12-11)
+
+- **HEAD:** `5163978` sobre `main 96c2735`.
+- **Corrección:** `crearSesionUnica` bloquea la fila del usuario con
+  `SELECT ... FOR UPDATE` antes de revocar. Sin el bloqueo, 5 logins
+  simultáneos reproducían 5 sesiones activas.
+- **Prueba concurrente:** 5 llamadas en paralelo -> 1 sesión activa, 1 refresh
+  sin usar, 4 refresh marcados como usados (caso C04-11).
+- **Resultados:** `c04` 7/7; `c01` 8/8; `c03` 7/7; `c05` 16/16; `iam` 9/9;
+  `smoke` 7/7; `check` exit 0.
+- **Evidencia:** `raw/EV-C3-ENDURE-CTL-T1-C04-06_concurrencia.log`.
