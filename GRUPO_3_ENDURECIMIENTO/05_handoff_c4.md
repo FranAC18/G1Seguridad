@@ -75,9 +75,10 @@ cuentas del `README.md` raíz. No se copian aquí para no duplicar la fuente.
 
 ## 6. Límites conocidos
 
-- **C04:** PR #46 en borrador; revisión de Landa y merge del DIR pendientes.
-- **C06:** rama lista (`ea982aa`, 15/15); PR y revisión pendientes. La UI de
-  navegación/403 queda para Landa (O-55).
+- **C04:** PR #46 listo para revisión (`e837106`); revisión de Landa y merge del DIR pendientes.
+- **C06:** PR #48 en borrador (`ea982aa` + UI `4f5acef`, 15/15); revisión
+  de Landa y merge del DIR pendientes. La UI de navegación/403 ya está
+  verificada en la evidencia 05.
 - **F0-08:** falta la confirmación física de la app TOTP en el teléfono; el
   reloj fue validado contra `time.windows.com`.
 - **C02:** mantiene las firmas de sesión de v0.1 en su rama histórica; el
