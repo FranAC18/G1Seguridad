@@ -1,0 +1,143 @@
+# CTL-T1-C04 — Sesión única por usuario
+
+- **Célula:** C3 — endurecimiento IAM (Tema 1)
+- **Dueño:** Omar (backend)
+- **Revisora:** Landa (UI y revisión cruzada)
+- **Rama:** `c3/omar/feat-ctl-t1-c04-sesion-unica`
+- **Commit de código:** `c969f97533045d252d69fb30aa99213112355d8b`
+- **Base:** `e5def6e` (C03 aprobado; base provisional hasta el merge de #43)
+- **Issue:** #23
+- **Norma:** ISO/IEC 27002:2022 5.15 · NIST SP 800-53 Rev. 5 AC-10 ·
+  NCI-CGE 410-13 num. 2
+- **Ataque:** ATA-05 (sesiones concurrentes)
+
+## 1. Línea base
+
+- `software/src/auth/sesiones.js:15-22` (v0.1): cada login insertaba una
+  sesión sin revocar las anteriores.
+- `software/src/middleware/autenticacion.js:12-32` (v0.1): solo validaba la
+  firma del JWT; no consultaba el estado de la sesión.
+- `software/src/routes/totp.routes.js` (pre-C04): tras el TOTP se ejecutaban
+  por separado revocar sesiones, crear sesión y guardar refresh. Un fallo
+  intermedio podía dejar al usuario sin sesión o con una sesión huérfana.
+- C03 dejó el contador y el middleware listos, pero faltaba la prueba formal
+  de segundo login y la atomicidad.
+
+## 2. Cambio implementado
+
+### Helper transaccional
+
+`software/src/auth/sesiones.js:70-134`:
+
+```text
+crearSesionUnica({ usuarioId, jti, familiaId, ip, ua, expiraEn, refreshToken })
+```
+
+Dentro de `BEGIN`/`COMMIT`:
+
+1. desactiva las sesiones activas del usuario;
+2. marca como usados sus refresh tokens;
+3. inserta la nueva sesión;
+4. inserta el SHA-256 del refresh;
+5. `COMMIT`.
+
+Cualquier error ejecuta `ROLLBACK`: las sesiones previas siguen activas y sus
+refresh tokens no se consumen. No se crea una sesión huérfana.
+
+### Integración TOTP
+
+`software/src/routes/totp.routes.js:104-121`: después de
+`factor.estado === 'ok'`, genera `jti`/familia/refresh y llama una sola vez a
+`crearSesionUnica`. Se eliminó la secuencia separada
+`revocarSesionesPrevias` → `crearSesion` → `guardarRefreshToken`.
+
+Un TOTP inválido, vencido o reutilizado retorna antes y no toca las sesiones.
+
+### Middleware y contador
+
+`software/src/middleware/autenticacion.js:33-40` ya consulta
+`verificarSesionActiva`; un access de una sesión revocada recibe:
+
+```json
+{ "error": "Sesion invalida o expirada", "codigo": "sesion_invalida" }
+```
+
+`contarSesionesActivas` devuelve 1 tras el segundo login y 0 tras logout.
+
+## 3. Contrato
+
+- Un solo inicio de sesión activo por usuario.
+- El segundo login válido revoca la sesión anterior y sus refresh tokens.
+- El access anterior → 401 `sesion_invalida`.
+- El access nuevo → 200.
+- `sesionesActivas` = 1 tras el segundo login; 0 tras logout.
+- TOTP inválido o reutilizado no revoca la sesión vigente.
+- El refresh de la sesión desplazada → 401.
+- Logout revoca sesión y familia.
+- La revocación ocurre después de contraseña + TOTP, nunca antes.
+
+## 4. Pruebas
+
+Commit probado: `c969f97`, árbol limpio, Node v24.22.1, PostgreSQL 16.
+
+| Prueba | Comando | Resultado |
+|---|---|---|
+| Suite C04 | `npm run c04` | **6/6 pass** |
+| Regresión C01 | `npm run c01` | **8/8 pass** |
+| Regresión C03 | `npm run c03` | **7/7 pass** |
+| Regresión C02 | `npm run iam` | **9/9 pass** |
+| Regresión C05 | `npm run c05` | **16/16 pass** |
+| Smoke | `npm run smoke` | **7/7 pass** |
+| Sintaxis | `npm run check` | exit 0 |
+
+Matriz cubierta:
+
+```text
+C04-1  primer login TOTP, una sesión
+C04-2  segundo login, access anterior 401
+C04-3  access nuevo 200
+C04-4  sesiones activas = 1
+C04-5  logout, contador = 0
+C04-6  TOTP inválido no revoca
+C04-7  fallo de inserción -> rollback
+C04-8  reutilizar código TOTP -> 401 sin revocar
+C04-9  refresh de sesión desplazada -> 401
+C04-10 dos navegadores/UI (pendiente Landa)
+```
+
+## 5. Evidencias
+
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-01_sesion_unica.log`
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-02_bd_sesiones.log`
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-03_atomicidad.log`
+- `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png`
+  (pendiente; Landa o contingencia declarada de Omar)
+
+SHA256 de 01–03 en `04_pruebas/resultados.md`.
+
+## 6. Riesgos y límites
+
+- **R-C04-01 — Revocar antes del TOTP.** Un atacante con la contraseña podría
+  cerrar la sesión de la víctima. Mitigación: el helper solo se llama tras
+  `factor.estado === 'ok'`; prueba C04-6.
+- **R-C04-02 — Fallo entre revocar y crear.** Mitigación: transacción única y
+  rollback; prueba C04-7.
+- **R-C04-03 — Anti-replay TOTP.** El mismo código no sirve para el segundo
+  login. Se usa `TOTP_PERIOD=1` en pruebas; no se desactiva el anti-replay.
+- **R-C04-04 — Concurrencia.** Dos logins simultáneos deben dejar una sola
+  sesión; la transacción lo garantiza, falta prueba concurrente explícita si
+  el tiempo lo permite.
+- **R-C04-05 — UI.** El primer navegador debe volver al login al recibir 401.
+  #44 ya implementa single-flight y `sga:sesion-expirada`; falta la captura
+  de dos navegadores.
+- **R-C04-06 — Logout con access vencido.** Límite aceptado: `/logout` exige
+  access; la UI #44 refresca y luego cierra. No se amplía C04.
+
+## 7. Trazabilidad
+
+- Issue: #23
+- Plan: `Documentacion/DesarrolloTareasOmar/PlanC04/PlanC04.txt`
+- Subplan: `PlanEndurecimento_Grupo_3_Omar.txt` §7 (O-40 a O-47)
+- Decisiones: D-C3-06, D-C3-10, D-C3-14
+- Orden de integración: C01 → C05 → C03 → C04 → C02 → C06
+- Base provisional: C03 `e5def6e`; rebasar cuando #43 entre a main

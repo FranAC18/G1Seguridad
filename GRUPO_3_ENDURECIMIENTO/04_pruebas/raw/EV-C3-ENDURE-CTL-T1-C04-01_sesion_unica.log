@@ -1,0 +1,20 @@
+# Comando: node - (segundo login TOTP y desplazamiento)
+# Fecha: 2026-12-11T05:52:24Z (UTC)
+# Estacion: Omar (Windows 10 x64)
+# Rama: c3/omar/feat-ctl-t1-c04-sesion-unica
+# SHA probado: c969f97533045d252d69fb30aa99213112355d8b
+
+POST /api/auth/login 200 545.475 ms - 264
+POST /api/auth/totp/verificar 200 301.438 ms - 585
+primer_login=200 sesiones_activas=1
+POST /api/auth/login 200 428.015 ms - 264
+POST /api/auth/totp/verificar 200 116.419 ms - 585
+segundo_login=200 sesiones_activas=1
+GET /api/auth/perfil 401 3.269 ms - 65
+GET /api/auth/perfil 200 8.536 ms - 197
+access_viejo=401 codigo=sesion_invalida
+access_nuevo=200
+POST /api/auth/refresh 401 9.420 ms - 73
+refresh_viejo=401 codigo=refresh_invalido
+POST /api/auth/refresh 200 35.089 ms - 452
+refresh_nuevo=200 rotado=true

@@ -107,6 +107,37 @@ Evidencias: `raw/EV-C3-ENDURE-CTL-T1-C06-05_ui_roles.log`,
 `capturas/EV-C3-ENDURE-CTL-T1-C06-06_ui_admin.png` y
 `capturas/EV-C3-ENDURE-CTL-T1-C06-07_ui_docente.png`.
 
+## CTL-T1-C04 — Sesión única por usuario
+
+- **Fecha:** 2026-12-11
+- **Estación:** Omar (Windows 10 x64)
+- **Rama:** `c3/omar/feat-ctl-t1-c04-sesion-unica`
+- **SHA de referencia:** `c969f97533045d252d69fb30aa99213112355d8b`
+- **Base:** `e5def6e` (C03 aprobado; provisional hasta el merge de #43)
+
+| Prueba | Comando | Resultado |
+|---|---|---|
+| Suite C04 | `cd software && npm run c04` | **6/6 pass, 0 fail** |
+| Regresión C01 | `cd software && npm run c01` | **8/8 pass, 0 fail** |
+| Regresión C03 | `cd software && npm run c03` | **7/7 pass, 0 fail** |
+| Regresión C02 | `cd software && npm run iam` | **9/9 pass, 0 fail** |
+| Regresión C05 | `cd software && npm run c05` | **16/16 pass, 0 fail** |
+| Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
+| Sintaxis | `cd software && npm run check` | exit 0 |
+
+Casos: segundo login TOTP desplaza al anterior, access previo 401,
+sesionesActivas=1, logout=0, TOTP inválido/reutilizado no revoca, rollback
+atómico sin huérfana y refresh desplazado 401.
+
+Evidencia cruda:
+`raw/EV-C3-ENDURE-CTL-T1-C04-01_sesion_unica.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C04-02_bd_sesiones.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C04-03_atomicidad.log`.
+
+Ficha: `02_controles/CTL-T1-C04.md`.
+UI: dos navegadores pendiente (Landa); captura
+`capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png`.
+
 ## CTL-T1-C05 — Bloqueo temporal por intentos fallidos
 
 - **Fecha:** 2026-12-11
