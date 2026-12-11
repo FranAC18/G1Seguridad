@@ -16,6 +16,7 @@
     "smoke": "node --test tests/smoke.test.js",
     "c01": "node --test tests/c01.test.js",
     "c03": "node --test tests/c03.test.js",
+    "c04": "node --test tests/c04.test.js",
     "c05": "node --test tests/c05.test.js",
     "c06": "node --test tests/c06.test.js",
     "iam": "node --test tests/iam.test.js",

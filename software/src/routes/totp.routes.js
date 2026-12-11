@@ -7,9 +7,7 @@ const config = require('../config/env');
 const { evaluarSegundoFactor, verificarDesafio } = require('../auth/totp');
 const { emitirAccessToken, generarRefreshToken } = require('../auth/tokens');
 const {
-  crearSesion,
-  guardarRefreshToken,
-  revocarSesionesPrevias,
+  crearSesionUnica,
   contarSesionesActivas,
 } = require('../auth/sesiones');
 const { registrarIntentoLogin } = require('../auth/bloqueo');
@@ -103,25 +101,23 @@ router.post('/verificar', async (req, res, next) => {
       return res.status(401).json({ error: 'Codigo invalido o expirado' });
     }
 
-    // CTL-T1-C03: la sesion se crea solo despues del segundo factor.
-    // Se revocan sesiones previas y se guarda unicamente el hash del refresh.
-    await revocarSesionesPrevias(usuario.id);
-
+    // CTL-T1-C04: la sesion se crea solo despues del segundo factor, en una
+    // transaccion que revoca las sesiones previas y guarda el hash del refresh.
     const jti = crypto.randomUUID();
     const familiaId = crypto.randomUUID();
     const expiraEn = new Date(
       Date.now() + config.refreshTokenTtlDias * 24 * 60 * 60 * 1000
     );
-    const sesionId = await crearSesion({
+    const refreshToken = generarRefreshToken();
+    await crearSesionUnica({
       usuarioId: usuario.id,
       jti,
       familiaId,
       ip: ipOrigen,
       ua: req.headers['user-agent'],
       expiraEn,
+      refreshToken,
     });
-    const refreshToken = generarRefreshToken();
-    await guardarRefreshToken({ sesionId, familiaId, token: refreshToken, expiraEn });
     const accessToken = emitirAccessToken(usuario, jti);
 
     await registrarIntentoLogin({
