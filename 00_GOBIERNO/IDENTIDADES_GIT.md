@@ -16,7 +16,7 @@ Debe devolver **10 identidades distintas**, una por integrante, sin cuentas comp
 | 4 | Jefferson Jordan | C1 | Coordinador / Auditor / Enlace docente | `@Jefferxx` | *(completar al primer commit)* | Colaborador activo (write) |
 | 5 | Jordan | C4 / C6 | QA / Evidencias / Slides | `@Alava2003` | *(verificado en PRs #14–#18)* | Colaborador activo (write) |
 | 6 | Jordy Caranqui | C4 | Pentester de verificación | `@JordyAC` | *(completar al aceptar)* | Invitado pendiente (write) |
-| 7 | Landa | C3 | Frontend / IAM UI | `@Angellanda10` | *(completar al primer commit)* | Colaborador activo (write) |
+| 7 | Landa | C3 | Frontend / IAM UI | `@Angellanda10` | `206247599+Angellanda10@users.noreply.github.com` | Colaborador activo (write) |
 | 8 | Miguel Ángel Segovia | C2 | Responsable normativo / STRIDE | `@miguel2004-ctrl` | *(completar al primer commit)* | Colaborador activo (write) |
 | 9 | Omar Figueroa | C3 | Backend / Subdelegado Integraciones | `@OmarFProg` | `omar.figueroa@espoch.edu.ec` | Colaborador activo (write) |
 | 10 | Patricio | C2 | Pentester de diagnóstico | `@Patoexe` | *(completar al primer commit)* | Colaborador activo (write) |
