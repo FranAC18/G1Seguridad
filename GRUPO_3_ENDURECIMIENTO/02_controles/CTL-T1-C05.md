@@ -168,4 +168,5 @@ SHA256 en `04_pruebas/resultados.md`.
 - Decisión: D-C3-11 (5/15 min, 423 + Retry-After, TOTP no cuenta)
 - Orden de integración: D-C3-14 (C01 → C05 → C03 → C04 → C02 → C06)
 - Evidencia C2: PR #33, `main 5d7c3ab`
-- Gate 2: abierto; el merge lo ejecuta el DIR
+- Gate 2: cerrado; `v0.2-diagnostico` creado
+- C05: fusionado en `main` #36 (`61c1b3b`); hashes UI #40 (`7aeeb65`)

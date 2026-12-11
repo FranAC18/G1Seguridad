@@ -139,10 +139,10 @@ Nota: las suites `iam` y `smoke` comparten la misma base; se ejecutan en serie, 
 
 ## Bloqueos vigentes
 
-1. **Gate 2:** `main` avanzó a `7b86b4b` con C01 (#32), C2 (#33) y C02 (#30). El tag `v0.2-diagnostico` sigue ausente; C05 no se fusiona hasta que el DIR cierre Gate 2.
+1. **Gate 2:** cerrado; tag `v0.2-diagnostico` creado. C05 fusionado en `main` (#36, `61c1b3b`); la corrección de hashes UI entró en #40 (`7aeeb65`).
 2. **CODEOWNERS:** resuelto en #29 (`@OmarFProg` y `@Angellanda10` en C3 y `software/`).
 3. **C2:** `ATA-01`, `ATA-06` e `INS-01` ya están en `main` (`5d7c3ab`, PR #33). Los campos "Antes" se citan con ruta y SHA.
-4. **C03/C04:** no existen todavía; C02 registra la sesión con `registrarSesion()` de v0.1. El cambio a las firmas del contrato 4.2 queda pendiente de que Omar publique esos controles.
+4. **C03/C04:** no implementados todavía; C02 registra la sesión con `registrarSesion()` de v0.1. El cambio a las firmas del contrato 4.2 queda pendiente de que Omar publique esos controles.
 
 ## SHA256 de evidencias
 
