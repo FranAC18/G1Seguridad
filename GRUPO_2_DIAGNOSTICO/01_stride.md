@@ -30,5 +30,3 @@
 | Divulgación de información | Datos académicos | Un usuario podría consultar notas o datos de otras personas. | C06 |
 | Denegación de servicio | Disponibilidad de las cuentas | Una cuenta podría quedar inaccesible si otro usuario puede desactivarla. | C06 |
 | Elevación de privilegios | Funciones administrativas | Un usuario podría acceder a funciones que no corresponden a su rol. | C06 |
-
-Estas amenazas son hipótesis del análisis. Los resultados de las pruebas se registrarán por separado con evidencias reales.
