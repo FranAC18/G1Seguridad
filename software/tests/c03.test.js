@@ -7,6 +7,8 @@ process.env.TOTP_VENTANA = process.env.TOTP_VENTANA || '1';
 const { describe, it, before, beforeEach, after } = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('crypto');
+const { spawnSync } = require('node:child_process');
+const path = require('node:path');
 const { generate } = require('otplib');
 const app = require('../src/app');
 const config = require('../src/config/env');
@@ -19,6 +21,39 @@ const { emitirAccessToken } = require('../src/auth/tokens');
 const CORREO = 'estudiante1@example.test';
 const CLAVE = 'Estudiante123';
 const USUARIO_ID = 7;
+const RAIZ = path.resolve(__dirname, '..');
+
+function leerAccessTtl(valor) {
+  const env = { ...process.env };
+  if (valor === undefined) {
+    delete env.ACCESS_TOKEN_TTL;
+  } else {
+    env.ACCESS_TOKEN_TTL = valor;
+  }
+
+  const res = spawnSync(
+    process.execPath,
+    ['-e', "process.stdout.write(require('./src/config/env').accessTokenTtl)"],
+    { cwd: RAIZ, env, encoding: 'utf8' }
+  );
+
+  assert.equal(res.status, 0, res.stderr);
+  return res.stdout;
+}
+
+describe('CTL-T1-C03 — tope de ACCESS_TOKEN_TTL', () => {
+  it('acota el access a 900 s y rechaza valores mayores o invalidos', () => {
+    assert.equal(leerAccessTtl(undefined), '15m');
+    assert.equal(leerAccessTtl('1s'), '1s');
+    assert.equal(leerAccessTtl('900s'), '900s');
+    assert.equal(leerAccessTtl('15m'), '15m');
+    assert.equal(leerAccessTtl('14m'), '14m');
+    assert.equal(leerAccessTtl('901s'), '15m');
+    assert.equal(leerAccessTtl('30m'), '15m');
+    assert.equal(leerAccessTtl('1h'), '15m');
+    assert.equal(leerAccessTtl('texto'), '15m');
+  });
+});
 
 let server;
 let baseUrl;
