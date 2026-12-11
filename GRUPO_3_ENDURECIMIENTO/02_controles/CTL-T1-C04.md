@@ -102,7 +102,8 @@ C04-6  TOTP inválido no revoca
 C04-7  fallo de inserción -> rollback
 C04-8  reutilizar código TOTP -> 401 sin revocar
 C04-9  refresh de sesión desplazada -> 401
-C04-10 dos navegadores/UI (pendiente Landa)
+C04-10 dos navegadores/UI: sesión única OK; hallazgo SPA sin redirección,
+       corregido por PR UI #44 (no incluido en 7be9a27)
 ```
 
 ## 5. Evidencias
@@ -111,9 +112,9 @@ C04-10 dos navegadores/UI (pendiente Landa)
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-02_bd_sesiones.log`
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-03_atomicidad.log`
 - `04_pruebas/capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png`
-  (pendiente; Landa o contingencia declarada de Omar)
+- `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log`
 
-SHA256 de 01–03 en `04_pruebas/resultados.md`.
+SHA256 de 01–04 en `04_pruebas/resultados.md`.
 
 ## 6. Riesgos y límites
 
@@ -127,9 +128,10 @@ SHA256 de 01–03 en `04_pruebas/resultados.md`.
 - **R-C04-04 — Concurrencia.** Dos logins simultáneos deben dejar una sola
   sesión; la transacción lo garantiza, falta prueba concurrente explícita si
   el tiempo lo permite.
-- **R-C04-05 — UI.** El primer navegador debe volver al login al recibir 401.
-  #44 ya implementa single-flight y `sga:sesion-expirada`; falta la captura
-  de dos navegadores.
+- **R-C04-05 — UI.** El primer navegador recibe 401 y la recarga vuelve al
+  login. Hallazgo: el clic SPA no redirigía tras el 401 en `7be9a27`. El PR UI
+  #44 (single-flight + `sga:sesion-expirada`) lo corrige; debe integrarse antes
+  de que C04 llegue a main. La sesión única del servidor sí funciona.
 - **R-C04-06 — Logout con access vencido.** Límite aceptado: `/logout` exige
   access; la UI #44 refresca y luego cierra. No se amplía C04.
 

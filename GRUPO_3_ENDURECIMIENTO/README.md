@@ -46,6 +46,7 @@
 - **C06:** PR #48, rebasado sobre `main 96c2735` (head `36775ec`); suite 15/15, regresión completa y UI por rol verificada (0 llamadas a `/api/usuarios` sin ser admin); ficha, matriz de permisos y evidencias listas. Pendiente: revisión de Landa/DIR y merge del DIR.
 - **C03/C04:** C02 quedó fusionado con las firmas de sesión de v0.1; el contrato 4.2 ya está cubierto por C03/C04.
 - **F0-08:** falta la confirmación física de la app TOTP en el teléfono.
+- **C04 UI:** captura de dos navegadores incorporada; hallazgo SPA sin redirección tras 401, corregido por #44. Integrar #44 antes de C04 en main.
 - **C05 UI:** evidencia incorporada en #37 (`431141f`); 4 PNG + 2 logs + README con SHA256 6/6 verificado.
 - **C2:** atendido; `ATA-01..06` e `INS-01` están en `main` (`5d7c3ab`, #33).
 

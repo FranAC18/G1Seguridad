@@ -132,11 +132,15 @@ atómico sin huérfana y refresh desplazado 401.
 Evidencia cruda:
 `raw/EV-C3-ENDURE-CTL-T1-C04-01_sesion_unica.log`,
 `raw/EV-C3-ENDURE-CTL-T1-C04-02_bd_sesiones.log`,
-`raw/EV-C3-ENDURE-CTL-T1-C04-03_atomicidad.log`.
+`raw/EV-C3-ENDURE-CTL-T1-C04-03_atomicidad.log`,
+`capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png`,
+`raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log`.
 
 Ficha: `02_controles/CTL-T1-C04.md`.
-UI: dos navegadores pendiente (Landa); captura
-`capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png`.
+UI: dos navegadores ejecutada por Landa sobre `7be9a27`; sesión única OK.
+Hallazgo: el clic SPA no redirigía tras 401; lo corrige el PR UI #44.
+Evidencia: `capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png` y
+`raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log`.
 
 ## CTL-T1-C05 — Bloqueo temporal por intentos fallidos
 
@@ -291,6 +295,11 @@ a2998fda9f065cf13b4655f4772a6e4cdf7550f2329cb55a255aeb875342e140  raw/EV-C3-ENDU
 b89b04a07142053f3120db0e85df0396f09abd9ffbab4878f00994f35d5b8e3d  capturas/EV-C3-ENDURE-CTL-T1-C06-06_ui_admin.png
 727bb1d2dce1a21c0622f9bd976e660299983c1c25efebb816273e499e08a5c0  capturas/EV-C3-ENDURE-CTL-T1-C06-07_ui_docente.png
 0c26adfde56a5713eee3b54849135f04b5143d0d665ce9375d74348decfc11c5  raw/EV-C3-ENDURE-CTL-T1-C06-08_ui_permisos.log
+213b14681399cdee454c722aeb5300a1eba4f678b0046871cd0d30b0f69d2a22  raw/EV-C3-ENDURE-CTL-T1-C04-01_sesion_unica.log
+1acc782eabebaf174d4008457ddea587f7db6a9590c2d55c48d980682214f760  raw/EV-C3-ENDURE-CTL-T1-C04-02_bd_sesiones.log
+0aa904a71206c3d6a240c06f56bf7bd86f9817ab4d5afdb52e80ae0bb4f297c3  raw/EV-C3-ENDURE-CTL-T1-C04-03_atomicidad.log
+f1812cfd18c0bf09907fd078386d03b0f0519072339dc09da45c9d394b9ccd1e  capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png
+e5630b8e0341ac478f39d60e6c1bf0d23e45a77f07499dae2b792c1a568520e8  raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log
 ```
 
 ## C06 — permisos de UI y rebase final (2026-12-11)
