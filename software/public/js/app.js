@@ -2,11 +2,11 @@
 
 import {
   getToken,
-  getRefreshToken,
   guardarTokens,
   limpiarTokens,
   apiRequest,
   apiFetch,
+  renovarSesion,
 } from './api.js';
 import {
   $,
@@ -67,6 +67,15 @@ function mostrarLogin() {
   $('login-view').classList.remove('hidden');
   $('sidebar').classList.remove('open');
 }
+
+window.addEventListener('sga:sesion-expirada', () => {
+  limpiarTokens();
+  desafioMfa = null;
+  restaurarFormularioLogin();
+  $('login-contrasena').value = '';
+  mostrarLogin();
+  mostrarErrorLogin('La sesión expiró. Inicie sesión de nuevo.');
+});
 
 function restaurarFormularioLogin() {
   $('login-totp').classList.add('hidden');
@@ -695,18 +704,14 @@ $('btn-copiar-token').addEventListener('click', async () => {
 });
 
 $('btn-probar-refresh').addEventListener('click', async () => {
-  const res = await apiRequest('/api/auth/refresh', {
-    method: 'POST',
-    body: JSON.stringify({ refreshToken: getRefreshToken() }),
-  });
-  if (res.ok) {
-    guardarTokens(res.data.accessToken, res.data.refreshToken);
-    await cargarPerfil();
-    renderMiPerfil(state);
-    toast(`HTTP ${res.status} · Token renovado`);
-  } else {
-    toast(`HTTP ${res.status} · ${res.data.error || 'Rechazado'}`, 'err');
+  const renovado = await renovarSesion();
+  if (!renovado) {
+    toast('No se pudo renovar la sesión', 'err');
+    return;
   }
+  await cargarPerfil();
+  renderMiPerfil(state);
+  toast('Token renovado');
 });
 
 $('inspector-form').addEventListener('submit', async (ev) => {

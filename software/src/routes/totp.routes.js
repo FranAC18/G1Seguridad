@@ -1,11 +1,15 @@
 'use strict';
 
 const express = require('express');
+const crypto = require('crypto');
 const { query } = require('../config/db');
+const config = require('../config/env');
 const { evaluarSegundoFactor, verificarDesafio } = require('../auth/totp');
-const { emitirParTokens } = require('../auth/tokens');
+const { emitirAccessToken, generarRefreshToken } = require('../auth/tokens');
 const {
-  registrarSesion,
+  crearSesion,
+  guardarRefreshToken,
+  revocarSesionesPrevias,
   contarSesionesActivas,
 } = require('../auth/sesiones');
 const { registrarIntentoLogin } = require('../auth/bloqueo');
@@ -99,13 +103,27 @@ router.post('/verificar', async (req, res, next) => {
       return res.status(401).json({ error: 'Codigo invalido o expirado' });
     }
 
-    const tokens = emitirParTokens(usuario);
-    await registrarSesion({
+    // CTL-T1-C03: la sesion se crea solo despues del segundo factor.
+    // Se revocan sesiones previas y se guarda unicamente el hash del refresh.
+    await revocarSesionesPrevias(usuario.id);
+
+    const jti = crypto.randomUUID();
+    const familiaId = crypto.randomUUID();
+    const expiraEn = new Date(
+      Date.now() + config.refreshTokenTtlDias * 24 * 60 * 60 * 1000
+    );
+    const sesionId = await crearSesion({
       usuarioId: usuario.id,
-      jti: tokens.jti,
-      ipOrigen,
-      userAgent: req.headers['user-agent'],
+      jti,
+      familiaId,
+      ip: ipOrigen,
+      ua: req.headers['user-agent'],
+      expiraEn,
     });
+    const refreshToken = generarRefreshToken();
+    await guardarRefreshToken({ sesionId, familiaId, token: refreshToken, expiraEn });
+    const accessToken = emitirAccessToken(usuario, jti);
+
     await registrarIntentoLogin({
       correo: usuario.correo,
       ipOrigen,
@@ -122,9 +140,9 @@ router.post('/verificar', async (req, res, next) => {
     const sesionesActivas = await contarSesionesActivas(usuario.id);
 
     return res.status(200).json({
-      accessToken: tokens.accessToken,
-      refreshToken: tokens.refreshToken,
-      expiraEn: tokens.expiraEn,
+      accessToken,
+      refreshToken,
+      expiraEn: config.accessTokenTtl,
       sesionesActivas,
       usuario: {
         id: usuario.id,

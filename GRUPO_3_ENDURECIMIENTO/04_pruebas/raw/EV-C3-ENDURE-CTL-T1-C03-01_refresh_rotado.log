@@ -1,0 +1,17 @@
+# Comando: node - (flujo login MFA + refresh rotativo)
+# Fecha: 2026-12-11T04:07:09Z (UTC)
+# Estacion: Omar (Windows 10 x64)
+# Rama: c3/omar/feat-ctl-t1-c03-tokens-refresh
+# SHA probado: bdee487470cb95fea2f575c5f72e6286589c1718 (arbol limpio)
+
+POST /api/auth/login 200 500.077 ms - 264
+POST /api/auth/totp/verificar 200 309.978 ms - 585
+POST /api/auth/refresh 200 48.243 ms - 452
+GET /api/auth/perfil 401 11.714 ms - 65
+GET /api/auth/perfil 200 19.755 ms - 197
+login_mfa=200 desafio=true
+segundo_factor=200 sesionesActivas=1
+refresh_es_jwt=false refresh_largo=64
+access_huella=c6c537ed00ff refresh_huella=8f5e85110896
+refresh_status=200 refresh_rotado=true refresh_nuevo_largo=64
+access_viejo=401 access_nuevo=200

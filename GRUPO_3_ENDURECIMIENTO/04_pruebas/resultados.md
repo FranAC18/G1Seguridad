@@ -28,6 +28,42 @@ Evidencia cruda: `raw/EV-C3-ENDURE-CTL-T1-C01-01_tests.log`,
 
 Ficha: `02_controles/CTL-T1-C01.md`.
 
+## CTL-T1-C03 — Access corto, refresh rotativo y logout real
+
+- **Fecha:** 2026-12-11
+- **Estación:** Omar (Windows 10 x64)
+- **Rama:** `c3/omar/feat-ctl-t1-c03-tokens-refresh`
+- **SHA de referencia:** `6a94dfd066221bdce40698ea4bd1efff9810f51c` (fix TTL; base funcional `bdee487`)
+- **Base:** `main cea2b18` (C01, C05 y C02 integrados)
+
+| Prueba | Comando | Resultado |
+|---|---|---|
+| Suite C03 | `cd software && npm run c03` | **7/7 pass, 0 fail** |
+| Regresión C01 | `cd software && npm run c01` | **8/8 pass, 0 fail** |
+| Regresión C02 | `cd software && npm run iam` | **9/9 pass, 0 fail** |
+| Regresión C05 | `cd software && npm run c05` | **16/16 pass, 0 fail** |
+| Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
+| Script de verificación | `cd software && npm run verificar-tokens` | **resultado=OK** |
+| Tope TTL | prueba de configuración | 901s/30m/1h → `15m` |
+| Sintaxis | `cd software && npm run check` | exit 0 |
+
+Casos: access vencido, rotación con access anterior inválido, reutilización
+con familia revocada, logout real, hash SHA-256 en BD y refresh inexistente.
+
+Evidencia cruda: `raw/EV-C3-ENDURE-CTL-T1-C03-01_refresh_rotado.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C03-02_reutilizacion.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C03-03_logout.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C03-04_bd_hash.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C03-05_verificar_tokens.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C03-07_ttl_cap.log`.
+
+Ficha: `02_controles/CTL-T1-C03.md`.
+UI: single-flight implementado en la rama `c3/landa/feat-ctl-t1-c03-ui-refresh`
+(`13f3f95`). Con `ACCESS_TOKEN_TTL=1s`: 4 requests concurrentes → 4×401,
+**1** refresh 200 y 4 reintentos con datos; logout con access vencido →
+refresh 200 → logout 200; refresh revocado → 401, tokens limpiados y vuelta
+al login. Evidencia: `raw/EV-C3-ENDURE-CTL-T1-C03-06_ui_singleflight.log`.
+
 ## CTL-T1-C05 — Bloqueo temporal por intentos fallidos
 
 - **Fecha:** 2026-12-11
@@ -166,4 +202,10 @@ e8830b6608fd4d453e84962ce47f3831e44633622ee47f17eb185e7187f5947c  raw/EV-C3-ENDU
 ee8a314c79cd979b16a418fb2d4d0c9e93b861e447b25e770e053bdf9f663098  raw/EV-C3-ENDURE-CTL-T1-C05-02_http_423.log
 650f1a97fb1310cb820b8afd083f2fa7931fe1b4f505a8265ecb15735c4daf2e  raw/EV-C3-ENDURE-CTL-T1-C05-03_smoke.log
 f5d9487fef2af9a36d3f0c96c6728d0a5749411a9a0be9971261ca0e43e441e9  raw/EV-C3-ENDURE-CTL-T1-C05-04_50_intentos.log
+6e3a80facdb2e9226c92266cb920a08c71b46f3fde597764fef3b4a082f9665d  raw/EV-C3-ENDURE-CTL-T1-C03-01_refresh_rotado.log
+a9a5ae51b5bae534aa4c821e65cecd6201dca7f008fd92eaa94f90df13e3eff1  raw/EV-C3-ENDURE-CTL-T1-C03-02_reutilizacion.log
+5981e78547509028fb5da06e4f40d5d18e3a87c7519663865c4328923088a50d  raw/EV-C3-ENDURE-CTL-T1-C03-03_logout.log
+9a7289555854fbc841ba26ff2ffbfed388e52b23e382a278605b06e1060b067e  raw/EV-C3-ENDURE-CTL-T1-C03-04_bd_hash.log
+43cd0cb9c9eb46b04b152bdf1f330fc2e4f95175d4973ba31f57ae85bd1c3357  raw/EV-C3-ENDURE-CTL-T1-C03-05_verificar_tokens.log
+b9798f3d7f2ccca5633af68e77dfbc07676f401cd2e17977786b50d709c7708c  raw/EV-C3-ENDURE-CTL-T1-C03-07_ttl_cap.log
 ```

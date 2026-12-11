@@ -25,6 +25,26 @@ function enteroConMinimo(valor, defecto, minimo) {
   return Number.isFinite(numero) ? Math.max(minimo, numero) : minimo;
 }
 
+// CTL-T1-C03: el access no puede superar 15 minutos. Un valor mayor o
+// invalido vuelve al default seguro.
+function normalizarAccessTokenTtl(valor) {
+  const texto = String(valor ?? '').trim().toLowerCase();
+  if (!texto) return '15m';
+
+  const coincidencia = /^(\d+)\s*(s|m|h)?$/.exec(texto);
+  if (!coincidencia) return '15m';
+
+  const unidad = coincidencia[2] || 's';
+  const factor = unidad === 'h' ? 3600 : unidad === 'm' ? 60 : 1;
+  const segundos = Number(coincidencia[1]) * factor;
+
+  if (!Number.isFinite(segundos) || segundos <= 0 || segundos > 900) {
+    return '15m';
+  }
+
+  return `${coincidencia[1]}${unidad}`;
+}
+
 const config = {
   nodeEnv: process.env.NODE_ENV || 'development',
   host: process.env.HOST || '127.0.0.1',
@@ -39,6 +59,9 @@ const config = {
   },
   jwtSecret: process.env.JWT_SECRET || 'clave-laboratorio-sga-v01-solo-local',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h',
+  // CTL-T1-C03: access corto y refresh opaco con TTL en dias.
+  accessTokenTtl: normalizarAccessTokenTtl(process.env.ACCESS_TOKEN_TTL),
+  refreshTokenTtlDias: Number(process.env.REFRESH_TOKEN_TTL_DIAS || 7),
   bcryptCost: Math.max(12, Number(process.env.BCRYPT_COST || 12) || 12),
   // CTL-T1-C05: minimos forzados; una variable no puede desactivar el bloqueo.
   bloqueo: {
