@@ -1,0 +1,6 @@
+﻿"Prueba","Metrica","Valor","Unidad","Estado","Evidencia"
+"ATA-01","Intentos hasta bloqueo","sin bloqueo en 50","intentos","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log"
+"ATA-01","Respuestas por codigo HTTP","HTTP 200: 1; HTTP 401: 49","de 50 intentos","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log"
+"ATA-01","Acceso obtenido con la contrasena valida","si (posicion 50)","si o no","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log"
+"ATA-01","Velocidad de prueba","2062.4","intentos por minuto","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log"
+"ATA-01","Mensaje distingue usuario inexistente","si","si o no","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-02_powershell.log"

@@ -1,0 +1,49 @@
+﻿==============================================================================
+ATA-03 - Reutilizar tokens despues del logout
+==============================================================================
+Fecha y hora local : 2026-12-10 16:03:29 -05:00
+Celula / fase      : C2 / DIAG / momento ANTES
+Herramienta        : PowerShell 5.1.26100.9818 + System.Net.Http.HttpClient (script ATA-03_token_tras_logout.ps1)
+Sistema operativo  : Microsoft Windows NT 10.0.26300.0
+Objetivo           : http://127.0.0.1:3000 (laboratorio local, datos ficticios)
+git HEAD           : 39494f4d518aa8ecab7d2ccf4f72e1e655280cbc
+git describe       : v0.1-repo-9-g39494f4
+Arbol software/    : HEAD=96d5464488961cafe9673944b7dccde564e7e1cc | v0.1-repo=96d5464488961cafe9673944b7dccde564e7e1cc | identicos: si
+software/ sin cambios locales: si
+[reset] Restaurando el seed ficticio: docker exec sga_iam_app node db/reset.js
+[reset] [DB] Esquema aplicado correctamente desde db/schema.sql
+[reset] [DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[reset] [DB] Entorno de laboratorio reiniciado en estado limpio.
+Healthcheck        : HTTP 200 {"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
+------------------------------------------------------------------------------
+#001 16:03:33.006 victima POST /api/auth/login -> HTTP 200 (71 ms) login
+      respuesta: {"accessToken":"tok#b9792e05158a(len=305)","refreshToken":"tok#a81ef6f2c5ae(len=223)","expiraEn":"24h","sesionesActivas":1,"usuario":{"id":10,"nombreCompleto":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante"}}
+Access robado : tok#b9792e05158a(len=305) | expiraEn declarado: 24h
+Refresh robado: tok#a81ef6f2c5ae(len=223)
+Vida del access token (exp - iat): 86400 s
+------------------------------------------------------------------------------
+#002 16:03:33.215 victima GET /api/auth/perfil [Bearer tok#b9792e05158a(len=305)] -> HTTP 200 (12 ms) uso legitimo antes del logout
+      respuesta: {"usuario":{"id":10,"nombre_completo":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante","totp_habilitado":false,"creado_en":"2026-12-10T21:03:31.417Z"},"sesionesActivas":1,"jtiActual":"159819a0-82cf-4d37-b756-528dd0b74f77"}
+#003 16:03:33.269 victima POST /api/auth/logout [Bearer tok#b9792e05158a(len=305)] -> HTTP 200 (8 ms) la victima cierra sesion
+      respuesta: {"ok":true,"mensaje":"Sesion cerrada en cliente"}
+------------------------------------------------------------------------------
+El atacante reutiliza los tokens copiados antes del logout:
+#004 16:03:33.337 atacante GET /api/auth/perfil [Bearer tok#b9792e05158a(len=305)] -> HTTP 200 (13 ms) replay del access tras logout
+      respuesta: {"usuario":{"id":10,"nombre_completo":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante","totp_habilitado":false,"creado_en":"2026-12-10T21:03:31.417Z"},"sesionesActivas":1,"jtiActual":"159819a0-82cf-4d37-b756-528dd0b74f77"}
+#005 16:03:33.402 atacante POST /api/auth/refresh -> HTTP 200 (19 ms) replay del refresh tras logout (1er uso)
+      respuesta: {"accessToken":"tok#2c61dd15fe5e(len=305)","refreshToken":"tok#a81ef6f2c5ae(len=223)","expiraEn":"24h"}
+#006 16:03:33.459 atacante POST /api/auth/refresh -> HTTP 200 (14 ms) mismo refresh por segunda vez
+      respuesta: {"accessToken":"tok#bcbc11608b40(len=305)","refreshToken":"tok#a81ef6f2c5ae(len=223)","expiraEn":"24h"}
+      refresh devuelto: tok#a81ef6f2c5ae(len=223)
+#007 16:03:33.551 atacante GET /api/auth/perfil [Bearer tok#2c61dd15fe5e(len=305)] -> HTTP 200 (15 ms) uso del access nuevo obtenido tras logout
+      respuesta: {"usuario":{"id":10,"nombre_completo":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante","totp_habilitado":false,"creado_en":"2026-12-10T21:03:31.417Z"},"sesionesActivas":1,"jtiActual":"678e6e6e-ba13-4691-b2aa-1770b3769950"}
+------------------------------------------------------------------------------
+RESUMEN DE METRICAS (ATA-03)
+  - Codigo HTTP de acceso tras logout: 200 codigo HTTP
+  - Refresh aceptado tras logout: si (HTTP 200) si o no
+  - Refresh reutilizable: si (HTTP 200 y 200) si o no
+  - Rotacion del refresh: no (devuelve el mismo refresh) descripcion
+  - Vida del access token: 86400 segundos
+  - Sesion renovada usable tras logout: HTTP 200 codigo HTTP
+Fin                : 2026-12-10 16:03:33 -05:00
+==============================================================================

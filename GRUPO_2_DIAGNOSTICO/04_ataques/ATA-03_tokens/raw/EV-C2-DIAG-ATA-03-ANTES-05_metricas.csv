@@ -1,0 +1,7 @@
+﻿"Prueba","Metrica","Valor","Unidad","Estado","Evidencia"
+"ATA-03","Codigo HTTP de acceso tras logout","200","codigo HTTP","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-03_tokens/raw/EV-C2-DIAG-ATA-03-ANTES-02_powershell.log"
+"ATA-03","Refresh aceptado tras logout","si (HTTP 200)","si o no","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-03_tokens/raw/EV-C2-DIAG-ATA-03-ANTES-02_powershell.log"
+"ATA-03","Refresh reutilizable","si (HTTP 200 y 200)","si o no","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-03_tokens/raw/EV-C2-DIAG-ATA-03-ANTES-02_powershell.log"
+"ATA-03","Rotacion del refresh","no (devuelve el mismo refresh)","descripcion","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-03_tokens/raw/EV-C2-DIAG-ATA-03-ANTES-02_powershell.log"
+"ATA-03","Vida del access token","86400","segundos","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-03_tokens/raw/EV-C2-DIAG-ATA-03-ANTES-02_powershell.log"
+"ATA-03","Sesion renovada usable tras logout","HTTP 200","codigo HTTP","Observado","GRUPO_2_DIAGNOSTICO/04_ataques/ATA-03_tokens/raw/EV-C2-DIAG-ATA-03-ANTES-02_powershell.log"

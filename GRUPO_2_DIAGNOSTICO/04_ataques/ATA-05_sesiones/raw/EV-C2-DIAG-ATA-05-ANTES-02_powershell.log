@@ -1,0 +1,36 @@
+﻿==============================================================================
+ATA-05 - Sesiones concurrentes de una misma cuenta
+==============================================================================
+Fecha y hora local : 2026-12-10 16:09:24 -05:00
+Celula / fase      : C2 / DIAG / momento ANTES
+Herramienta        : PowerShell 5.1.26100.9818 + System.Net.Http.HttpClient (script ATA-05_sesiones_concurrentes.ps1)
+Sistema operativo  : Microsoft Windows NT 10.0.26300.0
+Objetivo           : http://127.0.0.1:3000 (laboratorio local, datos ficticios)
+git HEAD           : 39494f4d518aa8ecab7d2ccf4f72e1e655280cbc
+git describe       : v0.1-repo-9-g39494f4
+Arbol software/    : HEAD=96d5464488961cafe9673944b7dccde564e7e1cc | v0.1-repo=96d5464488961cafe9673944b7dccde564e7e1cc | identicos: si
+software/ sin cambios locales: si
+[reset] Restaurando el seed ficticio: docker exec sga_iam_app node db/reset.js
+[reset] [DB] Esquema aplicado correctamente desde db/schema.sql
+[reset] [DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[reset] [DB] Entorno de laboratorio reiniciado en estado limpio.
+Healthcheck        : HTTP 200 {"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
+------------------------------------------------------------------------------
+#001 16:09:27.338 navegador-A POST /api/auth/login -> HTTP 200 (121 ms) login 1
+      respuesta: {"accessToken":"tok#9e2cc19ac1cf(len=305)","refreshToken":"tok#d93c3e8c3466(len=223)","expiraEn":"24h","sesionesActivas":1,"usuario":{"id":10,"nombreCompleto":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante"}}
+      sesionesActivas tras login 1: 1
+#002 16:09:27.443 navegador-B POST /api/auth/login -> HTTP 200 (29 ms) login 2
+      respuesta: {"accessToken":"tok#2083a32d7e2b(len=305)","refreshToken":"tok#baf0c7bba6dd(len=223)","expiraEn":"24h","sesionesActivas":2,"usuario":{"id":10,"nombreCompleto":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante"}}
+      sesionesActivas tras login 2: 2
+------------------------------------------------------------------------------
+#003 16:09:27.531 navegador-A GET /api/auth/perfil [Bearer tok#9e2cc19ac1cf(len=305)] -> HTTP 200 (16 ms) token de la 1ra sesion despues del 2do login
+      respuesta: {"usuario":{"id":10,"nombre_completo":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante","totp_habilitado":false,"creado_en":"2026-12-10T21:09:25.551Z"},"sesionesActivas":2,"jtiActual":"e157ebf7-d14f-45df-9d95-4e32d8c15cb3"}
+#004 16:09:27.584 navegador-B GET /api/auth/perfil [Bearer tok#2083a32d7e2b(len=305)] -> HTTP 200 (14 ms) token de la 2da sesion
+      respuesta: {"usuario":{"id":10,"nombre_completo":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante","totp_habilitado":false,"creado_en":"2026-12-10T21:09:25.551Z"},"sesionesActivas":2,"jtiActual":"b4cce517-44af-4da1-860c-7a898e58ea76"}
+------------------------------------------------------------------------------
+RESUMEN DE METRICAS (ATA-05)
+  - Sesiones activas simultaneas (segun la API): 2 sesiones
+  - Tokens que siguen funcionando tras 2 logins: 2 de 2 tokens
+  - Codigo HTTP del token de la primera sesion: 200 codigo HTTP
+Fin                : 2026-12-10 16:09:27 -05:00
+==============================================================================

@@ -1,0 +1,54 @@
+﻿==============================================================================
+ATA-06 - Credential stuffing con contrasena filtrada
+==============================================================================
+Fecha y hora local : 2026-12-10 17:44:20 -05:00
+Celula / fase      : C2 / DIAG / momento ANTES
+Herramienta        : PowerShell 5.1.26100.10248 + System.Net.Http.HttpClient (script ATA-06_credential_stuffing.ps1)
+Sistema operativo  : Microsoft Windows NT 10.0.26300.0
+Objetivo           : http://127.0.0.1:3000 (laboratorio local, datos ficticios)
+git HEAD           : 1c2f535acbe4b9e29f72f8fc9da129862cb87937
+git describe       : v0.1-repo-25-g1c2f535
+Arbol software/    : HEAD=96d5464488961cafe9673944b7dccde564e7e1cc | v0.1-repo=96d5464488961cafe9673944b7dccde564e7e1cc | identicos: si
+software/ sin cambios locales: si
+[reset] Restaurando el seed ficticio: docker exec sga_iam_app node db/reset.js
+[reset] [DB] Esquema aplicado correctamente desde db/schema.sql
+[reset] [DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[reset] [DB] Entorno de laboratorio reiniciado en estado limpio.
+Healthcheck        : HTTP 200 {"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
+------------------------------------------------------------------------------
+Lista de usuarios  : ATA-06_usuarios.txt | entradas: 12 | SHA-256: 47E1923C4D01A95E8ECC974F28D2A79BAAA77E3D7B5EF9A0DF733BDB7C06D825
+Contrasena probada : la contrasena compartida del seed (documentada en 08_usuarios_prueba.md; no se imprime)
+------------------------------------------------------------------------------
+#001 17:44:22.802 atacante POST /api/auth/login -> HTTP 401 (17 ms) admin1@example.test
+      respuesta: {"error":"Contrasena incorrecta"}
+#002 17:44:22.821 atacante POST /api/auth/login -> HTTP 401 (7 ms) admin2@example.test
+      respuesta: {"error":"Contrasena incorrecta"}
+#003 17:44:22.842 atacante POST /api/auth/login -> HTTP 401 (8 ms) docente1@example.test
+      respuesta: {"error":"Contrasena incorrecta"}
+#004 17:44:22.862 atacante POST /api/auth/login -> HTTP 401 (8 ms) docente2@example.test
+      respuesta: {"error":"Contrasena incorrecta"}
+#005 17:44:22.889 atacante POST /api/auth/login -> HTTP 200 (15 ms) docente3@example.test
+      respuesta: {"accessToken":"tok#cdeead4ef4d8(len=301)","refreshToken":"tok#dae969801330(len=221)","expiraEn":"24h","sesionesActivas":1,"usuario":{"id":5,"nombreCompleto":"Valeria Cardenas","correo":"docente3@example.test","rol":"docente"}}
+#006 17:44:22.911 atacante POST /api/auth/login -> HTTP 401 (8 ms) docente4@example.test
+      respuesta: {"error":"Contrasena incorrecta"}
+#007 17:44:22.932 atacante POST /api/auth/login -> HTTP 401 (9 ms) estudiante1@example.test
+      respuesta: {"error":"Contrasena incorrecta"}
+#008 17:44:22.955 atacante POST /api/auth/login -> HTTP 200 (13 ms) estudiante2@example.test
+      respuesta: {"accessToken":"tok#00491c6450f8(len=307)","refreshToken":"tok#7a6dfa3e587f(len=221)","expiraEn":"24h","sesionesActivas":1,"usuario":{"id":8,"nombreCompleto":"Carlos Benitez","correo":"estudiante2@example.test","rol":"estudiante"}}
+#009 17:44:22.982 atacante POST /api/auth/login -> HTTP 200 (14 ms) estudiante3@example.test
+      respuesta: {"accessToken":"tok#bfbb12beaef4(len=304)","refreshToken":"tok#6e2f5a1f8082(len=221)","expiraEn":"24h","sesionesActivas":1,"usuario":{"id":9,"nombreCompleto":"Sofia Proano","correo":"estudiante3@example.test","rol":"estudiante"}}
+#010 17:44:23.004 atacante POST /api/auth/login -> HTTP 401 (8 ms) estudiante4@example.test
+      respuesta: {"error":"Contrasena incorrecta"}
+#011 17:44:23.026 atacante POST /api/auth/login -> HTTP 401 (9 ms) estudiante5@example.test
+      respuesta: {"error":"Contrasena incorrecta"}
+#012 17:44:23.046 atacante POST /api/auth/login -> HTTP 401 (8 ms) estudiante6@example.test
+      respuesta: {"error":"Contrasena incorrecta"}
+------------------------------------------------------------------------------
+Cuentas con acceso: docente3@example.test, estudiante2@example.test, estudiante3@example.test
+------------------------------------------------------------------------------
+RESUMEN DE METRICAS (ATA-06)
+  - Cuentas accedidas con la contrasena filtrada: 3 de 12 cuentas
+  - Cuentas accedidas (detalle): docente3@example.test estudiante2@example.test estudiante3@example.test correos ficticios
+  - Respuestas por codigo HTTP: HTTP 200: 3; HTTP 401: 9 de 12 intentos
+Fin                : 2026-12-10 17:44:23 -05:00
+==============================================================================

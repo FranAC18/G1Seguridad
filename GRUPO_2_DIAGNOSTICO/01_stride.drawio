@@ -1,0 +1,41 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="I_oNA8yr07Au3FbFjG1b">
+    <mxGraphModel dx="2184" dy="733" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="jlVTDGj2ie9JNzTP3GAI-4" edge="1" parent="1" source="jlVTDGj2ie9JNzTP3GAI-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="jlVTDGj2ie9JNzTP3GAI-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jlVTDGj2ie9JNzTP3GAI-6" connectable="0" parent="jlVTDGj2ie9JNzTP3GAI-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;code dir=&quot;ltr&quot;&gt;Credenciales y tokens&lt;/code&gt;" vertex="1">
+          <mxGeometry relative="1" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jlVTDGj2ie9JNzTP3GAI-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;Navegador del usuario&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="-100" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="jlVTDGj2ie9JNzTP3GAI-5" edge="1" parent="1" source="jlVTDGj2ie9JNzTP3GAI-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="jlVTDGj2ie9JNzTP3GAI-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jlVTDGj2ie9JNzTP3GAI-7" connectable="0" parent="jlVTDGj2ie9JNzTP3GAI-5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;code dir=&quot;ltr&quot;&gt;Usuarios, notas y sesiones&lt;/code&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0889" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jlVTDGj2ie9JNzTP3GAI-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;API del SGA&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="250" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="jlVTDGj2ie9JNzTP3GAI-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;pre dir=&quot;ltr&quot;&gt;&lt;code&gt;Base de datos PostgreSQL&lt;/code&gt;&lt;/pre&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="600" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="jlVTDGj2ie9JNzTP3GAI-8" parent="1" style="text;whiteSpace=wrap;html=1;fontSize=13;fontColor=#1B1F24;" value="&lt;div&gt;&lt;strong style=&quot;background-color: transparent; color: light-dark(rgb(27, 31, 36), rgb(207, 211, 215));&quot;&gt;&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;Amenazas STRIDE&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &lt;/strong&gt;S — Suplantación: acceso con credenciales ajenas.&lt;/div&gt;&lt;div&gt;T — Manipulación: modificación no autorizada de datos.&lt;/div&gt;&lt;div&gt;R — Repudio: dificultad para atribuir una acción.&lt;/div&gt;&lt;div&gt;I — Divulgación: consulta de datos de otros usuarios.&lt;/div&gt;&lt;div&gt;D — Denegación de servicio: cuenta desactivada indebidamente.&lt;/div&gt;&lt;div&gt;E — Elevación de privilegios: acceso a funciones de otro rol.&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="320" x="160" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="jlVTDGj2ie9JNzTP3GAI-9" parent="1" style="text;whiteSpace=wrap;html=1;fontSize=13;fontColor=#1B1F24;" value="&lt;code dir=&quot;ltr&quot;&gt;Línea base: v0.1-repo · SHA: 2c33c82&lt;/code&gt;" vertex="1">
+          <mxGeometry height="40" width="290" x="160" y="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,7 @@
+Control,Prueba,Archivo de referencia,Resultado antes,Evidencia antes,Resultado despues,Evidencia despues,ISO_27002_2022,NIST_800_53_Rev5,NCI_CGE_referencia_equipo
+T1-C01,INS-01 y ATA-06,software/src/auth/password.js:14,INS-01: 12 hashes de 40 caracteres hexadecimales minusculos,evidencias/EV-C2-INS-04.png,,,5.17,IA-5(1),410-13 num. 3
+T1-C02,ATA-04,software/src/auth/totp.js:13,Acceso sin OTP con cuenta no enrolada: HTTP 200; replay real pendiente,04_ataques/ATA-04_totp/raw/EV-C2-DIAG-ATA-04-ANTES-03_peticiones.csv,,,8.5,IA-2(1); IA-2(2),410-13 num. 3
+T1-C03,ATA-03,software/src/routes/auth.routes.js:103,ATA-03: acceso y refresh tras logout respondieron 200,04_ataques/ATA-03_tokens/raw/EV-C2-DIAG-ATA-03-ANTES-03_peticiones.csv,,,8.5,AC-12; SC-23,410-13 num. 12
+T1-C04,ATA-05,software/src/auth/sesiones.js:15,ATA-05: API informa 2 sesiones; ambas comprobaciones HTTP 200,04_ataques/ATA-05_sesiones/raw/EV-C2-DIAG-ATA-05-ANTES-03_peticiones.csv,,,5.15,AC-10,410-13 num. 2
+T1-C05,ATA-01 y ATA-06,software/src/auth/bloqueo.js:15,ATA-01: sin bloqueo en 50 intentos y acceso con la clave valida (posicion 50); ATA-06: 3 de 12 cuentas comprometidas,04_ataques/ATA-01_fuerza_bruta/raw/EV-C2-DIAG-ATA-01-ANTES-03_peticiones.csv,,,8.5,AC-7,410-13 num. 3
+T1-C06,ATA-02,software/src/middleware/autorizacion.js:13,ATA-02: 7 de 7 casos con HTTP 200,04_ataques/ATA-02_autorizacion/raw/EV-C2-DIAG-ATA-02-ANTES-03_peticiones.csv,,,5.15; 5.18; 8.3,AC-3; AC-6,410-13 num. 3-4; 410-08 num. 5
