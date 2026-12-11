@@ -3,14 +3,26 @@
 const express = require('express');
 const { query } = require('../config/db');
 const { requerirAutenticacion } = require('../middleware/autenticacion');
-const { requerirRoles, verificarPropiedadRecurso } = require('../middleware/autorizacion');
+const { requerirRoles, autorizarMatricula } = require('../middleware/autorizacion');
 
 const router = express.Router();
 router.use(requerirAutenticacion);
 
-// GET /api/matriculas
-router.get('/', async (_req, res, next) => {
+// GET /api/matriculas — admin y docente leen todas; estudiante solo las propias
+router.get('/', async (req, res, next) => {
   try {
+    const rol = req.usuario.rol;
+    const usuarioId = req.usuario.id;
+    let filtro = 'TRUE';
+    let parametros = [];
+
+    if (rol === 'estudiante') {
+      filtro = 'mat.estudiante_id = $1';
+      parametros = [usuarioId];
+    } else if (rol !== 'administrador' && rol !== 'docente') {
+      return res.status(403).json({ error: 'Acceso denegado' });
+    }
+
     const resDb = await query(
       `SELECT mat.id, mat.estudiante_id, u.nombre_completo AS estudiante,
               mat.materia_id, m.codigo AS materia_codigo, m.nombre AS materia_nombre,
@@ -18,7 +30,9 @@ router.get('/', async (_req, res, next) => {
        FROM matriculas mat
        JOIN usuarios u ON u.id = mat.estudiante_id
        JOIN materias m ON m.id = mat.materia_id
-       ORDER BY mat.id ASC`
+       WHERE ${filtro}
+       ORDER BY mat.id ASC`,
+      parametros
     );
     return res.status(200).json({ total: resDb.rowCount, matriculas: resDb.rows });
   } catch (err) {
@@ -27,7 +41,7 @@ router.get('/', async (_req, res, next) => {
 });
 
 // GET /api/matriculas/:id — Objetivo IDOR/BOLA en v0.1
-router.get('/:id', verificarPropiedadRecurso('matriculas'), async (req, res, next) => {
+router.get('/:id', autorizarMatricula('leer'), async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id <= 0) {
