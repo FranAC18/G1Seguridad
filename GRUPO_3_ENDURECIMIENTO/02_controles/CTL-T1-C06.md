@@ -43,7 +43,7 @@
   estudiante dueño; editar exige admin o docente dueño.
 - `autorizarMatricula` (`:161-199`): leer permite admin, docente (lectura) o
   estudiante dueño; crear/borrar exigen admin.
-- `autorizarMateria` (`:201-238`): detalle permite admin, docente dueño o
+- `autorizarMateria` (`:201-243`): detalle permite admin, docente dueño o
   estudiante inscrito; el estudiante no inscrito recibe 403.
 - Recurso inexistente → 404; recurso ajeno → 403 sin cuerpo de datos.
 - Cada denegación inserta `ACCESO_DENEGADO` en `auditoria_iam` con

@@ -45,7 +45,7 @@ Fuente: PR #33, fusionado en `main 5d7c3ab`.
 ### Configuración
 
 `software/src/config/env.js:20-26` normaliza enteros y
-`software/src/config/env.js:43-48` define:
+`software/src/config/env.js:67-70` define:
 
 | Variable | Default | Mínimo |
 |---|---:|---:|
