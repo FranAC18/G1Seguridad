@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Comparación de ataques y métricas antes (\texttt{v0.1-repo}) y después (\texttt{v0.3-endurecimiento}). Fuente: \texttt{GRUPO\_2\_DIAGNOSTICO/06\_linea\_base\_metricas.csv} y \texttt{GRUPO\_4\_VERIFICACION/04\_tabla\_comparativa.md} (pendiente de cierre de Gate 4).}
+\label{tab:verificacion-comparativa}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l X X c@{}}
+\toprule
+\textbf{ID} & \textbf{Control} & \textbf{Resultado ANTES (\texttt{v0.1-repo}, C2)} & \textbf{Resultado DESPUÉS (\texttt{v0.3}, C4)} & \textbf{Veredicto} \\
+\midrule
+ATA-01 & T1-C05 & Sin bloqueo en 50 intentos (49 HTTP 401; 1 HTTP 200); enumera usuarios. & \textit{[PENDIENTE C4: repetir script PowerShell 50 intentos]} & \textit{[PEND.]} \\
+ATA-02 & T1-C06 & 7 de 7 casos ajenos o reservados respondieron HTTP 200. & \textit{[PENDIENTE C4: repetir 7 casos IDOR/BOLA]} & \textit{[PEND.]} \\
+ATA-03 & T1-C03 & Access (86\,400\,s) y refresh respondieron HTTP 200 tras logout; refresh reutilizable. & \textit{[PENDIENTE C4: replay access/refresh post-logout]} & \textit{[PEND.]} \\
+ATA-04 & T1-C02 & Acceso HTTP 200 sin segundo factor (sin TOTP). & \textit{[PENDIENTE C4: sin OTP y replay de OTP usado]} & \textit{[PEND.]} \\
+ATA-05 & T1-C04 & 2 sesiones activas simultáneas; ambos tokens devolvieron HTTP 200. & \textit{[PENDIENTE C4: dos logins TOTP, verificar 401 al primero]} & \textit{[PEND.]} \\
+ATA-06 & T1-C01/C05 & 3 de 12 cuentas comprometidas con clave filtrada del seed. & \textit{[PENDIENTE C4: repetir stuffing tras bloqueo y TOTP]} & \textit{[PEND.]} \\
+INS-01 & T1-C01 & 12 hashes SHA-1 sin sal (40 hex minúsculos). & \textit{[PENDIENTE C4: inspección SQL de prefijo \texttt{\$2b\$12\$}]} & \textit{[PEND.]} \\
+\bottomrule
+\end{tabularx}
+\end{table*}

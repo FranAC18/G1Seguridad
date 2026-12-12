@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Resultados del diagnóstico inicial sobre el SHA congelado \texttt{v0.1-repo} (\texttt{2c33c82}). Fuente: \texttt{GRUPO\_2\_DIAGNOSTICO/06\_linea\_base\_metricas.csv} y \texttt{matriz\_trazabilidad.csv}.}
+\label{tab:diagnostico-linea-base}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l l X l@{}}
+\toprule
+\textbf{ID} & \textbf{Escenario} & \textbf{Método / herramienta} & \textbf{Resultado observado (ANTES)} & \textbf{Evidencia C2} \\
+\midrule
+ATA-01 & Fuerza bruta en login & Script PowerShell (50 intentos) & Sin bloqueo en 50 intentos (49 HTTP 401; 1 HTTP 200 en pos. 50; 2062,4 int/min); mensaje enumera usuario inexistente. & \texttt{EV-C2-DIAG-ATA-01} \\
+ATA-02 & IDOR / BOLA en API & Script PowerShell (7 casos) & 7 de 7 casos ajenos o reservados devolvieron HTTP 200 (incluye escritura sobre recurso ajeno). & \texttt{EV-C2-DIAG-ATA-02} \\
+ATA-03 & Reutilización tras logout & Script PowerShell (replay) & Access token (vida 86\,400\,s) y refresh devolvieron HTTP 200 tras logout; refresh reutilizable (200 y 200). & \texttt{EV-C2-DIAG-ATA-03} \\
+ATA-04 & Bypass de TOTP & Script PowerShell & Acceso completo con solo contraseña (HTTP 200) sin exigir código OTP; replay real quedó pendiente de C3. & \texttt{EV-C2-DIAG-ATA-04} \\
+ATA-05 & Sesiones concurrentes & Script PowerShell (2 logins) & API reportó 2 sesiones activas simultáneas; ambos tokens respondieron HTTP 200. & \texttt{EV-C2-DIAG-ATA-05} \\
+ATA-06 & Credential stuffing & Script PowerShell (12 cuentas) & 3 de 12 cuentas accedidas (HTTP 200) con la contraseña filtrada del seed de laboratorio. & \texttt{EV-C2-DIAG-ATA-06} \\
+INS-01 & Inspección de hash BD & Consulta SQL (\texttt{psql}) & 12 hashes de 40 caracteres hexadecimales minúsculos (SHA-1 sin sal). & \texttt{EV-C2-INS-01..04} \\
+\bottomrule
+\end{tabularx}
+\end{table*}

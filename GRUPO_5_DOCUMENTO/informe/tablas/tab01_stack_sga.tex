@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Pila tecnológica y red local aislada del Sistema de Gestión Académica (SGA). Fuente: elaboración propia a partir de \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/02\_descripcion\_tecnica.md}.}
+\label{tab:stack-sga}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}l l X@{}}
+\toprule
+\textbf{Capa} & \textbf{Tecnología} & \textbf{Versión y rol} \\
+\midrule
+Runtime & Node.js / npm & \texttt{v24.x} (\texttt{>= 20 LTS}); dependencias fijadas en \texttt{package-lock.json}. \\
+Backend HTTP & Express & \texttt{\^{}4.21.2}; API REST (\texttt{/api/*}) y estáticos SPA en \texttt{127.0.0.1:3000}. \\
+Base de datos & PostgreSQL & \texttt{16-alpine} (Docker, \texttt{127.0.0.1:5433}); 7 tablas con seed ficticio. \\
+Cliente BD & \texttt{pg} & \texttt{\^{}8.13.1}; pool y consultas parametrizadas. \\
+Tokens / MFA & \texttt{jsonwebtoken}, \texttt{otplib}, \texttt{qrcode} & Emisión JWT corta, TOTP RFC 6238 y QR de enrolamiento (\texttt{v0.3}). \\
+Hashing & \texttt{bcryptjs} & Coste 12 (\texttt{\$2b\$12\$}), sin toolchain nativo (\texttt{v0.3}). \\
+Frontend & HTML5, CSS3, JS & SPA vanilla 100\,\% offline (sin CDNs externos). \\
+\bottomrule
+\end{tabularx}
+\end{table}

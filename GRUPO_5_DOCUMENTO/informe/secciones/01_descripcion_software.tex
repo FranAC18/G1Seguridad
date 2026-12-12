@@ -1,0 +1,52 @@
+\section{Descripción del software elegido}
+\label{sec:descripcion-software}
+
+% ============================================================================
+% GUÍA DE REDACCIÓN PROPIA (Fuente: GRUPO_1_DEFINICION_SOFTWARE/01..08):
+%   1. Propósito del SGA y módulos CRUD (usuarios, materias, matrículas, notas,
+%      auditoría IAM); operación 100 % local en 127.0.0.1:3000 con 12 cuentas
+%      ficticias (@example.test), 10 materias, 12 matrículas y 12 notas.
+%   2. Explicar la pila tecnológica citando la Tabla~\ref{tab:stack-sga}.
+%   3. Explicar el contexto y la arquitectura por capas citando las
+%      Figuras~\ref{fig:contexto-sga} y \ref{fig:arquitectura-sga} y el modelo
+%      de datos (7 tablas) en la Figura~\ref{fig:modelo-datos-sga}.
+%   4. Explicar la superficie IAM y los tres roles (administrador, docente,
+%      estudiante) con sus reglas de propiedad citando la Tabla~\ref{tab:roles-permisos}.
+% ============================================================================
+
+\subsection{Propósito, alcance y pila tecnológica}
+\label{subsec:proposito-stack}
+\textit{[PENDIENTE REDACCIÓN PROPIA: propósito del SGA, laboratorio aislado con datos ficticios y referencia a la Tabla~\ref{tab:stack-sga}.]}
+
+\input{tablas/tab01_stack_sga}
+
+\subsection{Arquitectura y modelo de datos}
+\label{subsec:arquitectura-datos}
+\textit{[PENDIENTE REDACCIÓN PROPIA: explicación de contexto, componentes, límites de confianza y modelo relacional citando Figuras~\ref{fig:contexto-sga}, \ref{fig:arquitectura-sga} y \ref{fig:modelo-datos-sga}.]}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig01_contexto_sga.png}
+  \caption{Diagrama de contexto y actores del Sistema de Gestión Académica (SGA). Fuente: \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/diagramas/contexto.png}.}
+  \label{fig:contexto-sga}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig02_arquitectura_sga.png}
+  \caption{Arquitectura de componentes, módulos IAM y fronteras de confianza del SGA. Fuente: \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/diagramas/arquitectura.png}.}
+  \label{fig:arquitectura-sga}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig03_modelo_datos_sga.png}
+  \caption{Modelo relacional de base de datos PostgreSQL del SGA (7 tablas, incluyendo \texttt{sesiones}, \texttt{intentos\_login} y \texttt{auditoria\_iam}). Fuente: \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/diagramas/modelo\_datos.png}.}
+  \label{fig:modelo-datos-sga}
+\end{figure*}
+
+\subsection{Superficie IAM y matriz de roles}
+\label{subsec:superficie-iam}
+\textit{[PENDIENTE REDACCIÓN PROPIA: descripción de endpoints protegidos, gestión de sesiones en v0.1 y política de permisos citando la Tabla~\ref{tab:roles-permisos}.]}
+
+\input{tablas/tab02_roles_permisos}

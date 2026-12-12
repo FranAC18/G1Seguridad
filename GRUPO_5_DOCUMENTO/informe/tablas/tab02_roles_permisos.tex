@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Matriz de roles, operaciones y reglas de propiedad por objeto del SGA. Fuente: \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/matriz\_roles.csv}.}
+\label{tab:roles-permisos}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l c c c X@{}}
+\toprule
+\textbf{Recurso} & \textbf{Operación} & \textbf{Admin.} & \textbf{Docente} & \textbf{Estud.} & \textbf{Regla de propiedad por objeto} \\
+\midrule
+Usuarios & Listar todos & Sí & No & No & Solo rol administrador desde sesión de servidor. \\
+Usuarios & Leer por ID & Sí & Propio & Propio & \texttt{usuario.id = sesion.usuario\_id} (salvo admin). \\
+Usuarios & Crear / Editar / Eliminar & Sí & No* & No* & Solo admin (*propio usuario edita solo \texttt{nombre\_completo}). \\
+Notas & Listar y leer por ID & Sí & Sus materias & Propias & \texttt{docente\_id} o \texttt{estudiante\_id = sesion.usuario\_id}. \\
+Notas & Crear y actualizar & Sí & Sus materias & No & \texttt{materia.docente\_id = sesion.usuario\_id} (salvo admin). \\
+Notas & Eliminar por ID & Sí & No & No & Solo rol administrador. \\
+Matrículas & Listar y leer por ID & Sí & Lectura & Propias & \texttt{matricula.estudiante\_id = sesion.usuario\_id} en estudiantes. \\
+Matrículas & Crear / Eliminar & Sí & No & No & Solo rol administrador. \\
+Auditoría IAM & Leer & Sí & No & No & Solo administrador en modo solo lectura. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Alineación normativa base de los seis controles mínimos del Tema 1 (IAM). Fuente: Guía del trabajo grupal (\S4) y normas oficiales \cite{iso27002_2022,nist_800_53_r5,nci_cge_410}.}
+\label{tab:alineacion-normativa}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l X l X l@{}}
+\toprule
+\textbf{ID} & \textbf{Control mínimo IAM} & \textbf{ISO/IEC 27002:2022} & \textbf{NIST SP 800-53 Rev. 5} & \textbf{NCI (CGE)} \\
+\midrule
+T1-C01 & Contraseñas robustas y hash lento (bcrypt/Argon2id) & 5.17 Información de autenticación & IA-5(1) Autenticación basada en contraseña & 410-13 num. 3 \\
+T1-C02 & Doble factor de autenticación (TOTP) & 8.5 Autenticación segura & IA-2(1), IA-2(2) Autenticación multifactor & 410-13 num. 3 \\
+T1-C03 & Expiración y renovación rotativa de tokens & 8.5 Autenticación segura & AC-12 Terminación de sesión; SC-23 Autenticidad de la sesión & 410-13 num. 12 \\
+T1-C04 & Control de sesión única por usuario & 5.15 Control de acceso & AC-10 Control de sesiones concurrentes & 410-13 num. 2 \\
+T1-C05 & Bloqueo temporal por intentos fallidos & 8.5 Autenticación segura & AC-7 Intentos de inicio de sesión fallidos & 410-13 num. 3 \\
+T1-C06 & Roles y autorización por objeto (anti-IDOR) & 5.15, 5.18 Derechos de acceso; 8.3 Restricción de acceso & AC-3 Aplicación del acceso; AC-6 Mínimo privilegio & 410-13 num. 3 y 4; 410-08 num. 5 \\
+\bottomrule
+\end{tabularx}
+\end{table*}

@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Matriz de riesgos IAM del diagnóstico inicial sobre \texttt{v0.1-repo} ($P$: probabilidad 1--5, $I$: impacto 1--5, $S = P \times I$). Fuente: \texttt{GRUPO\_2\_DIAGNOSTICO/02\_matriz\_riesgos.csv}.}
+\label{tab:matriz-riesgos}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}c X l c c c c l@{}}
+\toprule
+\textbf{ID} & \textbf{Riesgo identificado} & \textbf{Activo} & \textbf{P} & \textbf{I} & \textbf{S} & \textbf{Control} & \textbf{Tratamiento propuesto} \\
+\midrule
+R03 & Hash de contraseña rápido sin sal (SHA-1) & Credenciales & 4 & 5 & 20 & T1-C01 & Migrar a bcrypt coste 12 / Argon2id \\
+R01 & Intentos de acceso sin bloqueo & Cuentas & 4 & 4 & 16 & T1-C05 & Bloqueo temporal (5 fallos / 15 min) \\
+R02 & Acceso sin segundo factor & Cuentas & 4 & 4 & 16 & T1-C02 & Implementar TOTP obligatorio \\
+R04 & Token utilizable después del cierre de sesión & Sesiones & 4 & 4 & 16 & T1-C03 & Revocar sesiones y tokens en BD \\
+R05 & Refresh token reutilizable & Sesiones & 4 & 4 & 16 & T1-C03 & Rotar y revocar familia de refresh \\
+R07 & Consulta de notas de otra persona (IDOR) & Calificaciones & 4 & 4 & 16 & T1-C06 & Validar propiedad del recurso \\
+R08 & Modificación de perfil ajeno & Datos de usuario & 4 & 4 & 16 & T1-C06 & Verificar rol y propiedad en API \\
+R09 & Exposición de listados completos & Datos académicos & 4 & 4 & 16 & T1-C06 & Filtrar listados según rol y usuario \\
+R11 & Renovación de sesión de cuenta inactiva & Sesiones & 4 & 4 & 16 & T1-C03 & Comprobar estado activo de la cuenta \\
+R12 & Desactivación de cuenta ajena & Disponibilidad & 4 & 4 & 16 & T1-C06 & Restringir cambio de estado a admin \\
+R06 & Sesiones simultáneas sin control & Sesiones & 3 & 3 & 9 & T1-C04 & Aplicar política de sesión única \\
+R10 & Mensajes que revelan estado de cuentas & Identidades & 3 & 3 & 9 & T1-C05 & Responder con mensajes genéricos \\
+\bottomrule
+\end{tabularx}
+\end{table*}
