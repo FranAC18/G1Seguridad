@@ -25,13 +25,13 @@ hay rehash automático ni política de longitud para altas/cambios nuevos.
 
 | Archivo:línea | Cambio |
 |---|---|
-| `software/src/config/env.js:34` | `bcryptCost` con mínimo forzado de 12 (`BCRYPT_COST` no puede degradar el control). |
+| `software/src/config/env.js:65` | `bcryptCost` con mínimo forzado de 12 (`BCRYPT_COST` no puede degradar el control). |
 | `software/src/auth/password.js:40-54` | `generarHashContrasena()` con bcrypt y coste objetivo; rechaza vacío y > 72 bytes antes de hashear. |
 | `software/src/auth/password.js:56-77` | `verificarContrasena()`: bcrypt para `$2a$/$2b$/$2y$`; SHA-1 legado de 40 hex con `timingSafeEqual`; hash inválido -> `false`. |
 | `software/src/auth/password.js:79-83` | `necesitaRehash()`: verdadero para SHA-1, formato inválido o coste menor al objetivo. |
 | `software/src/auth/password.js:85-111` | `validarPoliticaContrasena()`: 12..72 bytes, sin reglas de composición, rechaza solo espacios y una lista mínima de claves comunes. |
 | `software/src/auth/password.js:24` | `HASH_SENUELO`: bcrypt fijo de una cadena aleatoria, coste 12, para igualar el tiempo cuando el correo no existe. |
-| `software/src/routes/auth.routes.js:67-79` | Rehash automático **después** de verificar la contraseña; no rehashea si falla; actualiza `password_hash` y el objeto en memoria. |
+| `software/src/routes/auth.routes.js:87-99` | Rehash automático **después** de verificar la contraseña; no rehashea si falla; actualiza `password_hash` y el objeto en memoria. |
 | `software/db/credenciales_lab.js:1-22` | Mapa id -> contraseña ficticia del README; solo para migrar la semilla. |
 | `software/db/seguridad_semilla.js:17-46` | `rehashSemilla()` idempotente: migra solo hashes no bcrypt; no toca `seed.sql` de C1. |
 | `software/db/seed.js:6,16` | Ejecuta `rehashSemilla()` después de cargar el SQL de C1. |

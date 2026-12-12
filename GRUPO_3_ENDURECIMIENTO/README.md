@@ -44,10 +44,10 @@
 - **C03:** fusionado en `main` (`412cb0c`, #43) con UI #44 y tope TTL.
 - **C04:** fusionado en `main` (#46, `d4eaef8`); suite 7/7 (incluye 5 logins concurrentes → 1 sesión) y regresión completa.
 - **C06:** fusionado en `main` (#48, `6644403`); suite 15/15, regresión completa y UI por rol verificada (0 llamadas a `/api/usuarios` sin ser admin).
-- **Gate 3:** paquete técnico completo sobre `main d4eaef8`; pendiente del DIR el tag `v0.3-endurecimiento`, el cierre de #23/#25 y la actualización de `ESTADO_PROYECTO.md`.
+- **Gate 3:** paquete técnico completo sobre `main f1e8cde`; pendiente del DIR el tag `v0.3-endurecimiento`, el cierre de #23/#25 y la actualización de `ESTADO_PROYECTO.md`.
 - **C03/C04:** C02 quedó fusionado con las firmas de sesión de v0.1; el contrato 4.2 ya está cubierto por C03/C04.
 - **F0-08:** falta la confirmación física de la app TOTP en el teléfono.
-- **C04 UI:** evidencia de dos navegadores incorporada; el hallazgo SPA quedó corregido por #44, presente en `main d4eaef8`.
+- **C04 UI:** evidencia de dos navegadores incorporada; el hallazgo SPA quedó corregido por #44, presente en `main f1e8cde`.
 - **C05 UI:** evidencia incorporada en #37 (`431141f`); 4 PNG + 2 logs + README con SHA256 6/6 verificado.
 - **C2:** atendido; `ATA-01..06` e `INS-01` están en `main` (`5d7c3ab`, #33).
 

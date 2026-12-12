@@ -27,7 +27,7 @@
 
 ### Helper transaccional
 
-`software/src/auth/sesiones.js:70-134`:
+`software/src/auth/sesiones.js:80-147`:
 
 ```text
 crearSesionUnica({ usuarioId, jti, familiaId, ip, ua, expiraEn, refreshToken })

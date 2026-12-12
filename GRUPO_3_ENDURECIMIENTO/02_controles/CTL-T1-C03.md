@@ -59,14 +59,14 @@ UNIQUE`, `familia_id`, `usado`, `reemplazado_por` y expiración. Índices en
 - `:44-54` `crearSesion`: inserta sesión con `familia_id`, expiración, IP y UA;
   devuelve `sesion_id`.
 - `:56-68` `guardarRefreshToken`: guarda únicamente el SHA-256.
-- `:70-84` `verificarSesionActiva`: sesión activa/vigente y usuario activo.
-- `:86-100` `revocarFamiliaTx`: revoca sesiones y refresh tokens de la familia.
-- `:102-197` `rotarRefresh`: transacción con `FOR UPDATE`, actualización
+- `:149-163` `verificarSesionActiva`: sesión activa/vigente y usuario activo.
+- `:165-179` `revocarFamiliaTx`: revoca sesiones y refresh tokens de la familia.
+- `:181-276` `rotarRefresh`: transacción con `FOR UPDATE`, actualización
   atómica `usado = TRUE WHERE usado = FALSE`, inserción del reemplazo,
   `reemplazado_por`, nuevo `jti` y emisión del access.
-- `:199-236` `revocarPorLogout`: revoca sesión y tokens de la familia.
-- `:238-250` `revocarFamilia`: versión transaccional reutilizable.
-- `:252-260` `contarSesionesActivas`.
+- `:278-316` `revocarPorLogout`: revoca sesión y tokens de la familia.
+- `:317-329` `revocarFamilia`: versión transaccional reutilizable.
+- `:331-339` `contarSesionesActivas`.
 
 ### Middleware
 
@@ -80,12 +80,12 @@ la BD. Si la sesión no existe o fue revocada:
 `software/src/routes/auth.routes.js`:
 
 - `/login` conserva el desafío MFA; no crea sesión ni emite tokens.
-- `:133-171` `/refresh`: hash del token, `rotarRefresh`, 200 con par nuevo;
+- `:136-171` `/refresh`: hash del token, `rotarRefresh`, 200 con par nuevo;
   401 `refresh_reutilizado` o `refresh_invalido`.
-- `:173-184` `/logout`: revoca en servidor con `revocarPorLogout`.
-- `:186-206` `/perfil`: ya no devuelve `jti`.
+- `:174-184` `/logout`: revoca en servidor con `revocarPorLogout`.
+- `:187-206` `/perfil`: ya no devuelve `jti`.
 
-`software/src/routes/totp.routes.js:106-153`: tras el segundo factor revoca
+`software/src/routes/totp.routes.js:104-153`: tras el segundo factor revoca
 sesiones previas, crea sesión/familia, guarda el hash del refresh y emite el
 access. La sesión no se crea con la sola contraseña.
 

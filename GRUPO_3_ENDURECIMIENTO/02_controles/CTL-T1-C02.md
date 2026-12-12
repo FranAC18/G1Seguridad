@@ -25,16 +25,16 @@ Consecuencia: `admin1` obtiene una sesión válida sin segundo factor; cualquier
 
 | Archivo | Línea | Cambio |
 |---|---|---|
-| `software/src/auth/totp.js` | 24-45 | Clave AES-256-GCM desde `TOTP_ENC_KEY` (32 bytes base64) o `scryptSync(JWT_SECRET, 'sga-totp-v1', 32)`; `generarSecreto()` con `otplib` v13 (base32 de 160 bits). |
-| `software/src/auth/totp.js` | 47-86 | `cifrarSecreto()` / `descifrarSecreto()` con formato `v1:iv:tag:ct`; IV de 12 bytes y tag GCM de 16. |
-| `software/src/auth/totp.js` | 104-136 | URI `otpauth://` con emisor `SGA-IAM-Lab`; desafío JWT HS256 de 5 min con `proposito: 'mfa'` y `nonce`, firmado con clave derivada `scryptSync(JWT_SECRET, 'sga-mfa-desafio-v1', 32)` (distinta de la de sesión y del cifrado). |
+| `software/src/auth/totp.js` | 26-45 | Clave AES-256-GCM desde `TOTP_ENC_KEY` (32 bytes base64) o `scryptSync(JWT_SECRET, 'sga-totp-v1', 32)`; `generarSecreto()` con `otplib` v13 (base32 de 160 bits). |
+| `software/src/auth/totp.js` | 64-103 | `cifrarSecreto()` / `descifrarSecreto()` con formato `v1:iv:tag:ct`; IV de 12 bytes y tag GCM de 16. |
+| `software/src/auth/totp.js` | 105-136 | URI `otpauth://` con emisor `SGA-IAM-Lab`; desafío JWT HS256 de 5 min con `proposito: 'mfa'` y `nonce`, firmado con clave derivada `scryptSync(JWT_SECRET, 'sga-mfa-desafio-v1', 32)` (distinta de la de sesión y del cifrado). |
 | `software/src/auth/totp.js` | 138-186 | `verificarYConsumirCodigo()`: formato de 6 dígitos, `verify({ window: ±1, period: 30 })` y consumo atómico del paso. |
 | `software/src/auth/totp.js` | 188-281 | `asegurarSecretoPendiente()` (carrera de enrolamiento) y `evaluarSegundoFactor()`. El bloqueo de intentos no forma parte de C02: los fallos TOTP solo se auditan. Estados: `verificacion_requerida`, `enrolamiento_requerido`, `codigo_invalido`, `desafio_invalido`, `ok`. |
-| `software/src/routes/totp.routes.js` | 36-147 | `POST /api/auth/totp/verificar`: valida desafío, usuario activo y código; recién entonces registra la sesión y emite tokens. Audita el fallo sin código ni secreto. |
-| `software/src/middleware/autenticacion.js` | 20-26 | Rechaza con `401` todo JWT que porte `proposito` (desafío MFA) o `tipo: 'mfa'`: un desafío nunca autentica en `/api/notas`, `/api/usuarios` ni `/api/auth/perfil`. |
-| `software/src/routes/auth.routes.js` | 62-72 | El login valida la contraseña y **no** emite sesión: responde `mfa_required` o `mfa_enrolamiento_requerido` con `desafioToken`. |
+| `software/src/routes/totp.routes.js` | 38-153 | `POST /api/auth/totp/verificar`: valida desafío, usuario activo y código; recién entonces registra la sesión y emite tokens. Audita el fallo sin código ni secreto. |
+| `software/src/middleware/autenticacion.js` | 28-31 | Rechaza con `401` todo JWT que porte `proposito` (desafío MFA) o `tipo: 'mfa'`: un desafío nunca autentica en `/api/notas`, `/api/usuarios` ni `/api/auth/perfil`. |
+| `software/src/routes/auth.routes.js` | 108-125 | El login valida la contraseña y **no** emite sesión: responde `mfa_required` o `mfa_enrolamiento_requerido` con `desafioToken`. |
 | `software/src/app.js` | 44 | Montaje `app.use('/api/auth/totp', totpRoutes)`. |
-| `software/src/config/env.js` | 34-39 | `totp.issuer`, `totp.ventana=1`, `totp.period=30`, `totp.encKey`. |
+| `software/src/config/env.js` | 72-77 | `totp.issuer`, `totp.ventana=1`, `totp.period=30`, `totp.encKey`. |
 | `software/db/provisionar_totp.js` | 16-66 | Provisión idempotente: 11 usuarios con secreto cifrado y `totp_habilitado=true`; `estudiante6` (id 12) queda sin secreto para enrolamiento. Rechaza ejecutarse con `NODE_ENV=production`. |
 | `software/db/totp_lab.js` | 4-8 | Guarda de carga: con `NODE_ENV=production` el módulo lanza error, de modo que los secretos ficticios no entran al runtime. |
 | `software/db/seed.js` | 16-25 | `require('./provisionar_totp')` es perezoso y solo se ejecuta fuera de producción; en producción imprime que la provisión se omitió. |
