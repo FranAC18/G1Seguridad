@@ -5,7 +5,7 @@ process.env.NODE_ENV = 'test';
 const { describe, it, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const app = require('../src/app');
-const { closePool } = require('../src/config/db');
+const { query, closePool } = require('../src/config/db');
 const { generate } = require('otplib');
 const { obtenerSecreto } = require('../db/totp_lab');
 
@@ -56,6 +56,15 @@ async function reqJson(ruta, opciones = {}) {
 
 describe('Smoke test SGA v0.1 — Gate 1', () => {
   before(async () => {
+    // Aislamiento del test funcional: C02 cubre el anti-replay en iam.test.js.
+    // Smoke debe poder repetirse dentro de la misma ventana TOTP de 30 s.
+    await query(
+      `UPDATE usuarios
+       SET totp_ultimo_paso = NULL
+       WHERE correo = ANY($1::text[])`,
+      [['admin1@example.test', 'estudiante1@example.test']]
+    );
+
     await new Promise((resolve) => {
       server = app.listen(0, '127.0.0.1', () => {
         const { port } = server.address();
