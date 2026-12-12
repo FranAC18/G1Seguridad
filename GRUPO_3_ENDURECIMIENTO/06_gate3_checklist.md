@@ -66,8 +66,8 @@ Flujo del clon limpio: `git clone`, `cp .env.example .env`, `npm ci`,
 
 - **F0-08:** confirmación física de la app TOTP en teléfono pendiente; reloj
   validado contra `time.windows.com`.
-- **Smoke y anti-replay:** repetir `npm run smoke` dentro de la misma ventana
-  TOTP de 30 s devuelve 401 por replay. Es aislamiento del test, no un fallo
-  de C02; el flujo de Gate 3 ejecuta smoke una sola vez al final.
+- **Smoke y anti-replay:** corregido en PR #50; el setup del smoke reinicia
+  `totp_ultimo_paso` de sus cuentas y puede repetirse dentro de la ventana de
+  30 s sin tocar el anti-replay del servidor.
 - **Riesgos residuales de C3:** `localStorage` para tokens, sin CSP, sin rate
   limiting general; documentados en `05_handoff_c4.md`.
