@@ -1,0 +1,29 @@
+CTL-T1-C04 - concurrencia y regresion
+Fecha: 2026-12-11
+HEAD: 51639783d028d313808ff9c0f93e36dc383004b5
+Comando: npm run c04
+----
+
+> sga-iam-laboratorio@0.1.0 c04
+> node --test tests/c04.test.js
+
+▶ CTL-T1-C04 — creación única atómica
+  ✔ revoca las sesiones previas y crea una sola sesión + refresh (451.8329ms)
+  ✔ serializa logins concurrentes y deja una sola sesión activa (457.9611ms)
+  ✔ si falla la inserción, el rollback conserva las sesiones previas (404.9277ms)
+✔ CTL-T1-C04 — creación única atómica (1318.1539ms)
+[TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+▶ CTL-T1-C04 — segundo login TOTP y sesión desplazada
+  ✔ el segundo login válido desplaza el access anterior y deja una sola sesión (2609.5776ms)
+  ✔ un TOTP inválido no revoca la sesión vigente (1078.1933ms)
+  ✔ reutilizar el código TOTP no revoca la sesión vigente (1194.8986ms)
+  ✔ logout revoca la sesión y deja el contador en 0 (794.923ms)
+✔ CTL-T1-C04 — segundo login TOTP y sesión desplazada (6533.5853ms)
+ℹ tests 7
+ℹ suites 2
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8800.0864

@@ -107,6 +107,46 @@ Evidencias: `raw/EV-C3-ENDURE-CTL-T1-C06-05_ui_roles.log`,
 `capturas/EV-C3-ENDURE-CTL-T1-C06-06_ui_admin.png` y
 `capturas/EV-C3-ENDURE-CTL-T1-C06-07_ui_docente.png`.
 
+## CTL-T1-C04 — Sesión única por usuario
+
+- **Fecha:** 2026-12-11
+- **Estación:** Omar (Windows 10 x64)
+- **Rama:** `c3/omar/feat-ctl-t1-c04-sesion-unica`
+- **SHA de referencia:** `3b7e3a0` (rebase de `c969f97` sobre main)
+- **Base:** `main 6644403` (C03 + UI #44 + C06 integrados)
+
+| Prueba | Comando | Resultado |
+|---|---|---|
+| Suite C04 | `cd software && npm run c04` | **7/7 pass, 0 fail** |
+| Revalidación del head `3a6571c` | `npm run reset && npm run c04` | **6/6 pass, 0 fail** |
+| Regresión C01 | `cd software && npm run c01` | **8/8 pass, 0 fail** |
+| Regresión C03 | `cd software && npm run c03` | **7/7 pass, 0 fail** |
+| Regresión C02 | `cd software && npm run iam` | **9/9 pass, 0 fail** |
+| Regresión C05 | `cd software && npm run c05` | **16/16 pass, 0 fail** |
+| Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
+| Sintaxis | `cd software && npm run check` | exit 0 |
+
+Casos: segundo login TOTP desplaza al anterior, access previo 401,
+sesionesActivas=1, logout=0, TOTP inválido/reutilizado no revoca, rollback
+atómico sin huérfana y refresh desplazado 401.
+
+Evidencia cruda (pre-rebase; árbol C04 idéntico):
+`raw/EV-C3-ENDURE-CTL-T1-C04-01_sesion_unica.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C04-02_bd_sesiones.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C04-03_atomicidad.log`,
+`capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png`,
+`raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log`.
+
+Revalidación sobre el head rebasado `3a6571c` (2026-12-11): `c04` 6/6,
+`c01` 8/8, `c03` 7/7, `iam` 9/9, `c05` 16/16 y `smoke` 7/7; log
+`raw/EV-C3-ENDURE-CTL-T1-C04-05_rerun.log`.
+
+Ficha: `02_controles/CTL-T1-C04.md`.
+UI: dos navegadores ejecutada por Landa sobre `7be9a27`; sesión única OK.
+Hallazgo: el clic SPA no redirigía tras 401; lo corrige el PR UI #44.
+Evidencia: `capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png` y
+`raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log`.
+
 ## CTL-T1-C05 — Bloqueo temporal por intentos fallidos
 
 - **Fecha:** 2026-12-11
@@ -221,7 +261,9 @@ Nota: las suites `iam` y `smoke` comparten la misma base; se ejecutan en serie, 
 1. **Gate 2:** cerrado; tag `v0.2-diagnostico` creado. C05 fusionado en `main` (#36, `61c1b3b`); la corrección de hashes UI entró en #40 (`7aeeb65`).
 2. **CODEOWNERS:** resuelto en #29 (`@OmarFProg` y `@Angellanda10` en C3 y `software/`).
 3. **C2:** `ATA-01`, `ATA-06` e `INS-01` ya están en `main` (`5d7c3ab`, PR #33). Los campos "Antes" se citan con ruta y SHA.
-4. **C03/C04:** no implementados todavía; C02 registra la sesión con `registrarSesion()` de v0.1. El cambio a las firmas del contrato 4.2 queda pendiente de que Omar publique esos controles.
+4. **C03/C04/C06:** C03 (`412cb0c`, #43) y C06 (`6644403`, #48) están
+   fusionados en `main`. C04 está en PR #46, rebasado sobre `main 6644403` y
+   con la concurrencia serializada; pendiente de merge del DIR.
 
 ## SHA256 de evidencias
 
@@ -260,11 +302,18 @@ a2998fda9f065cf13b4655f4772a6e4cdf7550f2329cb55a255aeb875342e140  raw/EV-C3-ENDU
 b89b04a07142053f3120db0e85df0396f09abd9ffbab4878f00994f35d5b8e3d  capturas/EV-C3-ENDURE-CTL-T1-C06-06_ui_admin.png
 727bb1d2dce1a21c0622f9bd976e660299983c1c25efebb816273e499e08a5c0  capturas/EV-C3-ENDURE-CTL-T1-C06-07_ui_docente.png
 0c26adfde56a5713eee3b54849135f04b5143d0d665ce9375d74348decfc11c5  raw/EV-C3-ENDURE-CTL-T1-C06-08_ui_permisos.log
+213b14681399cdee454c722aeb5300a1eba4f678b0046871cd0d30b0f69d2a22  raw/EV-C3-ENDURE-CTL-T1-C04-01_sesion_unica.log
+1acc782eabebaf174d4008457ddea587f7db6a9590c2d55c48d980682214f760  raw/EV-C3-ENDURE-CTL-T1-C04-02_bd_sesiones.log
+0aa904a71206c3d6a240c06f56bf7bd86f9817ab4d5afdb52e80ae0bb4f297c3  raw/EV-C3-ENDURE-CTL-T1-C04-03_atomicidad.log
+f1812cfd18c0bf09907fd078386d03b0f0519072339dc09da45c9d394b9ccd1e  capturas/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.png
+e5630b8e0341ac478f39d60e6c1bf0d23e45a77f07499dae2b792c1a568520e8  raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log
+cc46e2de18d24d66fac292bdb846ea382e3493a27b404639c7b57774d0f8a5e4  raw/EV-C3-ENDURE-CTL-T1-C04-05_rerun.log
+c1355eeecf4c1a5717071460b2ddaa75d59be669760991d282627d1db897ab81  raw/EV-C3-ENDURE-CTL-T1-C04-06_concurrencia.log
 ```
 
 ## C06 — permisos de UI y rebase final (2026-12-11)
 
-- **HEAD:** `36775ec` sobre `main 96c2735`.
+- **Fusionado:** #48 (`6644403`); rama `e9d5b63`.
 - **UI:** un no administrador ya no pide `/api/usuarios`; los filtros por
   estudiante/docente se ocultan; el estudiante ve las notas en solo lectura y
   sin acciones; el docente conserva edición de sus notas, sin borrar.
@@ -272,3 +321,15 @@ b89b04a07142053f3120db0e85df0396f09abd9ffbab4878f00994f35d5b8e3d  capturas/EV-C3
   0 peticiones a `/api/usuarios` desde estudiante.
 - **Resultados:** `c06` 15/15; `c01` 8/8; `c03` 7/7; `c05` 16/16; `iam` 9/9;
   `smoke` 7/7; `check` exit 0.
+
+## C04 — concurrencia y rebase final (2026-12-11)
+
+- **HEAD:** `3b7e3a0` sobre `main 6644403`.
+- **Corrección:** `crearSesionUnica` bloquea la fila del usuario con
+  `SELECT ... FOR UPDATE` antes de revocar. Sin el bloqueo, 5 logins
+  simultáneos reproducían 5 sesiones activas.
+- **Prueba concurrente:** 5 llamadas en paralelo -> 1 sesión activa, 1 refresh
+  sin usar, 4 refresh marcados como usados (caso C04-11).
+- **Resultados:** `c04` 7/7; `c01` 8/8; `c03` 7/7; `c05` 16/16; `iam` 9/9;
+  `smoke` 7/7; `check` exit 0.
+- **Evidencia:** `raw/EV-C3-ENDURE-CTL-T1-C04-06_concurrencia.log`.

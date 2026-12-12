@@ -1,0 +1,42 @@
+EV-C3-ENDURE-CTL-T1-C04-05 — Revalidacion del head rebasado
+Fecha: 2026-12-11
+Estacion: Omar (Windows 10 x64)
+Rama: c3/omar/feat-ctl-t1-c04-sesion-unica
+SHA: 3a6571c073ece1e4d44cdec769633f8c477972b9
+Comando: npm run reset; npm run c04; regresion
+------------------------------------------------------------
+  ✔ revoca las sesiones previas y crea una sola sesión + refresh (339.3186ms)
+  ✔ si falla la inserción, el rollback conserva las sesiones previas (214.6426ms)
+✔ CTL-T1-C04 — creación única atómica (556.8059ms)
+  ✔ el segundo login válido desplaza el access anterior y deja una sola sesión (2576.2795ms)
+  ✔ un TOTP inválido no revoca la sesión vigente (1010.883ms)
+  ✔ reutilizar el código TOTP no revoca la sesión vigente (1175.9601ms)
+  ✔ logout revoca la sesión y deja el contador en 0 (687.8254ms)
+✔ CTL-T1-C04 — segundo login TOTP y sesión desplazada (5954.1735ms)
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+------------------------------------------------------------
+===== npm run c01 =====
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+===== npm run c03 =====
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+===== npm run iam =====
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+===== npm run c05 =====
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+===== npm run smoke =====
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+------------------------------------------------------------
+npm run check: exit 0
+git diff --check: limpio
