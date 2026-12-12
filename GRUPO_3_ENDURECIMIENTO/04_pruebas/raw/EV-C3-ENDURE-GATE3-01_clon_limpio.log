@@ -1,0 +1,208 @@
+EV-C3-ENDURE-GATE3-01 — clon limpio sobre main
+Fecha: 2026-12-12T04:05:55Z
+Origen: https://github.com/FranAC18/G1Seguridad.git
+SHA: d4eaef854259598268a30dce2463361ee906527b
+Nodo: v24.22.1 · npm 11.19.1
+Flujo: git clone; cp .env.example .env; npm ci; npm run reset; suites
+=== reset ===
+
+> sga-iam-laboratorio@0.1.0 reset
+> node db/reset.js
+
+[DB] Esquema aplicado correctamente desde db/schema.sql
+[DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[SEGURIDAD] Hashes migrados a bcrypt: 12
+[TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+[DB] Entorno de laboratorio reiniciado en estado limpio.
+=== c01 ===
+
+> sga-iam-laboratorio@0.1.0 c01
+> node --test tests/c01.test.js
+
+▶ CTL-T1-C01 — bcrypt, rehash y politica de contrasenas
+  ✔ genera y verifica bcrypt con coste 12 y 60 caracteres (1206.9755ms)
+  ✔ acepta un SHA-1 legado con comparacion de tiempo constante (1.5608ms)
+  ✔ necesitaRehash distingue bcrypt 12 de costes menores e invalidos (434.9091ms)
+  ✔ aplica la politica de 12..72 bytes y rechaza claves comunes (0.7741ms)
+  ✔ el hash senuelo tiene coste 12 y no valida una clave arbitraria (409.2769ms)
+[SEGURIDAD] Hashes migrados a bcrypt: 0
+  ✔ la semilla deja 12 hashes bcrypt y el rehash es idempotente (45.8008ms)
+  ✔ rehashea un SHA-1 legado en el primer login valido (1275.0877ms)
+  ✔ no rehashea cuando la contrasena es incorrecta (471.9073ms)
+✔ CTL-T1-C01 — bcrypt, rehash y politica de contrasenas (3920.7377ms)
+ℹ tests 8
+ℹ suites 1
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4677.8842
+=== c03 ===
+
+> sga-iam-laboratorio@0.1.0 c03
+> node --test tests/c03.test.js
+
+▶ CTL-T1-C03 — tope de ACCESS_TOKEN_TTL
+  ✔ acota el access a 900 s y rechaza valores mayores o invalidos (790.5458ms)
+✔ CTL-T1-C03 — tope de ACCESS_TOKEN_TTL (792.3034ms)
+[TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+▶ CTL-T1-C03 — tokens, refresh rotativo y logout
+  ✔ un access token vencido responde 401 (1331.796ms)
+  ✔ rota el refresh e invalida el access anterior (1175.9917ms)
+  ✔ reutilizar el refresh viejo revoca la familia completa (791.5387ms)
+  ✔ logout revoca el access y el refresh en servidor (1466.8993ms)
+  ✔ en BD solo queda el SHA-256 del refresh, nunca el token claro (640.255ms)
+  ✔ un refresh inexistente responde 401 codigo refresh_invalido (424.3782ms)
+✔ CTL-T1-C03 — tokens, refresh rotativo y logout (7028.4991ms)
+ℹ tests 7
+ℹ suites 2
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8556.0483
+=== c04 ===
+
+> sga-iam-laboratorio@0.1.0 c04
+> node --test tests/c04.test.js
+
+▶ CTL-T1-C04 — creación única atómica
+  ✔ revoca las sesiones previas y crea una sola sesión + refresh (571.6188ms)
+  ✔ serializa logins concurrentes y deja una sola sesión activa (861.391ms)
+  ✔ si falla la inserción, el rollback conserva las sesiones previas (193.316ms)
+✔ CTL-T1-C04 — creación única atómica (1628.6422ms)
+[TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+▶ CTL-T1-C04 — segundo login TOTP y sesión desplazada
+  ✔ el segundo login válido desplaza el access anterior y deja una sola sesión (2608.4331ms)
+  ✔ un TOTP inválido no revoca la sesión vigente (1328.9351ms)
+  ✔ reutilizar el código TOTP no revoca la sesión vigente (1282.3985ms)
+  ✔ logout revoca la sesión y deja el contador en 0 (662.3119ms)
+✔ CTL-T1-C04 — segundo login TOTP y sesión desplazada (6544.8099ms)
+ℹ tests 7
+ℹ suites 2
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8878.969
+=== iam ===
+
+> sga-iam-laboratorio@0.1.0 iam
+> node --test tests/iam.test.js
+
+[TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+▶ CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay
+  ✔ admin1 con contrasena valida recibe mfa_required y no una sesion (594.2327ms)
+  ✔ el desafioToken MFA no autentica como Bearer en rutas protegidas (527.2949ms)
+  ✔ rechaza un JWT con proposito mfa firmado con el secreto de sesion (4.9631ms)
+  ✔ admin1 con codigo invalido recibe 401 sin crear sesion (37.9798ms)
+  ✔ admin1 con codigo valido recibe tokens y usuario (151.0862ms)
+  ✔ reutilizar el mismo codigo TOTP responde 401 (anti-replay) (31.872ms)
+  ✔ estudiante6 sin TOTP recibe enrolamiento con QR y puede habilitarlo (646.1933ms)
+  ✔ el secreto en BD esta cifrado con prefijo v1 y sin base32 legible (2.3768ms)
+  ✔ los secretos TOTP de laboratorio no cargan con NODE_ENV=production (93.316ms)
+✔ CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay (2639.7834ms)
+ℹ tests 9
+ℹ suites 1
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3377.9527
+=== c05 ===
+
+> sga-iam-laboratorio@0.1.0 c05
+> node --test tests/c05.test.js
+
+▶ CTL-T1-C05 — configuracion del bloqueo
+  ✔ sin variables usa 5 fallos, 15 minutos de ventana y 15 de duracion (129.7681ms)
+  ✔ respeta valores validos por encima del minimo (92.6663ms)
+  ✔ no baja de 5/1/1 con cero, negativos o texto (671.7527ms)
+✔ CTL-T1-C05 — configuracion del bloqueo (896.0214ms)
+▶ CTL-T1-C05 — bloqueo por correo e IP
+  ✔ 4 fallos no bloquean; el quinto bloquea por correo (309.1615ms)
+  ✔ 5 fallos de otra cuenta desde la misma IP bloquean por IP (290.9075ms)
+  ✔ 5 fallos de la misma cuenta desde otra IP bloquean por correo (259.875ms)
+  ✔ totp_invalido no cuenta para el bloqueo de contrasena (281.5858ms)
+  ✔ un motivo fuera de la lista blanca no cuenta (322.3776ms)
+  ✔ la ventana vencida desbloquea automaticamente (235.631ms)
+  ✔ un login exitoso no borra los fallos de la ventana (258.1982ms)
+  ✔ normaliza correo e IPv4 mapeada al registrar y al verificar (222.9098ms)
+✔ CTL-T1-C05 — bloqueo por correo e IP (2182.7677ms)
+▶ CTL-T1-C05 — login HTTP 423/401 y auditoria
+  ✔ 401 identico para inexistente, inactiva y contrasena incorrecta (1174.9842ms)
+  ✔ 5 fallos + 6.o intento devuelven 423 con Retry-After y sin tokens (2307.7162ms)
+  ✔ un intento bloqueado no se registra ni extiende la ventana (3535.5822ms)
+  ✔ al vencer la ventana el login vuelve a evaluarse (2793.7353ms)
+  ✔ 50 intentos: los 5 primeros 401 y los 45 siguientes 423 (3573.1843ms)
+✔ CTL-T1-C05 — login HTTP 423/401 y auditoria (13621.5945ms)
+ℹ tests 16
+ℹ suites 3
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17395.0212
+=== c06 ===
+
+> sga-iam-laboratorio@0.1.0 c06
+> node --test tests/c06.test.js
+
+▶ CTL-T1-C06 — RBAC y autorización por objeto
+  ✔ sin token devuelve 401 y no revela recursos (57.008ms)
+  ✔ estudiante1 no lee notas ajenas y sí la propia (70.3148ms)
+  ✔ estudiante1 no edita notas, ni siquiera la propia (89.5108ms)
+  ✔ estudiante1 solo ve su perfil y no puede editar el de otro (90.6438ms)
+  ✔ el body no puede imponer rol, correo ni estado al editar el perfil (46.5034ms)
+  ✔ estudiante1 no accede a auditoría y admin sí (52.21ms)
+  ✔ estudiante1 solo lee sus matrículas (53.185ms)
+  ✔ docente1 lee y edita solo sus notas (109.3478ms)
+  ✔ docente1 solo accede a sus materias (37.005ms)
+  ✔ los listados se filtran por rol y propiedad (73.1557ms)
+  ✔ el detalle de materia no filtra notas de compañeros (77.1915ms)
+  ✔ crear nota valida la materia del docente y no acepta rol del body (116.2983ms)
+  ✔ docente no puede eliminar notas; admin conserva la capacidad (24.5835ms)
+  ✔ un recurso inexistente devuelve 404 sin datos (24.8448ms)
+  ✔ los accesos denegados quedan auditados sin datos del recurso (2.2673ms)
+✔ CTL-T1-C06 — RBAC y autorización por objeto (1180.4302ms)
+ℹ tests 15
+ℹ suites 1
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1867.8359
+=== check ===
+
+> sga-iam-laboratorio@0.1.0 check
+> node --check src/server.js && node --check src/app.js
+
+=== espera 35s (ventana TOTP) ===
+=== smoke ===
+
+> sga-iam-laboratorio@0.1.0 smoke
+> node --test tests/smoke.test.js
+
+▶ Smoke test SGA v0.1 — Gate 1
+  ✔ GET /api/health responde 200 y confirma conexion a PostgreSQL (101.6552ms)
+  ✔ POST /api/auth/login autentica cuentas ficticias y devuelve token (1327.8044ms)
+  ✔ GET /api/auth/perfil rechaza sin token y responde 200 con Bearer valido (16.9064ms)
+  ✔ CRUD completo de matriculas y notas funciona y limpia sus datos de prueba (155.5139ms)
+  ✔ GET /api/notas lista al menos 12 registros sembrados (12.0275ms)
+  ✔ GET /api/materias y PATCH /api/usuarios/:id/estado funcionan y restauran estado (103.5985ms)
+  ✔ POST /api/auth/logout responde 200 (33.5518ms)
+✔ Smoke test SGA v0.1 — Gate 1 (1764.935ms)
+ℹ tests 7
+ℹ suites 1
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2452.7962

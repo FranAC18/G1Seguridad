@@ -1,0 +1,10 @@
+EV-C3-ENDURE-GATE3-02 — higiene, secretos y dependencias
+SHA: d4eaef854259598268a30dce2463361ee906527b
+=== .env versionado ===
+ninguno
+=== patrones de secreto ===
+ninguno
+=== archivos tracked > 5 MB ===
+=== npm audit --omit=dev ===
+found 0 vulnerabilities
+audit_exit=0
