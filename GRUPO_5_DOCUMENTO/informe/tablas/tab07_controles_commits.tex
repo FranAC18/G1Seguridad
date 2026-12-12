@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Resumen de implementación de los seis controles IAM en \texttt{main}, con commit SHA, autor responsable, ubicación en código y cobertura de pruebas automatizadas. Fuente: \texttt{GRUPO\_3\_ENDURECIMIENTO/03\_commits.md} y \texttt{04\_pruebas/resultados.md}.}
+\label{tab:controles-commits}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l c l X c@{}}
+\toprule
+\textbf{Control} & \textbf{Responsable} & \textbf{Commit / PR} & \textbf{Mecanismo implementado} & \textbf{Archivo y líneas principales} & \textbf{Suite C3} \\
+\midrule
+CTL-T1-C01 & O. Figueroa & \texttt{9856ba6} (\#32) & \texttt{bcryptjs} coste 12, rehash al login y política $\ge 12$ bytes & \texttt{software/src/auth/password.js:40-111}; \texttt{auth.routes.js:87-99} & 8/8 \\
+CTL-T1-C02 & Landa (C3) & \texttt{7b86b4b} (\#30) & TOTP RFC 6238 (\texttt{otplib}), QR, AES-256-GCM y anti-replay & \texttt{software/src/auth/totp.js:26-281}; \texttt{totp.routes.js:38-153} & 9/9 \\
+CTL-T1-C03 & O. Figueroa & \texttt{412cb0c} (\#43) & Access $\le 15$\,min, refresh opaco 48\,B (SHA-256), rotación y revocación de familia & \texttt{software/src/auth/tokens.js:15-48}; \texttt{sesiones.js:181-316}; \texttt{auth.routes.js:136-184} & 7/7 \\
+CTL-T1-C04 & O. Figueroa & \texttt{d4eaef8} (\#46) & Sesión única atómica con \texttt{SELECT ... FOR UPDATE} & \texttt{software/src/auth/sesiones.js:80-147}; \texttt{autenticacion.js:33-40} & 7/7 \\
+CTL-T1-C05 & O. Figueroa & \texttt{61c1b3b} (\#36) & 5 fallos / 15\,min por cuenta e IP; HTTP 423 + \texttt{Retry-After} & \texttt{software/src/auth/bloqueo.js:14-86}; \texttt{auth.routes.js:45-56} & 16/16 \\
+CTL-T1-C06 & O. Figueroa & \texttt{6644403} (\#48) & RBAC desde BD, propiedad por objeto (HTTP 403) y UI por rol & \texttt{software/src/middleware/autorizacion.js:40-243}; rutas de recursos & 15/15 \\
+\bottomrule
+\end{tabularx}
+\end{table*}

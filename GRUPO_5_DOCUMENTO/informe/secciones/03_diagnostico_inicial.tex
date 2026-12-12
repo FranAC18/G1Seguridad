@@ -1,0 +1,53 @@
+\section{Diagnóstico inicial}
+\label{sec:diagnostico-inicial}
+
+% ============================================================================
+% GUÍA DE REDACCIÓN PROPIA (Fuente: GRUPO_2_DIAGNOSTICO/03..07 y scripts/):
+%   1. Explicar que los ataques se ejecutaron sobre el SHA congelado v0.1-repo
+%      (2c33c82) en red local aislada (127.0.0.1:3000) usando scripts PowerShell
+%      reproducibles (GRUPO_2_DIAGNOSTICO/scripts/) y psql para INS-01 (aclarar
+%      honestamente que no se usó OWASP ZAP en el diagnóstico).
+%   2. Resumir resultados de ATA-01..ATA-06 e INS-01 citando la
+%      Tabla~\ref{tab:diagnostico-linea-base} y las causas raíz en código
+%      (archivo:línea de GRUPO_2_DIAGNOSTICO/05_vulnerabilidades.md).
+%   3. Comentar las evidencias visuales clave:
+%        - Figura~\ref{fig:ata01-antes} (fuerza bruta 50 intentos sin bloqueo)
+%        - Figura~\ref{fig:ata02-antes} (IDOR 7/7 casos con HTTP 200)
+%        - Figura~\ref{fig:ata03-antes} (reutilización de token tras logout)
+%        - Figura~\ref{fig:ins01-antes} (hashes SHA-1 de 40 hex en PostgreSQL)
+%   4. Mencionar la limitación honesta de ATA-04 en v0.1: al no existir TOTP
+%      implementado aún, se verificó el acceso sin OTP (HTTP 200) y el replay
+%      real de código TOTP quedó para las fases C3/C4.
+% ============================================================================
+
+\textit{[PENDIENTE REDACCIÓN PROPIA: metodología de ejecución en laboratorio sobre \texttt{v0.1-repo}, hallazgos de ATA-01..06 e INS-01 y referencia a la Tabla~\ref{tab:diagnostico-linea-base} y Figuras~\ref{fig:ata01-antes}--\ref{fig:ins01-antes}.]}
+
+\input{tablas/tab05_diagnostico_linea_base}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig05_ata01_fuerza_bruta_antes.png}
+  \caption{Evidencia del diagnóstico \texttt{ATA-01} (ANTES): 50 intentos contra \texttt{/api/auth/login} sin bloqueo temporal en \texttt{v0.1-repo}. Fuente: \texttt{EV-C2-DIAG-ATA-01-CAP-01.png}.}
+  \label{fig:ata01-antes}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig06_ata02_idor_antes.png}
+  \caption{Evidencia del diagnóstico \texttt{ATA-02} (ANTES): acceso indebido IDOR/BOLA con respuesta HTTP 200 sobre recursos ajenos. Fuente: \texttt{EV-C2-DIAG-ATA-02-CAP-01.png}.}
+  \label{fig:ata02-antes}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig07_ata03_token_logout_antes.png}
+  \caption{Evidencia del diagnóstico \texttt{ATA-03} (ANTES): reutilización exitosa (HTTP 200) de \textit{access} y \textit{refresh token} después del cierre de sesión. Fuente: \texttt{EV-C2-DIAG-ATA-03-CAP-01.png}.}
+  \label{fig:ata03-antes}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig08_ins01_hash_sha1_antes.png}
+  \caption{Evidencia de la inspección \texttt{INS-01} (ANTES): almacenamiento de contraseñas como hashes SHA-1 de 40 caracteres hexadecimales sin sal en PostgreSQL. Fuente: \texttt{EV-C2-INS-04.png}.}
+  \label{fig:ins01-antes}
+\end{figure}

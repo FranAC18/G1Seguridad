@@ -1,0 +1,33 @@
+\section{Modelo de amenazas STRIDE y matriz de riesgos}
+\label{sec:stride-riesgos}
+
+% ============================================================================
+% GUÍA DE REDACCIÓN PROPIA (Fuente: GRUPO_2_DIAGNOSTICO/01_stride.md y
+% 02_matriz_riesgos.csv):
+%   1. Explicar las 3 fronteras de confianza identificadas sobre v0.1-repo
+%      (navegador-API, API-PostgreSQL y separación entre usuarios/roles).
+%   2. Presentar el diagrama STRIDE (Figura~\ref{fig:stride-iam}) y las seis
+%      categorías aplicadas a IAM (Tabla~\ref{tab:stride-iam}).
+%   3. Explicar el criterio de valoración de riesgos (P 1-5, I 1-5, S=P*I) y
+%      destacar el riesgo de mayor severidad (R03, S=20: hash SHA-1 sin sal) y
+%      los riesgos críticos (S=16) resumidos en la Tabla~\ref{tab:matriz-riesgos}.
+% ============================================================================
+
+\subsection{Análisis STRIDE sobre la superficie IAM}
+\label{subsec:stride}
+\textit{[PENDIENTE REDACCIÓN PROPIA: fronteras de confianza y análisis de las seis categorías STRIDE citando la Figura~\ref{fig:stride-iam} y la Tabla~\ref{tab:stride-iam}.]}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig04_stride_iam.png}
+  \caption{Diagrama de modelado de amenazas STRIDE aplicado a los flujos IAM del SGA (\texttt{v0.1-repo}). Fuente: \texttt{GRUPO\_2\_DIAGNOSTICO/01\_stride.drawio.png}.}
+  \label{fig:stride-iam}
+\end{figure}
+
+\input{tablas/tab03_stride_iam}
+
+\subsection{Matriz de riesgos iniciales}
+\label{subsec:matriz-riesgos}
+\textit{[PENDIENTE REDACCIÓN PROPIA: criterios de probabilidad e impacto, priorización de los 12 riesgos (R01--R12) y vinculación con T1-C01..C06 en la Tabla~\ref{tab:matriz-riesgos}.]}
+
+\input{tablas/tab04_matriz_riesgos}

@@ -1,0 +1,140 @@
+\section{Controles implementados}
+\label{sec:controles-implementados}
+
+% ============================================================================
+% GUÍA DE REDACCIÓN PROPIA (Fuente: GRUPO_3_ENDURECIMIENTO/02_controles/*.md,
+% 03_commits.md y software/src/):
+%   - Presentar la alineación normativa general (Tabla~\ref{tab:alineacion-normativa})
+%     y el resumen de implementación con commits y autores reales
+%     (Tabla~\ref{tab:controles-commits}).
+%   - REGLA DE LA GUÍA (§4, p. 7): para cada uno de los seis controles
+%     T1-C01..C06, redactar CON PALABRAS PROPIAS por qué la implementación
+%     cumple el texto normativo citado de ISO/IEC 27002:2022, NIST SP 800-53
+%     Rev. 5 y NCI-CGE grupo 410 (no copiar definiciones textuales de IA).
+%   - Indicar explícitamente el integrante responsable, el commit SHA en main,
+%     archivo:línea y citar los Listados~\ref{lst:c01}--\ref{lst:c06} y
+%     Figuras~\ref{fig:c02-totp-qr}--\ref{fig:c06-ui-estudiante}.
+% ============================================================================
+
+\textit{[PENDIENTE REDACCIÓN PROPIA: visión general del endurecimiento IAM sobre \texttt{main}, citando las Tablas~\ref{tab:alineacion-normativa} y \ref{tab:controles-commits}.]}
+
+\input{tablas/tab06_alineacion_normativa}
+\input{tablas/tab07_controles_commits}
+
+\subsection{T1-C01: Contraseñas robustas y hash lento}
+\label{subsec:ctl-c01}
+% Responsable: Omar Figueroa (@OmarFProg) | Commit: 9856ba6 (#32)
+% Norma: ISO 5.17 / NIST IA-5(1) / NCI 410-13 num. 3
+% Puntos clave: bcryptjs coste 12 (D-16), prefijo $2b$12$, rehash transparente
+% desde SHA-1 legado al iniciar sesión, política >= 12 bytes y <= 72 bytes,
+% lista de contraseñas comunes (NIST 800-63B \cite{nist_800_63b}).
+\textit{[PENDIENTE REDACCIÓN PROPIA: explicación técnica y justificación normativa de T1-C01, citando el Listado~\ref{lst:c01} y \cite{iso27002_2022,nist_800_53_r5,nci_cge_410,nist_800_63b}.]}
+
+\lstinputlisting[
+  firstnumber=40,
+  caption={Generación y verificación de hashes \texttt{bcrypt} coste 12 con migración desde SHA-1 legado (\texttt{software/src/auth/password.js}, líneas 40--77, commit \texttt{9856ba6}).},
+  label={lst:c01}
+]{listados/ctl_c01_password.js}
+
+\subsection{T1-C02: Doble factor de autenticación (TOTP)}
+\label{subsec:ctl-c02}
+% Responsable: Landa (@Angellanda10) | Commit: 7b86b4b (#30)
+% Norma: ISO 8.5 / NIST IA-2(1), IA-2(2) / NCI 410-13 num. 3
+% Puntos clave: RFC 6238 \cite{rfc6238} (6 dígitos, 30 s, ventana ±1), secreto
+% cifrado AES-256-GCM en BD (prefijo v1:), enrolamiento QR sin fuga de secreto,
+% desafío JWT con proposito:'mfa' (401 si se usa como Bearer) y anti-replay por timeStep.
+\textit{[PENDIENTE REDACCIÓN PROPIA: explicación técnica y justificación normativa de T1-C02, citando el Listado~\ref{lst:c02}, Figura~\ref{fig:c02-totp-qr} y \cite{rfc6238}.]}
+
+\lstinputlisting[
+  firstnumber=138,
+  caption={Verificación TOTP RFC 6238 con descifrado AES-256-GCM del secreto (\texttt{software/src/auth/totp.js}, líneas 138--165, commit \texttt{7b86b4b}).},
+  label={lst:c02}
+]{listados/ctl_c02_totp.js}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig09_ctl_c02_totp_qr.png}
+  \caption{Interfaz de enrolamiento de doble factor TOTP mediante código QR (\texttt{CTL-T1-C02}). Fuente: \texttt{EV-C3-ENDURE-CTL-T1-C02-01\_qr\_enrolamiento.png}.}
+  \label{fig:c02-totp-qr}
+\end{figure}
+
+\subsection{T1-C03: Tokens de sesión de vida corta y renovación rotativa}
+\label{subsec:ctl-c03}
+% Responsable: Omar Figueroa (@OmarFProg) | Commit: 412cb0c (#43, UI #44)
+% Norma: ISO 8.5 / NIST AC-12, SC-23 / NCI 410-13 num. 12
+% Puntos clave: access JWT <= 15 min (tope TTL validado), refresh opaco de 48 B
+% almacenado solo como SHA-256 en refresh_tokens, rotación transaccional de un
+% solo uso, revocación de toda la familia ante reutilización y logout real en BD.
+\textit{[PENDIENTE REDACCIÓN PROPIA: explicación técnica y justificación normativa de T1-C03, citando el Listado~\ref{lst:c03}.]}
+
+\lstinputlisting[
+  firstnumber=15,
+  caption={Emisión de \textit{access token} de vida corta con \texttt{jti}, generación de \textit{refresh token} opaco y hash SHA-256 (\texttt{software/src/auth/tokens.js}, líneas 15--48, commit \texttt{412cb0c}).},
+  label={lst:c03}
+]{listados/ctl_c03_tokens.js}
+
+\subsection{T1-C04: Control de sesión única por usuario}
+\label{subsec:ctl-c04}
+% Responsable: Omar Figueroa (@OmarFProg) | Commit: d4eaef8 (#46)
+% Norma: ISO 5.15 / NIST AC-10 / NCI 410-13 num. 2
+% Puntos clave: crearSesionUnica bloquea la fila del usuario con SELECT ... FOR UPDATE
+% para serializar logins concurrentes (5 logins paralelos -> 1 sesión activa),
+% revoca sesiones y refresh previos atómicamente y devuelve HTTP 401 al token desplazado.
+\textit{[PENDIENTE REDACCIÓN PROPIA: explicación técnica y justificación normativa de T1-C04, citando el Listado~\ref{lst:c04} y la Figura~\ref{fig:c04-sesion-unica}.]}
+
+\lstinputlisting[
+  firstnumber=80,
+  caption={Revocación atómica de sesiones previas y serialización de logins concurrentes mediante \texttt{FOR UPDATE} (\texttt{software/src/auth/sesiones.js}, líneas 80--147, commit \texttt{d4eaef8}).},
+  label={lst:c04}
+]{listados/ctl_c04_sesiones.js}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig10_ctl_c04_sesion_unica.png}
+  \caption{Validación de sesión única en dos navegadores simultáneos (\texttt{CTL-T1-C04}): el segundo inicio revoca la sesión anterior. Fuente: \texttt{EV-C3-ENDURE-CTL-T1-C04-04\_ui\_dos\_navegadores.png}.}
+  \label{fig:c04-sesion-unica}
+\end{figure}
+
+\subsection{T1-C05: Bloqueo temporal por intentos fallidos}
+\label{subsec:ctl-c05}
+% Responsable: Omar Figueroa (@OmarFProg) | Commit: 61c1b3b (#36, UI #34)
+% Norma: ISO 8.5 / NIST AC-7 / NCI 410-13 num. 3
+% Puntos clave: 5 fallos de contraseña en 15 min -> bloqueo 15 min por cuenta e IP,
+% HTTP 423 Locked + cabecera Retry-After, mensaje genérico sin enumerar usuarios,
+% fallos TOTP no contaminan este contador y registro en auditoria_iam.
+\textit{[PENDIENTE REDACCIÓN PROPIA: explicación técnica y justificación normativa de T1-C05, citando el Listado~\ref{lst:c05} y la Figura~\ref{fig:c05-bloqueo-423}.]}
+
+\lstinputlisting[
+  firstnumber=55,
+  caption={Verificación de umbral de bloqueo por cuenta e IP y registro de intentos fallidos (\texttt{software/src/auth/bloqueo.js}, líneas 55--86, commit \texttt{61c1b3b}).},
+  label={lst:c05}
+]{listados/ctl_c05_bloqueo.js}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig11_ctl_c05_bloqueo_423.png}
+  \caption{Respuesta de interfaz ante bloqueo temporal HTTP 423 con temporizador \texttt{Retry-After} y mensaje genérico (\texttt{CTL-T1-C05}). Fuente: \texttt{EV-C3-ENDURE-CTL-T1-C05-UI-10\_fix\_423\_con\_segundos.png}.}
+  \label{fig:c05-bloqueo-423}
+\end{figure}
+
+\subsection{T1-C06: Roles y autorización por objeto (anti-IDOR)}
+\label{subsec:ctl-c06}
+% Responsable: Omar Figueroa (@OmarFProg) | Commit: 6644403 (#48)
+% Norma: ISO 5.15, 5.18, 8.3 / NIST AC-3, AC-6 / NCI 410-13 num. 3-4; 410-08 num. 5
+% Puntos clave: RBAC leyendo rol desde BD/sesión (nunca desde body), verificación
+% de propiedad en usuarios, notas, matrículas y materias, denegación por defecto
+% con HTTP 403 sin filtrar datos, registro ACCESO_DENEGADO y UI adaptada por rol.
+\textit{[PENDIENTE REDACCIÓN PROPIA: explicación técnica y justificación normativa de T1-C06, citando el Listado~\ref{lst:c06} y la Figura~\ref{fig:c06-ui-estudiante}.]}
+
+\lstinputlisting[
+  firstnumber=40,
+  caption={Middleware de control de roles (\texttt{requerirRoles}) y autorización por propiedad sobre usuarios (\texttt{software/src/middleware/autorizacion.js}, líneas 40--89, commit \texttt{6644403}).},
+  label={lst:c06}
+]{listados/ctl_c06_autorizacion.js}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{fig12_ctl_c06_ui_estudiante.png}
+  \caption{Vista restringida para el rol estudiante tras aplicar \texttt{CTL-T1-C06}: sin acceso a administración ni a recursos ajenos. Fuente: \texttt{EV-C3-ENDURE-CTL-T1-C06-05\_ui\_estudiante.png}.}
+  \label{fig:c06-ui-estudiante}
+\end{figure}

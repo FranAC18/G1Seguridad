@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Modelo de amenazas STRIDE aplicado a la superficie IAM del SGA (\texttt{v0.1-repo}). Fuente: \texttt{GRUPO\_2\_DIAGNOSTICO/01\_stride.md}.}
+\label{tab:stride-iam}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}l l X c@{}}
+\toprule
+\textbf{Categoría} & \textbf{Activo} & \textbf{Escenario de amenaza} & \textbf{Control} \\
+\midrule
+Suplantación (S) & Cuentas & Acceso con credenciales ajenas sin MFA ni bloqueo. & C02, C05 \\
+Manipulación (T) & Notas y perfiles & Modificación no autorizada de recursos de terceros. & C06 \\
+Repudio (R) & Auditoría & Dificultad de atribución sin control de sesiones. & C03 \\
+Divulgación (I) & Datos académicos & Consulta indebida de notas o perfiles ajenos. & C06 \\
+Denegación (D) & Disponibilidad & Desactivación de cuentas ajenas sin privilegio. & C06 \\
+Elevación (E) & Admin. & Invocación de funciones administrativas sin rol. & C06 \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,244 @@
+%% ============================================================================
+%% INFORME FINAL — AUDITORÍA Y ENDURECIMIENTO DE LA SEGURIDAD DE UN SOFTWARE PROPIO
+%% Grupo 1 — Tema 1: Gestión de Identidad y Accesos (IAM) — SGA
+%% Plantilla oficial: acmart (sigconf) — NO modificar acmart.cls
+%% Límite de páginas: <= 20 páginas (referencia medio ciclo)
+%% Compilador recomendado en Overleaf: pdfLaTeX (o LuaLaTeX) + BibTeX
+%% ============================================================================
+\documentclass[sigconf,nonacm]{acmart}
+
+% --- Idioma y codificación ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+
+% --- Tablas, figuras y diseño ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{balance}
+
+% --- Rutas de gráficos ---
+\graphicspath{{figuras/}}
+
+% --- Etiquetas en español (alineadas al informe de medio ciclo) ---
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\lstlistingname}{Listado}
+\renewcommand{\refname}{Referencias}
+
+% --- Estilo de citas: APA 7 / author-year del template (Plan C5-09) ---
+% Nota: Si el docente prefiere citas numéricas como en el medio ciclo,
+% basta comentar la línea siguiente (\citestyle{acmauthoryear}).
+\citestyle{acmauthoryear}
+
+% --- Configuración de bloques de código (estilo visual del medio ciclo) ---
+\definecolor{codebg}{RGB}{242,246,252}
+\definecolor{codekw}{RGB}{0,70,160}
+\definecolor{codecomment}{RGB}{90,115,140}
+\definecolor{codestring}{RGB}{150,45,35}
+\definecolor{codenum}{RGB}{120,130,145}
+
+\lstdefinelanguage{JavaScript}{
+  keywords={async, await, break, case, catch, const, continue, default, else,
+            export, false, for, function, if, import, in, let, new, null,
+            require, return, switch, throw, true, try, typeof, var, while},
+  sensitive=true,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+  morestring=[b]",
+  morestring=[b]`
+}
+
+\lstset{
+  language=JavaScript,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecomment}\itshape,
+  stringstyle=\color{codestring},
+  numbers=left,
+  numberstyle=\tiny\color{codenum},
+  numbersep=6pt,
+  stepnumber=1,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  tabsize=2,
+  frame=single,
+  rulecolor=\color{codebg},
+  captionpos=b,
+  inputencoding=utf8,
+  extendedchars=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+           {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {—}{{---}}1 {–}{{--}}1
+}
+
+% --- Encabezados limpios (sin bloque de copyright ACM, igual al medio ciclo) ---
+\settopmatter{printacmref=false, printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+% --- Títulos ---
+\title[Auditoría y endurecimiento IAM de un SGA web]{Auditoría y endurecimiento de la gestión de identidad y accesos (IAM) en un Sistema de Gestión Académica}
+
+% --- Autores (10 integrantes — Grupo 1, ESPOCH FIE) ---
+\author{Bryan Ricardo Andrade Silva}
+\email{ricardo.andrade@espoch.edu.ec}
+\affiliation{%
+  \institution{Escuela Superior Politécnica de Chimborazo (ESPOCH)}
+  \department{Facultad de Informática y Electrónica}
+  \city{Riobamba}
+  \country{Ecuador}
+}
+
+\author{Jordan Macklein Álava Tejena}
+\email{jordan.alava@espoch.edu.ec}
+\affiliation{%
+  \institution{Escuela Superior Politécnica de Chimborazo (ESPOCH)}
+  \department{Facultad de Informática y Electrónica}
+  \city{Riobamba}
+  \country{Ecuador}
+}
+
+\author{Omar Santiago Figueroa Díaz}
+\email{omar.figueroa@espoch.edu.ec}
+\affiliation{%
+  \institution{Escuela Superior Politécnica de Chimborazo (ESPOCH)}
+  \department{Facultad de Informática y Electrónica}
+  \city{Riobamba}
+  \country{Ecuador}
+}
+
+\author{Miguel Ángel Segovia Arriaga}
+\email{miguel.segovia@espoch.edu.ec}
+\affiliation{%
+  \institution{Escuela Superior Politécnica de Chimborazo (ESPOCH)}
+  \department{Facultad de Informática y Electrónica}
+  \city{Riobamba}
+  \country{Ecuador}
+}
+
+\author{Jordy Alexander Caranqui Ilvis}
+\email{jordy.caranqui@espoch.edu.ec}
+\affiliation{%
+  \institution{Escuela Superior Politécnica de Chimborazo (ESPOCH)}
+  \department{Facultad de Informática y Electrónica}
+  \city{Riobamba}
+  \country{Ecuador}
+}
+
+\author{Franklin Noe Acero Camas}
+\email{franklin.acero@espoch.edu.ec}
+\affiliation{%
+  \institution{Escuela Superior Politécnica de Chimborazo (ESPOCH)}
+  \department{Facultad de Informática y Electrónica}
+  \city{Riobamba}
+  \country{Ecuador}
+}
+
+\author{Alex Darwin Lema Palaquibay}
+\email{alexd.lema@espoch.edu.ec}
+\affiliation{%
+  \institution{Escuela Superior Politécnica de Chimborazo (ESPOCH)}
+  \department{Facultad de Informática y Electrónica}
+  \city{Riobamba}
+  \country{Ecuador}
+}
+
+\author{Jefferson Jahyr Jordan Cabrera}
+\email{jefferson.jordan@espoch.edu.ec}
+\affiliation{%
+  \institution{Escuela Superior Politécnica de Chimborazo (ESPOCH)}
+  \department{Facultad de Informática y Electrónica}
+  \city{Riobamba}
+  \country{Ecuador}
+}
+
+\author{Eduardo Patricio Gines Nuñez}
+\email{eduardo.gines@espoch.edu.ec}
+\affiliation{%
+  \institution{Escuela Superior Politécnica de Chimborazo (ESPOCH)}
+  \department{Facultad de Informática y Electrónica}
+  \city{Riobamba}
+  \country{Ecuador}
+}
+
+% ============================================================================
+% AVISO: FALTAN LOS DATOS DEL INTEGRANTE #10 (LANDA, @Angellanda10 — C3).
+% Reemplazar nombre completo y correo institucional antes del PDF final.
+% ============================================================================
+\author{[FALTAN DATOS: Nombre completo de Landa]}
+\email{pendiente.correo@espoch.edu.ec}
+\affiliation{%
+  \institution{Escuela Superior Politécnica de Chimborazo (ESPOCH)}
+  \department{Facultad de Informática y Electrónica}
+  \city{Riobamba}
+  \country{Ecuador}
+}
+
+\renewcommand{\shortauthors}{B. Andrade et al.}
+
+\begin{document}
+
+% --- Resumen (se redacta con palabras propias en secciones/00_resumen.tex) ---
+\begin{abstract}
+\input{secciones/00_resumen}
+\end{abstract}
+
+% --- CCS Concepts (Tema 1: IAM) ---
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10002978.10002991.10002992</concept_id>
+  <concept_desc>Seguridad y privacidad~Autenticación</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10002978.10002991.10002993</concept_id>
+  <concept_desc>Seguridad y privacidad~Control de acceso</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10002978.10003022.10003026</concept_id>
+  <concept_desc>Seguridad y privacidad~Seguridad de aplicaciones web</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Seguridad y privacidad~Autenticación}
+\ccsdesc[500]{Seguridad y privacidad~Control de acceso}
+\ccsdesc[300]{Seguridad y privacidad~Seguridad de aplicaciones web}
+
+\keywords{Gestión de identidad y accesos (IAM), auditoría de seguridad, endurecimiento, TOTP, bcrypt, IDOR/BOLA, ISO/IEC 27002:2022, NIST SP 800-53 Rev. 5, NCI-CGE}
+
+\maketitle
+
+% ============================================================================
+% CUERPO MODULAR DEL INFORME (8 CONTENIDOS OBLIGATORIOS — GUÍA §6)
+% ============================================================================
+\input{secciones/00_introduccion}
+\input{secciones/01_descripcion_software}
+\input{secciones/02_stride_riesgos}
+\input{secciones/03_diagnostico_inicial}
+\input{secciones/04_controles_implementados}
+\input{secciones/05_verificacion}
+\input{secciones/06_matriz_trazabilidad}
+\input{secciones/07_conclusiones_limitaciones}
+\input{secciones/08_enlace_recursos}
+
+% ============================================================================
+% BIBLIOGRAFÍA (APA 7 / author-year con ACM-Reference-Format)
+% Agregar aquí las entradas bibliográficas enviadas por Alex en referencias.bib
+% ============================================================================
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{referencias}
+
+\end{document}

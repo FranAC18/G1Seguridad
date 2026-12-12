@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Matriz de trazabilidad IAM del Grupo 1 (Guía \S8). Los commits y líneas de C3 han sido auditados contra \texttt{main}; las columnas de verificación final se completan al cerrar Gate 4 (\texttt{GRUPO\_4\_VERIFICACION/matriz\_trazabilidad.csv}).}
+\label{tab:matriz-trazabilidad}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l p{2.9cm} c p{2.5cm} l X@{}}
+\toprule
+\textbf{Control} & \textbf{Archivo y línea (\texttt{software/})} & \textbf{SHA} & \textbf{Norma (ISO / NIST / NCI)} & \textbf{Prueba} & \textbf{Resultado ANTES / DESPUÉS (y evidencia)} \\
+\midrule
+T1-C01 (Hash lento) & \texttt{src/auth/password.js:40-111} & \texttt{9856ba6} & ISO 5.17 / IA-5(1) / 410-13 num. 3 & INS-01, ATA-06 & \textbf{Antes:} 12 hashes SHA-1 (40 hex); 3/12 cuentas en ATA-06 (\texttt{EV-C2-INS-04}). \textbf{Después:} \textit{[PENDIENTE C4]}. \\
+\addlinespace[3pt]
+T1-C02 (TOTP MFA) & \texttt{src/auth/totp.js:26-281}; \texttt{src/routes/totp.routes.js:38-153} & \texttt{7b86b4b} & ISO 8.5 / IA-2(1),(2) / 410-13 num. 3 & ATA-04 & \textbf{Antes:} HTTP 200 sin OTP (\texttt{EV-C2-DIAG-ATA-04}). \textbf{Después:} \textit{[PENDIENTE C4]}. \\
+\addlinespace[3pt]
+T1-C03 (Tokens y refresh) & \texttt{src/auth/tokens.js:15-48}; \texttt{src/auth/sesiones.js:181-316} & \texttt{412cb0c} & ISO 8.5 / AC-12, SC-23 / 410-13 num. 12 & ATA-03 & \textbf{Antes:} Access (86\,400\,s) y refresh 200 tras logout (\texttt{EV-C2-DIAG-ATA-03}). \textbf{Después:} \textit{[PENDIENTE C4]}. \\
+\addlinespace[3pt]
+T1-C04 (Sesión única) & \texttt{src/auth/sesiones.js:80-147}; \texttt{src/middleware/autenticacion.js:33-40} & \texttt{d4eaef8} & ISO 5.15 / AC-10 / 410-13 num. 2 & ATA-05 & \textbf{Antes:} 2 sesiones activas simultáneas, ambas HTTP 200 (\texttt{EV-C2-DIAG-ATA-05}). \textbf{Después:} \textit{[PENDIENTE C4]}. \\
+\addlinespace[3pt]
+T1-C05 (Bloqueo) & \texttt{src/auth/bloqueo.js:14-86}; \texttt{src/routes/auth.routes.js:45-56} & \texttt{61c1b3b} & ISO 8.5 / AC-7 / 410-13 num. 3 & ATA-01, ATA-06 & \textbf{Antes:} Sin bloqueo en 50 intentos; enumera usuario (\texttt{EV-C2-DIAG-ATA-01}). \textbf{Después:} \textit{[PENDIENTE C4]}. \\
+\addlinespace[3pt]
+T1-C06 (RBAC / IDOR) & \texttt{src/middleware/autorizacion.js:40-243} & \texttt{6644403} & ISO 5.15, 5.18, 8.3 / AC-3, AC-6 / 410-13 num. 3--4; 410-08 num. 5 & ATA-02 & \textbf{Antes:} 7/7 casos ajenos devolvieron HTTP 200 (\texttt{EV-C2-DIAG-ATA-02}). \textbf{Después:} \textit{[PENDIENTE C4]}. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
