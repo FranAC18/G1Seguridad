@@ -2,7 +2,7 @@
 
 Abre este archivo apenas clones el repositorio para saber **qué ya está hecho**, **qué te toca hacer ahora** y **cómo pedirle ayuda a tu IA sin romper las reglas del proyecto**.
 
-- **Tags congelados publicados:** **`v0.1-repo`** (`2c33c82`, línea base) y **`v0.2-diagnostico`** (`5d7c3ab`, Gate 2 cerrado)
+- **Tags congelados publicados:** **`v0.1-repo`** (`2c33c82`, línea base) · **`v0.2-diagnostico`** (`5d7c3ab`, Gate 2 cerrado) · **`v0.3-endurecimiento`** (`bda48e2`, Gate 3 cerrado)
 - **Aplicación local:** `http://127.0.0.1:3000` (arranque en 1 comando: `.\iniciar.ps1` en Windows o `bash iniciar.sh` en Linux/Kali/macOS)
 - **Guía para IAs:** [`AGENTS.md`](AGENTS.md) (Antigravity, Claude Code, Codex, Cursor, Copilot)
 
@@ -15,8 +15,8 @@ Abre este archivo apenas clones el repositorio para saber **qué ya está hecho*
 | **Gate 0** | — | C1 / DIR | **HECHO** | Repo protegido, CI guardián en verde, 20 etiquetas, 6 hitos, plantillas PR/Issue, reglas y `evidencia_proteccion_main.json` |
 | **Gate 1** | `v0.1-repo` | C1 | **HECHO** | SGA v0.1 completo con Docker 1-clic, 12 usuarios ficticios, 7/7 smoke tests, UI minimalista, diagramas PNG/`.drawio`, `07_mapa_iam.md` y evidencias SHA256 |
 | **Gate 2** | `v0.2-diagnostico` | **C2** | **HECHO** | PR #33 (`5d7c3ab`): STRIDE, matriz de riesgos, `ATA-01..06`, `INS-01`, scripts y evidencias sobre `v0.1-repo` |
-| **Gate 3** | `v0.3-endurecimiento` | **C3** | **EN TURNO (50 % EN `main`)** | `T1-C01` (#32), `T1-C02` (#30) y `T1-C05` (#36) fusionados; faltan `T1-C03`, `T1-C04` y `T1-C06` |
-| **Gate 4** | `v0.4-verificacion` | **C4** | **PENDIENTE DE `v0.3`** | Repetir `ATA-01..06` + `INS-01` antes/después y matriz de trazabilidad final |
+| **Gate 3** | `v0.3-endurecimiento` (`bda48e2`) | **C3** | **HECHO** | 6/6 controles `T1-C01..C06` fusionados y paquete documental publicado |
+| **Gate 4** | `v0.4-verificacion` | **C4** | **HABILITADO** | Repetir `ATA-01..06` + `INS-01` antes/después y matriz de trazabilidad final |
 | **Gate 5** | `v0.9-documento` | **C5** | **PUEDE INICIAR ESQUELETO** | Plantilla `acmart` en `plantilla/`, informe LaTeX (cap. 1–3 desde ya), APA 7 y PDF |
 | **Gate 6** | `v1.0-entrega` | **C6** | **ACTIVA DESDE D7** | Compilatio ≤ 10 %, diapositivas ≤ 12, guion de demo IAM y 2 ensayos |
 
@@ -47,27 +47,24 @@ Abre este archivo apenas clones el repositorio para saber **qué ya está hecho*
 
 ---
 
-### C3 — Omar y Landa *(EN TURNO — Gate 3 → `v0.3-endurecimiento`)*
-**Gate 2 ya cerrado (`v0.2-diagnostico`); pueden fusionar cada control restante tras pasar CI y pruebas.**
+### C3 — Omar y Landa *(COMPLETADO — Gate 3 cerrado en `v0.3-endurecimiento` / `bda48e2`)*
+**Corte congelado:** [release de Gate 3](https://github.com/FranAC18/G1Seguridad/releases/tag/v0.3-endurecimiento).
 
-Controles en `software/` (**3/6 fusionados en `main`, 3/6 pendientes**):
+Controles en `software/` (**6/6 fusionados en `main`**):
 - [x] `T1-C01` (#32 `9856ba6`): hash lento bcrypt coste 12, rehash y política de contraseñas (`software/src/auth/password.js`).
 - [x] `T1-C02` (#30 `7b86b4b`): TOTP obligatorio RFC 6238, enrolamiento QR, cifrado y anti-replay (`software/src/auth/totp.js`).
 - [x] `T1-C05` (#36 `61c1b3b`, incluye UI #34 y evidencias #37): bloqueo temporal 5 fallos / 15 min, `423` + `Retry-After` y mensaje genérico (`software/src/auth/bloqueo.js`).
-- [ ] `T1-C03` (`software/src/auth/tokens.js` + `middleware/autenticacion.js` + `routes/auth.routes.js`): **access token ≤ 15 min** + **refresh opaco ≥ 256 bits hasheado en BD**, rotación de un solo uso, revocación de familia ante reutilización y revocación real en `/logout`.
-- [ ] `T1-C04` (`software/src/auth/sesiones.js` + `middleware/autenticacion.js`): **sesión única por usuario** (nuevo login revoca la sesión previa; token desplazado devuelve `401`).
-- [ ] `T1-C06` (`software/src/middleware/autorizacion.js` + rutas): **RBAC + autorización por objeto** según `GRUPO_1_DEFINICION_SOFTWARE/matriz_roles.csv` (denegar por defecto, `403` sin filtrar datos).
+- [x] `T1-C03` (#43 `412cb0c`; `software/src/auth/tokens.js` + `middleware/autenticacion.js` + `routes/auth.routes.js`): **access token ≤ 15 min** + **refresh opaco ≥ 256 bits hasheado en BD**, rotación de un solo uso, revocación de familia ante reutilización y revocación real en `/logout`.
+- [x] `T1-C04` (#46 `d4eaef8`; `software/src/auth/sesiones.js` + `middleware/autenticacion.js`): **sesión única por usuario** (nuevo login revoca la sesión previa; token desplazado devuelve `401`).
+- [x] `T1-C06` (#48 `6644403`; `software/src/middleware/autorizacion.js` + rutas): **RBAC + autorización por objeto** según `GRUPO_1_DEFINICION_SOFTWARE/matriz_roles.csv` (denegar por defecto, `403` sin filtrar datos).
 
-Entregables faltantes en `GRUPO_3_ENDURECIMIENTO/`:
-- [ ] `01_plan_controles.md`, `02_controles/CTL-T1-C01.md`..`C06.md`, `03_commits.md`, `04_pruebas/`, `config/`, `matriz_trazabilidad.csv`.
-
-> **Prompt listo para tu IA (C3):**
-> *"Lee `AGENTS.md`, `ESTADO_PROYECTO.md`, `GRUPO_1_DEFINICION_SOFTWARE/07_mapa_iam.md` y `matriz_roles.csv`. Soy de la célula C3 (`GRUPO_3_ENDURECIMIENTO/` + `software/`). Vamos a implementar el control `T1-C0X` en su propia rama `c3/<mi-nombre>/feat-ctl-t1-c0x-...`, respetando la arquitectura modular de `software/src/auth/` y `middleware/`, con pruebas automatizadas, `npm run smoke` pasando y su documentación `GRUPO_3_ENDURECIMIENTO/02_controles/CTL-T1-C0X.md`. No mezcles dos controles en un mismo PR."*
+- [x] [Paquete documental de C3](GRUPO_3_ENDURECIMIENTO/README.md) y [handoff a C4](GRUPO_3_ENDURECIMIENTO/05_handoff_c4.md), incorporados por #49–#52.
+- [x] Issues #23 y #25 cerrados. [Salvedades registradas por el DIR](https://github.com/FranAC18/G1Seguridad/pull/52#issuecomment-7660803266).
 
 ---
 
 ### C4 — Jordy y Jordan *(Gate 4 → `v0.4-verificacion`)*
-**Esperar a que C3 congele `v0.3-endurecimiento`. Desde ya pueden preparar el plan y scripts de repetición.**
+**Gate 4 habilitado sobre `v0.3-endurecimiento` (`bda48e2`).** El inicio y los entregables de verificación se siguen en [#66](https://github.com/FranAC18/G1Seguridad/issues/66).
 
 Entregables faltantes en `GRUPO_4_VERIFICACION/`:
 - [ ] `01_plan_verificacion.md` (`ATA → CTL → resultado esperado`).
