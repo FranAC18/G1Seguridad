@@ -16,7 +16,7 @@
 | [`informe/listados/`](informe/listados/) | 6 fragmentos reales extraídos de `software/src/` (`ctl_c01..c06.js`) | Bryan | Completo |
 | [`informe/referencias.bib`](informe/referencias.bib) | Base normativa obligatoria + espacio para referencias APA 7 de Alex | Alex / Bryan | Base normativa lista; faltan refs de Alex |
 | [`02_trazabilidad.md`](02_trazabilidad.md) | Auditoría de commits SHA y `archivo:línea` contra `main` | Bryan | Preliminar C1–C3; cierre tras C4 |
-| `03_checklist_formato.md` | Verificación de plantilla, páginas (≤ 20), APA 7, figuras y refs | Alex | Pendiente |
+| `03_checklist_formato.md` | Verificación de plantilla, páginas (≤ 20), APA 7, figuras y refs | Alex | Completo |
 | `04_compilatio/` | Reporte Compilatio Gate 5 (≤ 10 %) | Alex | Pendiente |
 | `05_enlace_recursos.md` | Enlace Drive `Grupo1_IAM_Recursos` + evidencia de prueba en incógnito | Bryan | Pendiente de enlace de Jordan |
 | `informe_final.pdf` | PDF final compilado desde Overleaf sin warnings ni TODOs | Bryan | Pendiente Gate 5 |
