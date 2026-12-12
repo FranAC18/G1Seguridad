@@ -85,3 +85,6 @@ cuentas del `README.md` raíz. No se copian aquí para no duplicar la fuente.
   contrato 4.2 quedó cubierto por C03/C04 en `main`.
 - **Logout con access vencido:** límite de cliente aceptado; la UI #44
   refresca y luego cierra.
+- **Riesgos residuales aceptados:** tokens en `localStorage` (Tema 2), sin CSP,
+  sin rate limiting general (Tema 4), enrolamiento TOTP en el primer login y
+  dependencia del reloj (±1 paso de 30 s).
