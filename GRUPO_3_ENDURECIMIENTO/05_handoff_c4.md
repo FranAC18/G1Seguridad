@@ -1,10 +1,10 @@
 # 05 — Handoff de C3 a C4 (verificación)
 
-- **Fecha:** 2026-12-11
+- **Fecha:** 2026-12-12
 - **Emisor:** C3 — Omar (`@OmarFProg`) y Landa (`@Angellanda10`)
 - **Receptor:** C4 — Jordy y Jordan
-- **Base para verificar:** `main 6644403` (C06 ya fusionado) más C04 (#46)
-  cuando el DIR lo integre; tag de cierre `v0.3-endurecimiento` (lo crea el DIR).
+- **Base para verificar:** `main d4eaef8` (seis controles fusionados); tag de
+  cierre `v0.3-endurecimiento` (lo crea el DIR).
 - **Regla:** todas las cuentas, contraseñas y secretos TOTP son ficticios de
   laboratorio; no hay datos reales.
 
@@ -75,8 +75,8 @@ cuentas del `README.md` raíz. No se copian aquí para no duplicar la fuente.
 
 ## 6. Límites conocidos
 
-- **C04:** PR #46 rebasado sobre `main 6644403` (head `3b7e3a0`); 7/7 con
-  concurrencia serializada. Pendiente: merge del DIR.
+- **C04:** fusionado en `main` (#46, `d4eaef8`); 7/7 con concurrencia
+  serializada. Pendiente del DIR: tag `v0.3-endurecimiento` y cierre de #23.
 - **C06:** fusionado en `main` (#48, `6644403`); 15/15 y UI por rol verificada
   (evidencias 05–08).
 - **F0-08:** falta la confirmación física de la app TOTP en el teléfono; el

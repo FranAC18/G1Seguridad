@@ -6,6 +6,27 @@
 - **SHA de referencia:** `b5043f5` (software idéntico a `main 270b7b2`)
 - **Entorno:** Node v24.22.1 · npm 11.19.1 · Docker 29.4.1 (Linux) · PostgreSQL 16-alpine
 
+## Gate 3 — verificación sobre `main d4eaef8`
+
+- **Fecha:** 2026-12-12
+- **Base:** `main d4eaef8` (seis controles fusionados)
+- **Flujo:** clon limpio desde GitHub, `cp .env.example .env`, `npm ci`,
+  `npm run reset`, suites y smoke.
+
+| Suite | Comando | Resultado |
+|---|---|---|
+| C01 | `npm run c01` | 8/8 pass |
+| C03 | `npm run c03` | 7/7 pass |
+| C04 | `npm run c04` | 7/7 pass |
+| C02 / IAM | `npm run iam` | 9/9 pass |
+| C05 | `npm run c05` | 16/16 pass |
+| C06 | `npm run c06` | 15/15 pass |
+| Smoke | `npm run smoke` | 7/7 pass |
+| Sintaxis | `npm run check` | exit 0 |
+
+Evidencia: `raw/EV-C3-ENDURE-GATE3-01_clon_limpio.log` y checklist
+`06_gate3_checklist.md`.
+
 ## CTL-T1-C01 — bcrypt, rehash y política de contraseñas
 
 - **Fecha:** 2026-12-10
@@ -261,9 +282,9 @@ Nota: las suites `iam` y `smoke` comparten la misma base; se ejecutan en serie, 
 1. **Gate 2:** cerrado; tag `v0.2-diagnostico` creado. C05 fusionado en `main` (#36, `61c1b3b`); la corrección de hashes UI entró en #40 (`7aeeb65`).
 2. **CODEOWNERS:** resuelto en #29 (`@OmarFProg` y `@Angellanda10` en C3 y `software/`).
 3. **C2:** `ATA-01`, `ATA-06` e `INS-01` ya están en `main` (`5d7c3ab`, PR #33). Los campos "Antes" se citan con ruta y SHA.
-4. **C03/C04/C06:** C03 (`412cb0c`, #43) y C06 (`6644403`, #48) están
-   fusionados en `main`. C04 está en PR #46, rebasado sobre `main 6644403` y
-   con la concurrencia serializada; pendiente de merge del DIR.
+4. **C03/C04/C06:** C03 (`412cb0c`, #43), C04 (`d4eaef8`, #46) y C06
+   (`6644403`, #48) están fusionados en `main`. Gate 3 queda pendiente solo del
+   tag `v0.3-endurecimiento` y del cierre de #23/#25 por el DIR.
 
 ## SHA256 de evidencias
 
@@ -309,6 +330,8 @@ f1812cfd18c0bf09907fd078386d03b0f0519072339dc09da45c9d394b9ccd1e  capturas/EV-C3
 e5630b8e0341ac478f39d60e6c1bf0d23e45a77f07499dae2b792c1a568520e8  raw/EV-C3-ENDURE-CTL-T1-C04-04_ui_dos_navegadores.log
 cc46e2de18d24d66fac292bdb846ea382e3493a27b404639c7b57774d0f8a5e4  raw/EV-C3-ENDURE-CTL-T1-C04-05_rerun.log
 c1355eeecf4c1a5717071460b2ddaa75d59be669760991d282627d1db897ab81  raw/EV-C3-ENDURE-CTL-T1-C04-06_concurrencia.log
+1f553e68c67966fd4929bcf87019d519da207a81f74920782566af420a46db01  raw/EV-C3-ENDURE-GATE3-01_clon_limpio.log
+68c75178c0bbdeae2028a5be2ece4393629cd80e9b783ad91dec2f46b05b38f8  raw/EV-C3-ENDURE-GATE3-02_higiene.log
 ```
 
 ## C06 — permisos de UI y rebase final (2026-12-11)

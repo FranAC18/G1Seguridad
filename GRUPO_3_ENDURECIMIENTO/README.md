@@ -3,7 +3,7 @@
 - **Integrantes:** Omar (backend, subdelegado de integraciones) y Landa (frontend, dueña de CTL-T1-C02).
 - **Misión:** implementar los seis controles mínimos del Tema 1 (`T1-C01..C06`) en `software/`, con un commit atribuido por control, pruebas y evidencia, sin romper el SGA.
 - **Plan marco:** [`01_plan_controles.md`](01_plan_controles.md) (copia operativa de `PlanGeneralGrupo3.txt`, fases F0–F6).
-- **Estado:** F0 cerrado salvo F0-08 (confirmación física de la app TOTP). C01, C02 y C05 están fusionados en `main`: #32 (`9856ba6`), #30 (`7b86b4b`) y #36 (`61c1b3b`). Gate 2 cerrado con tag `v0.2-diagnostico`; la corrección de hashes de la evidencia UI se fusionó en #40 (`7aeeb65`). C03 está fusionado en `main` (`412cb0c`, #43, con UI #44). C04 está publicado en `c3/omar/feat-ctl-t1-c04-sesion-unica` (PR #46), rebasado sobre `main 6644403`, con concurrencia serializada (7/7) y pendiente de merge del DIR. C06 está fusionado en `main` (#48, `6644403`), con suite 15/15 y UI por rol verificada.
+- **Estado:** F0 cerrado salvo F0-08 (confirmación física de la app TOTP). Los seis controles están fusionados en `main`: C01 #32 (`9856ba6`), C02 #30 (`7b86b4b`), C03 #43 (`412cb0c`, con UI #44), C04 #46 (`d4eaef8`), C05 #36 (`61c1b3b`) y C06 #48 (`6644403`). Gate 2 cerrado con tag `v0.2-diagnostico`. Gate 3 tiene el paquete técnico completo; falta que el DIR cree `v0.3-endurecimiento` y cierre #23/#25.
 
 ## Issues de la célula
 
@@ -24,7 +24,7 @@
 | T1-C01 | Hash lento (bcrypt 12), rehash y política | Omar | Fusionado en `main` — #32 (`9856ba6`) |
 | T1-C02 | TOTP obligatorio, QR, anti-replay | Landa | Fusionado en `main` — #30 (`7b86b4b`) |
 | T1-C03 | Access <= 15 min, refresh opaco rotativo | Omar | Fusionado en `main` — #43 (`412cb0c`, incluye UI #44) |
-| T1-C04 | Sesión única por usuario | Omar | PR #46 (`3b7e3a0`, base `6644403`); 7/7; pendiente de merge |
+| T1-C04 | Sesión única por usuario | Omar | Fusionado en `main` — #46 (`d4eaef8`); 7/7 con concurrencia |
 | T1-C05 | Bloqueo 5/15 min, 423 + Retry-After | Omar | Fusionado en `main` — #36 (`61c1b3b`); hashes UI #40 (`7aeeb65`) |
 | T1-C06 | RBAC + autorización por objeto | Omar | Fusionado en `main` — #48 (`6644403`); 15/15 + UI por rol |
 
@@ -42,11 +42,12 @@
 
 - **Gate 2:** cerrado; tag `v0.2-diagnostico` creado y C05 fusionado en `main` (#36, `61c1b3b`). La corrección de hashes UI entró en #40 (`7aeeb65`).
 - **C03:** fusionado en `main` (`412cb0c`, #43) con UI #44 y tope TTL.
-- **C04:** PR #46, rebasado sobre `main 6644403`; suite 7/7 (incluye 5 logins concurrentes → 1 sesión) y regresión completa el 2026-12-11. Pendiente: merge del DIR.
+- **C04:** fusionado en `main` (#46, `d4eaef8`); suite 7/7 (incluye 5 logins concurrentes → 1 sesión) y regresión completa.
 - **C06:** fusionado en `main` (#48, `6644403`); suite 15/15, regresión completa y UI por rol verificada (0 llamadas a `/api/usuarios` sin ser admin).
+- **Gate 3:** paquete técnico completo sobre `main d4eaef8`; pendiente del DIR el tag `v0.3-endurecimiento`, el cierre de #23/#25 y la actualización de `ESTADO_PROYECTO.md`.
 - **C03/C04:** C02 quedó fusionado con las firmas de sesión de v0.1; el contrato 4.2 ya está cubierto por C03/C04.
 - **F0-08:** falta la confirmación física de la app TOTP en el teléfono.
-- **C04 UI:** evidencia de dos navegadores incorporada; el hallazgo SPA quedó corregido por #44, presente en `main 6644403`.
+- **C04 UI:** evidencia de dos navegadores incorporada; el hallazgo SPA quedó corregido por #44, presente en `main d4eaef8`.
 - **C05 UI:** evidencia incorporada en #37 (`431141f`); 4 PNG + 2 logs + README con SHA256 6/6 verificado.
 - **C2:** atendido; `ATA-01..06` e `INS-01` están en `main` (`5d7c3ab`, #33).
 
