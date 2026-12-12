@@ -87,4 +87,5 @@ cuentas del `README.md` raíz. No se copian aquí para no duplicar la fuente.
   refresca y luego cierra.
 - **Riesgos residuales aceptados:** tokens en `localStorage` (Tema 2), sin CSP,
   sin rate limiting general (Tema 4), enrolamiento TOTP en el primer login y
-  dependencia del reloj (±1 paso de 30 s).
+  dependencia del reloj (±1 paso de 30 s). Análisis por control en
+  [`07_limites_y_pendientes.md`](07_limites_y_pendientes.md) §1.
