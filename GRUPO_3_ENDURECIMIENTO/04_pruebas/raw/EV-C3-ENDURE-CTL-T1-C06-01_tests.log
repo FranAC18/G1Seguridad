@@ -1,0 +1,38 @@
+EV-C3-ENDURE-CTL-T1-C06-01 — Suite C06
+Fecha: 2026-12-11
+Estacion: Omar (Windows 10 x64)
+Rama: c3/omar/feat-ctl-t1-c06-autorizacion-objeto
+SHA: ea982aa239c59cd9ae1d683a52426c58592f0be5
+Comando: cd software && npm run c06
+------------------------------------------------------------
+
+> sga-iam-laboratorio@0.1.0 c06
+> node --test tests/c06.test.js
+
+▶ CTL-T1-C06 — RBAC y autorización por objeto
+  ✔ sin token devuelve 401 y no revela recursos (72.3721ms)
+  ✔ estudiante1 no lee notas ajenas y sí la propia (181.308ms)
+  ✔ estudiante1 no edita notas, ni siquiera la propia (192.3638ms)
+  ✔ estudiante1 solo ve su perfil y no puede editar el de otro (207.2449ms)
+  ✔ el body no puede imponer rol, correo ni estado al editar el perfil (57.4683ms)
+  ✔ estudiante1 no accede a auditoría y admin sí (86.2875ms)
+  ✔ estudiante1 solo lee sus matrículas (73.3054ms)
+  ✔ docente1 lee y edita solo sus notas (212.3573ms)
+  ✔ docente1 solo accede a sus materias (65.0482ms)
+  ✔ los listados se filtran por rol y propiedad (83.2649ms)
+  ✔ el detalle de materia no filtra notas de compañeros (116.4831ms)
+  ✔ crear nota valida la materia del docente y no acepta rol del body (217.2538ms)
+  ✔ docente no puede eliminar notas; admin conserva la capacidad (114.0259ms)
+  ✔ un recurso inexistente devuelve 404 sin datos (31.3508ms)
+  ✔ los accesos denegados quedan auditados sin datos del recurso (5.158ms)
+✔ CTL-T1-C06 — RBAC y autorización por objeto (2316.3868ms)
+ℹ tests 15
+ℹ suites 1
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2881.3519
+Codigo de salida del bloque: 0
+SHA: ea982aa239c59cd9ae1d683a52426c58592f0be5

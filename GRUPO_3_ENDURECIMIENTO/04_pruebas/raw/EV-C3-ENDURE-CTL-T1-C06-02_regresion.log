@@ -1,0 +1,38 @@
+EV-C3-ENDURE-CTL-T1-C06-02 — Regresion C01/C03/C02/C05/smoke
+Fecha: 2026-12-11
+Estacion: Omar (Windows 10 x64)
+Rama: c3/omar/feat-ctl-t1-c06-autorizacion-objeto
+SHA: ea982aa239c59cd9ae1d683a52426c58592f0be5
+------------------------------------------------------------
+===== npm run c01 =====
+✔ CTL-T1-C01 — bcrypt, rehash y politica de contrasenas (4120.6278ms)
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+exit=0
+===== npm run c03 =====
+✔ CTL-T1-C03 — tope de ACCESS_TOKEN_TTL (797.8131ms)
+✔ CTL-T1-C03 — tokens, refresh rotativo y logout (5247.6604ms)
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+exit=0
+===== npm run iam =====
+✔ CTL-T1-C02 — TOTP obligatorio, enrolamiento y anti-replay (2663.4296ms)
+ℹ tests 9
+ℹ pass 9
+ℹ fail 0
+exit=0
+===== npm run c05 =====
+✔ CTL-T1-C05 — configuracion del bloqueo (792.3678ms)
+✔ CTL-T1-C05 — bloqueo por correo e IP (2657.2435ms)
+✔ CTL-T1-C05 — login HTTP 423/401 y auditoria (14466.6518ms)
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+exit=0
+===== npm run smoke =====
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+exit=0

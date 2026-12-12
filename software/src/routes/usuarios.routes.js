@@ -3,7 +3,7 @@
 const express = require('express');
 const { query } = require('../config/db');
 const { requerirAutenticacion } = require('../middleware/autenticacion');
-const { requerirRoles, verificarPropiedadRecurso } = require('../middleware/autorizacion');
+const { requerirRoles, autorizarUsuario } = require('../middleware/autorizacion');
 
 const router = express.Router();
 router.use(requerirAutenticacion);
@@ -23,7 +23,7 @@ router.get('/', requerirRoles(['administrador']), async (_req, res, next) => {
 });
 
 // GET /api/usuarios/:id — Objetivo IDOR/BOLA: usuario A consulta perfil de usuario B
-router.get('/:id', verificarPropiedadRecurso('usuarios'), async (req, res, next) => {
+router.get('/:id', autorizarUsuario('leer'), async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id <= 0) {
@@ -45,7 +45,7 @@ router.get('/:id', verificarPropiedadRecurso('usuarios'), async (req, res, next)
 });
 
 // PATCH /api/usuarios/:id — Actualiza datos individuales del perfil (nombre_completo)
-router.patch('/:id', verificarPropiedadRecurso('usuarios'), async (req, res, next) => {
+router.patch('/:id', autorizarUsuario('editar'), async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     const nombreCompleto = String(req.body?.nombre_completo || '').trim();

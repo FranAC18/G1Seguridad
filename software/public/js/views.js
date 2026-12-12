@@ -5,7 +5,7 @@
  */
 import { $, crearBotonIcono, crearInterruptor, badgeRol, badgeNota, filaMensaje } from './ui.js';
 
-function crearFilaNotaEditable(n, { onGuardarInline, onEditarModal, onEliminar, mostrarMateria = true }) {
+function crearFilaNotaEditable(n, { onGuardarInline, onEditarModal, onEliminar, mostrarMateria = true, soloLectura = false }) {
   const tr = document.createElement('tr');
 
   const cId = document.createElement('td');
@@ -37,6 +37,7 @@ function crearFilaNotaEditable(n, { onGuardarInline, onEditarModal, onEliminar, 
   inP1.min = '0';
   inP1.max = '10';
   inP1.value = Number(n.parcial_1).toFixed(2);
+  inP1.disabled = soloLectura;
   inP1.setAttribute('aria-label', `Parcial 1 nota #${n.id}`);
 
   const inP2 = document.createElement('input');
@@ -46,6 +47,7 @@ function crearFilaNotaEditable(n, { onGuardarInline, onEditarModal, onEliminar, 
   inP2.min = '0';
   inP2.max = '10';
   inP2.value = Number(n.parcial_2).toFixed(2);
+  inP2.disabled = soloLectura;
   inP2.setAttribute('aria-label', `Parcial 2 nota #${n.id}`);
 
   const cP1 = document.createElement('td');
@@ -74,38 +76,40 @@ function crearFilaNotaEditable(n, { onGuardarInline, onEditarModal, onEliminar, 
   cObs.textContent = n.observacion || '-';
 
   const cAcc = document.createElement('td');
-  const wrap = document.createElement('div');
-  wrap.className = 'row-actions';
-  wrap.append(
-    crearBotonIcono({
-      icono: 'check',
-      label: `Guardar P1/P2 de nota #${n.id}`,
-      clase: 'icon-btn icon-btn-ghost',
-      onClick: () =>
-        onGuardarInline(n, {
-          parcial_1: Number(inP1.value),
-          parcial_2: Number(inP2.value),
-          observacion: n.observacion || '',
-        }),
-    }),
-    crearBotonIcono({
-      icono: 'edit',
-      label: `Editar detalle nota #${n.id}`,
-      clase: 'icon-btn icon-btn-ghost',
-      onClick: () => onEditarModal(n),
-    })
-  );
-  if (onEliminar) {
-    wrap.appendChild(
+  if (!soloLectura) {
+    const wrap = document.createElement('div');
+    wrap.className = 'row-actions';
+    wrap.append(
       crearBotonIcono({
-        icono: 'trash',
-        label: `Eliminar nota #${n.id}`,
-        clase: 'icon-btn icon-btn-ghost icon-btn-danger',
-        onClick: () => onEliminar(n.id),
+        icono: 'check',
+        label: `Guardar P1/P2 de nota #${n.id}`,
+        clase: 'icon-btn icon-btn-ghost',
+        onClick: () =>
+          onGuardarInline(n, {
+            parcial_1: Number(inP1.value),
+            parcial_2: Number(inP2.value),
+            observacion: n.observacion || '',
+          }),
+      }),
+      crearBotonIcono({
+        icono: 'edit',
+        label: `Editar detalle nota #${n.id}`,
+        clase: 'icon-btn icon-btn-ghost',
+        onClick: () => onEditarModal(n),
       })
     );
+    if (onEliminar) {
+      wrap.appendChild(
+        crearBotonIcono({
+          icono: 'trash',
+          label: `Eliminar nota #${n.id}`,
+          clase: 'icon-btn icon-btn-ghost icon-btn-danger',
+          onClick: () => onEliminar(n.id),
+        })
+      );
+    }
+    cAcc.appendChild(wrap);
   }
-  cAcc.appendChild(wrap);
 
   tr.append(cP1, cP2, cFin, cObs, cAcc);
   return tr;
@@ -229,7 +233,7 @@ export function renderUsuarios(lista, { onToggleActivo, onVerPerfil }) {
   }
 }
 
-export function renderMatriculas(lista, { onEliminar }) {
+export function renderMatriculas(lista, { onEliminar, puedeEliminar = true }) {
   const tbody = $('matriculas-tbody');
   if (!lista.length) {
     filaMensaje(tbody, 6, 'Sin resultados.');
@@ -260,17 +264,19 @@ export function renderMatriculas(lista, { onEliminar }) {
     cEstMat.appendChild(b);
 
     const cAcc = document.createElement('td');
-    const wrap = document.createElement('div');
-    wrap.className = 'row-actions';
-    wrap.appendChild(
-      crearBotonIcono({
-        icono: 'trash',
-        label: `Eliminar matrícula #${m.id}`,
-        clase: 'icon-btn icon-btn-ghost icon-btn-danger',
-        onClick: () => onEliminar(m.id),
-      })
-    );
-    cAcc.appendChild(wrap);
+    if (puedeEliminar) {
+      const wrap = document.createElement('div');
+      wrap.className = 'row-actions';
+      wrap.appendChild(
+        crearBotonIcono({
+          icono: 'trash',
+          label: `Eliminar matrícula #${m.id}`,
+          clase: 'icon-btn icon-btn-ghost icon-btn-danger',
+          onClick: () => onEliminar(m.id),
+        })
+      );
+      cAcc.appendChild(wrap);
+    }
 
     tr.append(cId, cEst, cMat, cPer, cEstMat, cAcc);
     tbody.appendChild(tr);

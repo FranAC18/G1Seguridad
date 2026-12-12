@@ -188,6 +188,11 @@ async function verificarSegundoFactor() {
 }
 
 function sincronizarFiltrosNotas() {
+  const esAdmin = state.perfilData?.usuario?.rol === 'administrador';
+  // Los filtros por persona exponen el catalogo de usuarios: solo admin.
+  $('filtro-nota-estudiante').classList.toggle('hidden', !esAdmin);
+  $('filtro-nota-docente').classList.toggle('hidden', !esAdmin);
+
   const prevCurso = $('filtro-nota-curso').value;
   const prevEst = $('filtro-nota-estudiante').value;
   const prevDoc = $('filtro-nota-docente').value;
@@ -251,17 +256,39 @@ async function cargarPerfil() {
   badge.textContent = u.rol;
 }
 
+/**
+ * CTL-T1-C06: la UI no es la barrera de seguridad, pero oculta la navegación
+ * y las acciones que el servidor va a denegar (403). El rol sale del perfil
+ * validado por el backend, no de un valor del cliente.
+ */
+function aplicarPermisosUi(rol) {
+  const soloAdmin = new Set(['usuarios', 'auditoria']);
+  document.querySelectorAll('.nav-item[data-view]').forEach((btn) => {
+    const permitido = rol === 'administrador' || !soloAdmin.has(btn.dataset.view);
+    btn.classList.toggle('hidden', !permitido);
+  });
+
+  const puedeEditarNotas = rol === 'administrador' || rol === 'docente';
+  $('btn-nueva-nota').classList.toggle('hidden', !puedeEditarNotas);
+  $('btn-nueva-matricula').classList.toggle('hidden', rol !== 'administrador');
+}
+
 async function cargarCatalogosBase() {
-  const [matRes, notasRes, usrRes, mtrRes] = await Promise.allSettled([
+  const esAdmin = state.perfilData?.usuario?.rol === 'administrador';
+  const peticiones = [
     apiFetch('/api/materias'),
     apiFetch('/api/notas'),
-    apiFetch('/api/usuarios'),
     apiFetch('/api/matriculas'),
-  ]);
+  ];
+  // CTL-T1-C06: un no administrador no debe pedir /api/usuarios; el servidor
+  // devuelve 403 y la vista no necesita el catalogo de personas.
+  if (esAdmin) peticiones.push(apiFetch('/api/usuarios'));
+
+  const [matRes, notasRes, mtrRes, usrRes] = await Promise.allSettled(peticiones);
   if (matRes.status === 'fulfilled') state.materias = matRes.value.materias || [];
   if (notasRes.status === 'fulfilled') state.notas = notasRes.value.notas || [];
-  if (usrRes.status === 'fulfilled') state.usuarios = usrRes.value.usuarios || [];
   if (mtrRes.status === 'fulfilled') state.matriculas = mtrRes.value.matriculas || [];
+  state.usuarios = usrRes?.status === 'fulfilled' ? usrRes.value.usuarios || [] : [];
   sincronizarFiltrosNotas();
 }
 
@@ -279,10 +306,15 @@ async function refrescarReportes() {
 }
 
 function callbacksNota() {
+  const rol = state.perfilData?.usuario?.rol;
+  const soloLectura = rol === 'estudiante';
   return {
     onGuardarInline: guardarNotaInline,
     onEditarModal: abrirModalEditarNota,
-    onEliminar: eliminarNota,
+    // CTL-T1-C06: borrar notas es solo de administrador; la UI no ofrece
+    // una accion que el servidor va a denegar.
+    onEliminar: rol === 'administrador' ? eliminarNota : null,
+    soloLectura,
   };
 }
 
@@ -485,7 +517,10 @@ function aplicarFiltroMatriculas(resetPagina = false) {
     : state.matriculas;
   const pag = paginarLista(res, state.paginas.matriculas, POR_PAGINA);
   state.paginas.matriculas = pag.pagina;
-  renderMatriculas(pag.items, { onEliminar: eliminarMatricula });
+  renderMatriculas(pag.items, {
+    onEliminar: eliminarMatricula,
+    puedeEliminar: state.perfilData?.usuario?.rol === 'administrador',
+  });
   renderPaginacion($('matriculas-paginacion'), {
     ...pag,
     onCambiar: (nueva) => {
@@ -555,6 +590,7 @@ async function cargarAuditoria() {
 async function iniciarPanel() {
   try {
     await cargarPerfil();
+    aplicarPermisosUi(state.perfilData.usuario.rol);
     await cargarCatalogosBase();
     $('login-view').classList.add('hidden');
     $('app-view').classList.remove('hidden');

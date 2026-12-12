@@ -64,6 +64,49 @@ UI: single-flight implementado en la rama `c3/landa/feat-ctl-t1-c03-ui-refresh`
 refresh 200 → logout 200; refresh revocado → 401, tokens limpiados y vuelta
 al login. Evidencia: `raw/EV-C3-ENDURE-CTL-T1-C03-06_ui_singleflight.log`.
 
+## CTL-T1-C06 — RBAC y autorización por objeto
+
+- **Fecha:** 2026-12-11
+- **Estación:** Omar (Windows 10 x64)
+- **Rama:** `c3/omar/feat-ctl-t1-c06-autorizacion-objeto`
+- **SHA de referencia:** `36775ec` (base `main 96c2735`)
+- **Entorno:** Node v24.22.1 · npm 11.19.1 · PostgreSQL 16-alpine (`127.0.0.1:5433`)
+
+| Prueba | Comando | Resultado |
+|---|---|---|
+| Suite C06 (15 casos) | `cd software && npm run c06` | **15/15 pass, 0 fail** |
+| Regresión C01 | `cd software && npm run c01` | **8/8 pass, 0 fail** |
+| Regresión C03 | `cd software && npm run c03` | **7/7 pass, 0 fail** |
+| Regresión C02 | `cd software && npm run iam` | **9/9 pass, 0 fail** |
+| Regresión C05 | `cd software && npm run c05` | **16/16 pass, 0 fail** |
+| Smoke base | `cd software && npm run smoke` | **7/7 pass, 0 fail** |
+| Sintaxis | `cd software && npm run check` | exit 0 |
+| Matriz HTTP | `node .tmp/c06_matrix.js` | 403/200/404 según rol y objeto |
+| UI por rol | Chromium headless: estudiante, docente, admin | navegación/acciones correctas; 0 errores de consola; 0 llamadas a `/api/usuarios` desde estudiante |
+| Auditoría | `SELECT ... WHERE evento='ACCESO_DENEGADO'` | 12 filas revisadas, sin datos del recurso |
+
+Casos: notas propias/ajenas, perfiles propios/ajenos, matrículas,
+materias y notas de compañeros, auditoría solo admin, body con
+`rol`/`correo`/`activo`/`docente_id` inyectado, alta de nota por materia,
+404 sin datos y auditoría de cada 403.
+
+Evidencia cruda: `raw/EV-C3-ENDURE-CTL-T1-C06-01_tests.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C06-02_regresion.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C06-03_matriz_http.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C06-04_auditoria.log`.
+
+Ficha: `02_controles/CTL-T1-C06.md`. Matriz de permisos:
+`config/matriz_permisos.md`.
+UI: navegación y acciones por rol verificadas en Chromium headless
+(estudiante, docente y admin) sin errores de consola. El estudiante no
+solicita `/api/usuarios`, no ve filtros de personas, no edita notas y no ve
+acciones de escritura; el docente edita sus notas y no ve Personas/Auditoría.
+Evidencias: `raw/EV-C3-ENDURE-CTL-T1-C06-05_ui_roles.log`,
+`raw/EV-C3-ENDURE-CTL-T1-C06-08_ui_permisos.log`,
+`capturas/EV-C3-ENDURE-CTL-T1-C06-05_ui_estudiante.png`,
+`capturas/EV-C3-ENDURE-CTL-T1-C06-06_ui_admin.png` y
+`capturas/EV-C3-ENDURE-CTL-T1-C06-07_ui_docente.png`.
+
 ## CTL-T1-C05 — Bloqueo temporal por intentos fallidos
 
 - **Fecha:** 2026-12-11
@@ -208,4 +251,24 @@ a9a5ae51b5bae534aa4c821e65cecd6201dca7f008fd92eaa94f90df13e3eff1  raw/EV-C3-ENDU
 9a7289555854fbc841ba26ff2ffbfed388e52b23e382a278605b06e1060b067e  raw/EV-C3-ENDURE-CTL-T1-C03-04_bd_hash.log
 43cd0cb9c9eb46b04b152bdf1f330fc2e4f95175d4973ba31f57ae85bd1c3357  raw/EV-C3-ENDURE-CTL-T1-C03-05_verificar_tokens.log
 b9798f3d7f2ccca5633af68e77dfbc07676f401cd2e17977786b50d709c7708c  raw/EV-C3-ENDURE-CTL-T1-C03-07_ttl_cap.log
+a5f0e7223336dcb4cdb8cad59ef02335f198f7376ffacdf87eceb1d4a7d9eb95  raw/EV-C3-ENDURE-CTL-T1-C06-01_tests.log
+2ff440d8a8502a3e64cdd245f684970f64b875500a0c8860512225d6453cabfe  raw/EV-C3-ENDURE-CTL-T1-C06-02_regresion.log
+575de987e6fc7673de7cb2744f972e998a0cdba843975d05701fc159f9599fd3  raw/EV-C3-ENDURE-CTL-T1-C06-03_matriz_http.log
+cb164a24459532f0819b72fc4486dbf8fe3a8364a2bc94cdec723a4d412cb5fc  raw/EV-C3-ENDURE-CTL-T1-C06-04_auditoria.log
+a2998fda9f065cf13b4655f4772a6e4cdf7550f2329cb55a255aeb875342e140  raw/EV-C3-ENDURE-CTL-T1-C06-05_ui_roles.log
+321b93a22702e06d699c34953e8101288ed99ed62b9311a18f54708ec3de2d8c  capturas/EV-C3-ENDURE-CTL-T1-C06-05_ui_estudiante.png
+b89b04a07142053f3120db0e85df0396f09abd9ffbab4878f00994f35d5b8e3d  capturas/EV-C3-ENDURE-CTL-T1-C06-06_ui_admin.png
+727bb1d2dce1a21c0622f9bd976e660299983c1c25efebb816273e499e08a5c0  capturas/EV-C3-ENDURE-CTL-T1-C06-07_ui_docente.png
+0c26adfde56a5713eee3b54849135f04b5143d0d665ce9375d74348decfc11c5  raw/EV-C3-ENDURE-CTL-T1-C06-08_ui_permisos.log
 ```
+
+## C06 — permisos de UI y rebase final (2026-12-11)
+
+- **HEAD:** `36775ec` sobre `main 96c2735`.
+- **UI:** un no administrador ya no pide `/api/usuarios`; los filtros por
+  estudiante/docente se ocultan; el estudiante ve las notas en solo lectura y
+  sin acciones; el docente conserva edición de sus notas, sin borrar.
+- **Verificación:** tres roles en Chromium headless, 0 errores de consola,
+  0 peticiones a `/api/usuarios` desde estudiante.
+- **Resultados:** `c06` 15/15; `c01` 8/8; `c03` 7/7; `c05` 16/16; `iam` 9/9;
+  `smoke` 7/7; `check` exit 0.
