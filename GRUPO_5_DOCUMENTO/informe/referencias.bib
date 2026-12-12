@@ -1,97 +1,21 @@
 % ============================================================================
 % Referencias bibliográficas — Informe Final Grupo 1 (Tema 1: IAM)
-% Base normativa obligatoria según guía (§10, p. 10) y plan (Anexo A.6).
-% Nota: Alex enviará las referencias académicas adicionales en APA 7 para
-% incorporarlas y normalizarlas en este archivo antes de Gate 5.
+% Unificado y depurado a partir de la base normativa y las entregas APA 7 de
+% Alex Lema (PRs #56 y #57). Cero claves duplicadas; formato compatible con
+% acmart (ACM-Reference-Format.bst + \citestyle{acmauthoryear}).
 % ============================================================================
 
-@standard{iso27002_2022,
-  author       = {{ISO/IEC}},
-  title        = {{ISO/IEC 27002:2022} Information security, cybersecurity and privacy protection --- Information security controls},
-  year         = {2022},
-  organization = {International Organization for Standardization / International Electrotechnical Commission},
-  address      = {Geneva, Switzerland}
-}
-
-@techreport{nist_800_53_r5,
-  author      = {{Joint Task Force}},
-  title       = {Security and Privacy Controls for Information Systems and Organizations},
-  institution = {National Institute of Standards and Technology},
-  type        = {NIST Special Publication},
-  number      = {800-53, Revision 5},
-  year        = {2020},
-  address     = {Gaithersburg, MD, USA},
-  doi         = {10.6028/NIST.SP.800-53r5}
-}
-
-@techreport{nist_800_63b,
-  author      = {Temoshok, David and Fenton, James L. and Choong, Yee-Yin and Lefkovitz, Naomi and Regenscheid, Andrew and Galluzzo, Ryan and Richer, Justin P.},
-  title       = {Digital Identity Guidelines: Authentication and Authenticator Management},
-  institution = {National Institute of Standards and Technology},
-  type        = {NIST Special Publication},
-  number      = {800-63B-4},
-  year        = {2025},
-  address     = {Gaithersburg, MD, USA},
-  doi         = {10.6028/NIST.SP.800-63B-4}
-}
-
-@misc{nci_cge_410,
-  author       = {{Contraloría General del Estado}},
-  title        = {Normas de Control Interno para las entidades, organismos del sector público y de las personas jurídicas de derecho privado que dispongan de recursos públicos --- Grupo 410 Tecnología de la información},
-  year         = {2023},
-  howpublished = {Acuerdo 004-CG-2023, República del Ecuador}
-}
-
-@misc{owasp_top10_2025,
-  author       = {{OWASP Foundation}},
-  title        = {{OWASP Top 10:2025}},
-  year         = {2025},
-  url          = {https://owasp.org/Top10/},
-  note         = {Open Worldwide Application Security Project}
-}
-
-@misc{owasp_cheatsheets,
-  author       = {{OWASP Foundation}},
-  title        = {{OWASP Cheat Sheet Series}: Authentication, Session Management, Authorization and Password Storage},
-  year         = {2025},
-  url          = {https://cheatsheetseries.owasp.org/}
-}
-
-@techreport{rfc6238,
-  author      = {M'Raihi, David and Machani, Salah and Pei, Mingliang and Rydell, Johan},
-  title       = {{TOTP}: Time-Based One-Time Password Algorithm},
-  institution = {Internet Engineering Task Force (IETF)},
-  type        = {RFC},
-  number      = {6238},
-  year        = {2011},
-  doi         = {10.17487/RFC6238}
-}
-
-@misc{coip_ecuador,
-  author       = {{Asamblea Nacional del Ecuador}},
-  title        = {Código Orgánico Integral Penal ({COIP}), Artículo 234: Acceso no consentido a un sistema informático, telemático o de telecomunicaciones},
-  year         = {2014},
-  howpublished = {Registro Oficial Suplemento 180, Ecuador}
-}
-
-
-% ============================================================
-% Referencias - Tema 1: Gestión de identidad y accesos (IAM)
-% Solo fuentes que cubren los controles, la tabla y los ataques del Tema 1
-% Enlaces y DOI verificados el 12 de diciembre de 2026
-% ============================================================
-
-% ---------- 1. Referencias normativas indicadas por el docente (referencias dad en la guía) ----------
+% ---------- 1. Referencias normativas y legales obligatorias (Guía §10-11) ----------
 
 @misc{iso27002_2022,
   author       = {{International Organization for Standardization and International Electrotechnical Commission}},
-  title        = {{ISO/IEC} 27002:2022 -- Information security, cybersecurity and privacy protection -- Information security controls},
+  title        = {{ISO/IEC} 27002:2022 --- Information security, cybersecurity and privacy protection --- Information security controls},
   year         = {2022},
   url          = {https://www.iso.org/standard/75652.html},
-  lastaccessed = {12 de diciembre de 2026}
+  note         = {Consultado el 12 de diciembre de 2026}
 }
 
-@techreport{nist2020sp80053,
+@techreport{nist_800_53_r5,
   author      = {{Joint Task Force}},
   title       = {Security and Privacy Controls for Information Systems and Organizations},
   institution = {National Institute of Standards and Technology},
@@ -102,13 +26,20 @@
   doi         = {10.6028/NIST.SP.800-53r5}
 }
 
-@misc{cge2023nci,
+@misc{nci_cge_410,
   author       = {{Contraloría General del Estado}},
   title        = {Normas de Control Interno para las entidades, organismos del sector público y de las personas jurídicas de derecho privado que dispongan de recursos públicos, grupo 410: Tecnología de la información (Acuerdo No. 004-CG-2023)},
   howpublished = {Registro Oficial Suplemento No. 257, 27 de febrero de 2023, Quito, Ecuador},
   year         = {2023},
   url          = {https://www.gob.ec/regulaciones/acuerdo-no-004-cg-2023-normas-control-interno-entidades-organismos-sector-publico-personas-juridicas-derecho-privado-dispongan-recursos-publicos},
-  lastaccessed = {12 de diciembre de 2026}
+  note         = {Consultado el 12 de diciembre de 2026}
+}
+
+@misc{coip_ecuador,
+  author       = {{Asamblea Nacional del Ecuador}},
+  title        = {Código Orgánico Integral Penal ({COIP}), Artículo 234: Acceso no consentido a un sistema informático, telemático o de telecomunicaciones},
+  howpublished = {Registro Oficial Suplemento No. 180, Quito, Ecuador},
+  year         = {2014}
 }
 
 @misc{owasp_top10_2025,
@@ -116,7 +47,7 @@
   title        = {{OWASP} Top 10:2025},
   year         = {2025},
   url          = {https://top10.owasp.org/2025/},
-  lastaccessed = {12 de diciembre de 2026}
+  note         = {Consultado el 12 de diciembre de 2026}
 }
 
 @misc{owasp_cheatsheets,
@@ -124,46 +55,66 @@
   title        = {{OWASP} Cheat Sheet Series},
   year         = {2026},
   url          = {https://cheatsheetseries.owasp.org/},
-  lastaccessed = {12 de diciembre de 2026}
+  note         = {Consultado el 12 de diciembre de 2026}
 }
 
 % ---------- 2. Guías específicas de la OWASP Cheat Sheet Series ----------
 
 @misc{owasp_cs_password_storage,
-  author       = {{OWASP Cheat Sheet Series}},
-  title        = {Password Storage Cheat Sheet},
+  author       = {{OWASP Foundation}},
+  title        = {Password Storage Cheat Sheet ({OWASP} Cheat Sheet Series)},
   year         = {2026},
   url          = {https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html},
-  lastaccessed = {12 de diciembre de 2026}
+  note         = {Consultado el 12 de diciembre de 2026}
 }
 
 @misc{owasp_cs_session,
-  author       = {{OWASP Cheat Sheet Series}},
-  title        = {Session Management Cheat Sheet},
+  author       = {{OWASP Foundation}},
+  title        = {Session Management Cheat Sheet ({OWASP} Cheat Sheet Series)},
   year         = {2026},
   url          = {https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html},
-  lastaccessed = {12 de diciembre de 2026}
+  note         = {Consultado el 12 de diciembre de 2026}
 }
 
 @misc{owasp_cs_credential_stuffing,
-  author       = {{OWASP Cheat Sheet Series}},
-  title        = {Credential Stuffing Prevention Cheat Sheet},
+  author       = {{OWASP Foundation}},
+  title        = {Credential Stuffing Prevention Cheat Sheet ({OWASP} Cheat Sheet Series)},
   year         = {2026},
   url          = {https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html},
-  lastaccessed = {12 de diciembre de 2026}
+  note         = {Consultado el 12 de diciembre de 2026}
 }
 
 @misc{owasp_cs_authorization,
-  author       = {{OWASP Cheat Sheet Series}},
-  title        = {Authorization Cheat Sheet},
+  author       = {{OWASP Foundation}},
+  title        = {Authorization Cheat Sheet ({OWASP} Cheat Sheet Series)},
   year         = {2026},
   url          = {https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html},
-  lastaccessed = {12 de diciembre de 2026}
+  note         = {Consultado el 12 de diciembre de 2026}
 }
 
-% ---------- 3. Controles mínimos: contraseñas, MFA, tokens ----------
+% ---------- 3. Modelado de amenazas (STRIDE) y controles mínimos IAM ----------
 
-@techreport{nist2025sp80063b4,
+@inproceedings{lohmann2023stride,
+  author    = {Lohmann, Pedro and Albuquerque, Carlos and Machado, Raphael},
+  title     = {Systematic Literature Review of Threat Modeling Concepts},
+  booktitle = {Proceedings of the 9th International Conference on Information Systems Security and Privacy (ICISSP 2023)},
+  pages     = {163--173},
+  year      = {2023},
+  publisher = {SciTePress},
+  doi       = {10.5220/0011783000003405}
+}
+
+@inproceedings{provos1999bcrypt,
+  author    = {Provos, Niels and Mazi\`{e}res, David},
+  title     = {A Future-Adaptable Password Scheme},
+  booktitle = {Proceedings of the 1999 USENIX Annual Technical Conference (FREENIX Track)},
+  pages     = {81--91},
+  year      = {1999},
+  address   = {Monterey, CA, USA},
+  publisher = {USENIX Association}
+}
+
+@techreport{nist_800_63b,
   author      = {Temoshok, David and Fenton, James L. and Choong, Yee-Yin and Lefkovitz, Naomi and Regenscheid, Andrew and Galluzzo, Ryan and Richer, Justin P.},
   title       = {Digital Identity Guidelines: Authentication and Authenticator Management},
   institution = {National Institute of Standards and Technology},
@@ -214,38 +165,40 @@
   doi         = {10.17487/RFC8725}
 }
 
-% ---------- 4. Autorización por objeto (IDOR/BOLA) ----------
+% ---------- 4. Autorización por objeto (IDOR / BOLA) ----------
 
 @misc{owasp_api1_2023,
   author       = {{OWASP Foundation}},
-  title        = {{API1:2023} Broken Object Level Authorization -- {OWASP} {API} Security Top 10},
+  title        = {{API1:2023} Broken Object Level Authorization --- {OWASP} {API} Security Top 10},
   year         = {2023},
   url          = {https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/},
-  lastaccessed = {12 de diciembre de 2026}
+  note         = {Consultado el 12 de diciembre de 2026}
 }
 
 @misc{portswigger_idor,
   author       = {{PortSwigger}},
-  title        = {Insecure direct object references ({IDOR}) -- Web Security Academy},
+  title        = {Insecure direct object references ({IDOR}) --- Web Security Academy},
   year         = {2026},
   url          = {https://portswigger.net/web-security/access-control/idor},
-  lastaccessed = {12 de diciembre de 2026}
+  note         = {Consultado el 12 de diciembre de 2026}
 }
 
-% ---------- 5. Herramientas para los ataques a demostrar ----------
+% ---------- 5. Referencias de herramientas mencionadas en la guía ----------
+% Nota: citar únicamente como referencia metodológica de la guía; el diagnóstico
+% real de C2 se ejecutó con scripts PowerShell en GRUPO_2_DIAGNOSTICO/scripts/.
 
 @misc{portswigger_intruder,
   author       = {{PortSwigger}},
-  title        = {Burp Intruder -- Burp Suite Documentation},
+  title        = {Burp Intruder --- Burp Suite Documentation},
   year         = {2026},
   url          = {https://portswigger.net/burp/documentation/desktop/tools/intruder},
-  lastaccessed = {12 de diciembre de 2026}
+  note         = {Consultado el 12 de diciembre de 2026}
 }
 
 @misc{thc_hydra,
-  author       = {Hauser, Marc (van Hauser) and {The Hacker's Choice}},
-  title        = {{THC-Hydra}: network login cracker},
+  author       = {Hauser, Marc and {The Hacker's Choice}},
+  title        = {{THC-Hydra}: Network Login Cracker},
   year         = {2026},
   url          = {https://github.com/vanhauser-thc/thc-hydra},
-  lastaccessed = {12 de diciembre de 2026}
+  note         = {Consultado el 12 de diciembre de 2026}
 }
