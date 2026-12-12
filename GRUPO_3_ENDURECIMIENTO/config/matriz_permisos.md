@@ -1,7 +1,7 @@
 # Matriz de permisos — API SGA (CTL-T1-C06)
 
 - **Control:** CTL-T1-C06 — RBAC y autorización por objeto
-- **Commit:** `ea982aa`
+- **Commit en `main`:** `6644403` (código API `ea982aa`, UI `36775ec`)
 - **Fuente normativa:** `GRUPO_1_DEFINICION_SOFTWARE/matriz_roles.csv`
 - **Regla:** el rol y el id salen de `req.usuario` (sesión validada en BD).
   Denegar por defecto; un recurso ajeno devuelve `403` sin datos.

@@ -14,6 +14,23 @@
 | CTL-T1-C05 | `61c1b3b` | Omar (`@OmarFProg`) | `c3/omar/feat-ctl-t1-c05-bloqueo` | #36 (fusionado; UI #34, hashes #40) | `software/src/auth/bloqueo.js:14-86`, `software/src/routes/auth.routes.js:45-56`, `software/src/config/env.js:67-70` | `EV-C3-ENDURE-CTL-T1-C05-01..04`, `EV-C3-ENDURE-CTL-T1-C05-UI-*` |
 | CTL-T1-C06 | `6644403` | Omar (`@OmarFProg`) | `c3/omar/feat-ctl-t1-c06-autorizacion-objeto` | #48 (fusionado) | `software/src/middleware/autorizacion.js:40-243`, `software/src/routes/{usuarios,notas,matriculas,materias}.routes.js`, `software/public/js/app.js`, `software/public/js/views.js` | `EV-C3-ENDURE-CTL-T1-C06-01..08` |
 
+## Pruebas por control
+
+Resultados del clon limpio sobre `d4eaef8`
+(`EV-C3-ENDURE-GATE3-01_clon_limpio.log`). #49 y #50 no modifican
+`software/src/`; #50 solo ajusta el setup de `smoke`.
+
+| CTL | Comando | Resultado | Evidencia |
+|---|---|---|---|
+| CTL-T1-C01 | `npm run c01` | 8/8 pass | `EV-C3-ENDURE-CTL-T1-C01-01_tests.log` |
+| CTL-T1-C02 | `npm run iam` | 9/9 pass | `EV-C3-ENDURE-CTL-T1-C02-03_iam_tests.log` |
+| CTL-T1-C03 | `npm run c03` | 7/7 pass | `EV-C3-ENDURE-CTL-T1-C03-01..07` |
+| CTL-T1-C04 | `npm run c04` | 7/7 pass | `EV-C3-ENDURE-CTL-T1-C04-01..06` |
+| CTL-T1-C05 | `npm run c05` | 16/16 pass | `EV-C3-ENDURE-CTL-T1-C05-01..04` |
+| CTL-T1-C06 | `npm run c06` | 15/15 pass | `EV-C3-ENDURE-CTL-T1-C06-01..08` |
+| Regresión | `npm run smoke` | 7/7 pass | `EV-C3-ENDURE-GATE3-01_clon_limpio.log` |
+| Sintaxis | `npm run check` | exit 0 | `EV-C3-ENDURE-GATE3-01_clon_limpio.log` |
+
 ## Procedencia de los SHA
 
 Los SHA de la tabla son los commits fusionados en `main`: un clon normal los

@@ -3,7 +3,7 @@
 - **Integrantes:** Omar (backend, subdelegado de integraciones) y Landa (frontend, dueña de CTL-T1-C02).
 - **Misión:** implementar los seis controles mínimos del Tema 1 (`T1-C01..C06`) en `software/`, con un commit atribuido por control, pruebas y evidencia, sin romper el SGA.
 - **Plan marco:** [`01_plan_controles.md`](01_plan_controles.md) (copia operativa de `PlanGeneralGrupo3.txt`, fases F0–F6).
-- **Estado:** F0 cerrado salvo F0-08 (confirmación física de la app TOTP). Los seis controles están fusionados en `main`: C01 #32 (`9856ba6`), C02 #30 (`7b86b4b`), C03 #43 (`412cb0c`, con UI #44), C04 #46 (`d4eaef8`), C05 #36 (`61c1b3b`) y C06 #48 (`6644403`). Gate 2 cerrado con tag `v0.2-diagnostico`. Gate 3 tiene el paquete técnico completo; falta que el DIR cree `v0.3-endurecimiento` y cierre #23/#25.
+- **Estado:** F0 cerrado salvo F0-08 (confirmación física de la app TOTP). Los seis controles están fusionados en `main`: C01 #32 (`9856ba6`), C02 #30 (`7b86b4b`), C03 #43 (`412cb0c`, con UI #44), C04 #46 (`d4eaef8`), C05 #36 (`61c1b3b`) y C06 #48 (`6644403`). Gate 2 cerrado con tag `v0.2-diagnostico`. Gate 3 tiene el paquete técnico y documental completo en el PR #51; falta que el DIR lo fusione, cree `v0.3-endurecimiento` y cierre #23/#25.
 
 ## Issues de la célula
 
@@ -35,7 +35,11 @@
 - `03_commits.md` (CTL → SHA → integrante → PR → archivo:línea).
 - `04_pruebas/` con logs, capturas y `resultados.md`.
 - `05_handoff_c4.md` con credenciales ficticias, secretos TOTP de laboratorio y comandos.
+- `06_gate3_checklist.md` con el checklist 12.1, CHK-L y salvedades.
+- `07_limites_y_pendientes.md` con el análisis crítico por control y los pendientes.
 - `config/` con políticas, matriz de permisos, variables de entorno y secretos TOTP ficticios.
+- `config/sbom.md` y `config/sbom.csv` con el inventario de dependencias.
+- `config/politicas_sesion_totp.md` con los parámetros de C02/C03/C04.
 - `matriz_trazabilidad.csv` actualizada con `archivo:línea` y commit.
 
 ## Bloqueos actuales

@@ -79,9 +79,11 @@ Flujo del clon limpio: `git clone`, `cp .env.example .env`, `npm ci`,
 
 ## 6. Pendientes exclusivos del DIR
 
-1. Crear el tag anotado `v0.3-endurecimiento` sobre el `main` que resulte de
-   este PR y publicar release notes. No usar `d4eaef8`: no incluye #50.
-2. Asignar #23 y #25 al hito `v0.3-endurecimiento` y cerrarlos como completed.
+1. Revisar y fusionar #51; crear el tag anotado `v0.3-endurecimiento` sobre el
+   `main` que resulte y publicar release notes. No usar `d4eaef8`: no incluye
+   #50 ni este paquete documental.
+2. Cerrar #23 y #25 como completed; C3 ya los asignó al hito
+   `v0.3-endurecimiento`.
 3. Actualizar `ESTADO_PROYECTO.md` (§1 y §3) y `README.md` (línea del semáforo
    de Gates): Gate 3 **HECHO**, C3 **6/6 fusionados**.
 4. Declarar Gate 4 desbloqueado para C4.
@@ -90,7 +92,20 @@ Flujo del clon limpio: `git clone`, `cp .env.example .env`, `npm ci`,
 6. Borrar las ramas remotas ya fusionadas (`c3/landa/fix-ctl-t1-c05-ui-423` y
    `c3/omar/docs-cierre-c05`) si no se necesitan como histórico.
 
-## 7. Límites conocidos
+## 8. Complementarias y salvedades
+
+| Ítem | Estado | Evidencia |
+|---|---|---|
+| C3-C3 SBOM | **Cumplido** | `config/sbom.md`, `config/sbom.csv` (140 paquetes, 0 vulnerabilidades) |
+| C3-C5 códigos de recuperación TOTP | **Diferido post-Gate 3** | `07_limites_y_pendientes.md` §3 |
+| C3-C7 análisis crítico de límites | **Cumplido** | `07_limites_y_pendientes.md` §1 |
+| F0-08 app TOTP física | **Parcial** | Reloj validado; app en teléfono pendiente (`07` §7) |
+| `REGISTRO_IA.md` de C3 | **Pendiente** | Requiere PR a `00_GOBIERNO/` con aprobación del DIR (`07` §7) |
+| Nomenclatura de evidencias sin `ANTES`/`DESPUES` | **Salvedad** | `07_limites_y_pendientes.md` §2 |
+| Revisión externa de #32/#48 | **Salvedad del DIR** | `07_limites_y_pendientes.md` §5 |
+| Hitos de los issues #19–#25 | **Cumplido por C3** | Asignados a `v0.3-endurecimiento` el 2026-12-12 |
+
+## 9. Límites conocidos
 
 - **F0-08:** confirmación física de la app TOTP en teléfono pendiente; reloj
   validado contra `time.windows.com`.
