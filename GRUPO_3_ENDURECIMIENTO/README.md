@@ -24,9 +24,9 @@
 | T1-C01 | Hash lento (bcrypt 12), rehash y política | Omar | Fusionado en `main` — #32 (`9856ba6`) |
 | T1-C02 | TOTP obligatorio, QR, anti-replay | Landa | Fusionado en `main` — #30 (`7b86b4b`) |
 | T1-C03 | Access <= 15 min, refresh opaco rotativo | Omar | Fusionado en `main` — #43 (`412cb0c`, incluye UI #44) |
-| T1-C04 | Sesión única por usuario | Omar | Publicado en rama — PR #46 (`5163978`, base `96c2735`); 7/7 con concurrencia |
+| T1-C04 | Sesión única por usuario | Omar | PR #46 (`3b7e3a0`, base `6644403`); 7/7; pendiente de merge |
 | T1-C05 | Bloqueo 5/15 min, 423 + Retry-After | Omar | Fusionado en `main` — #36 (`61c1b3b`); hashes UI #40 (`7aeeb65`) |
-| T1-C06 | RBAC + autorización por objeto | Omar | Publicado en rama — PR #48 (`36775ec`, base `96c2735`); 15/15 + UI por rol |
+| T1-C06 | RBAC + autorización por objeto | Omar | Fusionado en `main` — #48 (`6644403`); 15/15 + UI por rol |
 
 ## Entregables previstos (Gate 3 — `v0.3-endurecimiento`)
 

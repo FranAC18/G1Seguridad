@@ -4,8 +4,8 @@
 - **Dueño:** Omar (backend)
 - **Revisora:** Landa (UI y revisión cruzada)
 - **Rama:** `c3/omar/feat-ctl-t1-c04-sesion-unica`
-- **Commit de código:** `5163978` (serialización de concurrencia, sobre `55b9fb9`)
-- **Base:** `main 96c2735` (rebase final; C03 + UI #44 integrados)
+- **Commit de código:** `3b7e3a0` (serialización de concurrencia, sobre `1c644e4`)
+- **Base:** `main 6644403` (rebase final; C03, UI #44 y C06 integrados)
 - **Issue:** #23
 - **Norma:** ISO/IEC 27002:2022 5.15 · NIST SP 800-53 Rev. 5 AC-10 ·
   NCI-CGE 410-13 num. 2
@@ -85,7 +85,7 @@ Un TOTP inválido, vencido o reutilizado retorna antes y no toca las sesiones.
 
 ## 4. Pruebas
 
-Commit probado: `5163978`, árbol limpio, Node v24.22.1, PostgreSQL 16.
+Commit probado: `3b7e3a0`, árbol limpio, Node v24.22.1, PostgreSQL 16.
 
 | Prueba | Comando | Resultado |
 |---|---|---|
@@ -126,7 +126,7 @@ C04-11 cinco crearSesionUnica concurrentes -> 1 activa y 1 refresh sin usar
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-05_rerun.log` (revalidación sobre
   `3a6571c`: c04 6/6 y regresión completa)
 - `04_pruebas/raw/EV-C3-ENDURE-CTL-T1-C04-06_concurrencia.log` (head
-  `5163978`: c04 7/7, incluida la prueba concurrente)
+  `3b7e3a0`: c04 7/7, incluida la prueba concurrente)
 
 SHA256 en `04_pruebas/resultados.md`.
 
@@ -161,4 +161,4 @@ baseline posterior sobre `55b9fb9` volvió a pasar.
 - Subplan: `PlanEndurecimento_Grupo_3_Omar.txt` §7 (O-40 a O-47)
 - Decisiones: D-C3-06, D-C3-10, D-C3-14
 - Orden de integración: C01 → C05 → C03 → C04 → C02 → C06
-- Base final: `main 96c2735` (rebase del 2026-12-11)
+- Base final: `main 6644403` (rebase del 2026-12-12)

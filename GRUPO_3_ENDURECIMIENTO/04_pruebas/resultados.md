@@ -112,12 +112,12 @@ Evidencias: `raw/EV-C3-ENDURE-CTL-T1-C06-05_ui_roles.log`,
 - **Fecha:** 2026-12-11
 - **Estación:** Omar (Windows 10 x64)
 - **Rama:** `c3/omar/feat-ctl-t1-c04-sesion-unica`
-- **SHA de referencia:** `55b9fb9` (rebase de `c969f97` sobre main)
-- **Base:** `main 412cb0c` (C03 + UI #44 integrados)
+- **SHA de referencia:** `3b7e3a0` (rebase de `c969f97` sobre main)
+- **Base:** `main 6644403` (C03 + UI #44 + C06 integrados)
 
 | Prueba | Comando | Resultado |
 |---|---|---|
-| Suite C04 | `cd software && npm run c04` | **6/6 pass, 0 fail** |
+| Suite C04 | `cd software && npm run c04` | **7/7 pass, 0 fail** |
 | Revalidación del head `3a6571c` | `npm run reset && npm run c04` | **6/6 pass, 0 fail** |
 | Regresión C01 | `cd software && npm run c01` | **8/8 pass, 0 fail** |
 | Regresión C03 | `cd software && npm run c03` | **7/7 pass, 0 fail** |
@@ -261,9 +261,9 @@ Nota: las suites `iam` y `smoke` comparten la misma base; se ejecutan en serie, 
 1. **Gate 2:** cerrado; tag `v0.2-diagnostico` creado. C05 fusionado en `main` (#36, `61c1b3b`); la corrección de hashes UI entró en #40 (`7aeeb65`).
 2. **CODEOWNERS:** resuelto en #29 (`@OmarFProg` y `@Angellanda10` en C3 y `software/`).
 3. **C2:** `ATA-01`, `ATA-06` e `INS-01` ya están en `main` (`5d7c3ab`, PR #33). Los campos "Antes" se citan con ruta y SHA.
-4. **C03/C04:** C03 está fusionado en `main` (`412cb0c`, #43). C04 está en
-   PR #46, rebasado sobre `main 96c2735` y con la concurrencia serializada;
-   pendiente de revisión y merge del DIR.
+4. **C03/C04/C06:** C03 (`412cb0c`, #43) y C06 (`6644403`, #48) están
+   fusionados en `main`. C04 está en PR #46, rebasado sobre `main 6644403` y
+   con la concurrencia serializada; pendiente de merge del DIR.
 
 ## SHA256 de evidencias
 
@@ -313,7 +313,7 @@ c1355eeecf4c1a5717071460b2ddaa75d59be669760991d282627d1db897ab81  raw/EV-C3-ENDU
 
 ## C06 — permisos de UI y rebase final (2026-12-11)
 
-- **HEAD:** `36775ec` sobre `main 96c2735`.
+- **Fusionado:** #48 (`6644403`); rama `e9d5b63`.
 - **UI:** un no administrador ya no pide `/api/usuarios`; los filtros por
   estudiante/docente se ocultan; el estudiante ve las notas en solo lectura y
   sin acciones; el docente conserva edición de sus notas, sin borrar.
@@ -324,7 +324,7 @@ c1355eeecf4c1a5717071460b2ddaa75d59be669760991d282627d1db897ab81  raw/EV-C3-ENDU
 
 ## C04 — concurrencia y rebase final (2026-12-11)
 
-- **HEAD:** `5163978` sobre `main 96c2735`.
+- **HEAD:** `3b7e3a0` sobre `main 6644403`.
 - **Corrección:** `crearSesionUnica` bloquea la fila del usuario con
   `SELECT ... FOR UPDATE` antes de revocar. Sin el bloqueo, 5 logins
   simultáneos reproducían 5 sesiones activas.
