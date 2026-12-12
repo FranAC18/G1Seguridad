@@ -1,7 +1,7 @@
 # 07 — Límites, salvedades y pendientes de C3
 
 - **Fecha:** 2026-12-12
-- **Base:** `main f1e8cde` + PR #51 (`6f8b4b5`)
+- **Base:** `main ac803ef` (incluye #51) + PR #52 (`fba6928`)
 - **Autor:** Omar — C3 / subdelegado de integraciones (`@OmarFProg`)
 - **Alcance:** análisis crítico de los seis controles, salvedades de evidencia y
   proceso, y pendientes que no puede cerrar C3 por sí solo.
@@ -81,7 +81,7 @@ explícito o autorizar una iteración `v0.3.1` con este control.
 | Títulos de PR fuera de R-03 | 5/6 usan `[C3] C0x — …` en lugar de `[C3] <verbo> …` | Salvedad formal, no reescribir historia |
 | Issues sin hito | #19–#25 no tenían `v0.3-endurecimiento` | Corregido por C3 el 2026-12-12 vía API |
 | `REGISTRO_IA.md` sin filas de C3 | No hay entradas de Omar/Landa | Requiere PR a `00_GOBIERNO/` (propietario DIR); ver §7 |
-| Check-in diario incompleto | 3 comentarios en #19; no existe el issue fijo “Seguimiento diario C3” | Se registra el estado en #51; pendiente crear el issue o documentar la excepción |
+| Check-in diario incompleto | 3 comentarios en #19; no existe el issue fijo “Seguimiento diario C3” | Se registra el estado en #52; pendiente crear el issue o documentar la excepción |
 
 ## 6. Pendientes ejecutados en este paquete
 
@@ -90,7 +90,7 @@ explícito o autorizar una iteración `v0.3.1` con este control.
 - Análisis crítico de límites (`C3-C7`).
 - Sección “Pruebas por control” en `03_commits.md`.
 - Hitos de #19–#25 asignados a `v0.3-endurecimiento`.
-- Salvedades y pendientes documentados en este archivo y en #51.
+- Salvedades y pendientes documentados en este archivo y en #52.
 
 ## 7. Pendientes de C3 posteriores a Gate 3
 
@@ -101,7 +101,7 @@ explícito o autorizar una iteración `v0.3.1` con este control.
 | `REGISTRO_IA.md` de Omar y Landa | Archivo de `00_GOBIERNO/`, requiere PR con aprobación del DIR | P1 |
 | F0-08: app TOTP física | Requiere un teléfono; el reloj ya está validado | P2 |
 | Renombrar evidencias con `ANTES`/`DESPUES` | Rompería SHA256 y enlaces; se prefiere salvedad | P3 |
-| Issue fijo de seguimiento diario | No existía; se usó #19/#51 | P3 |
+| Issue fijo de seguimiento diario | No existía; se usó #19/#52 | P3 |
 
 ### Propuesta de fila para `REGISTRO_IA.md` (Omar)
 
@@ -113,7 +113,7 @@ Landa debe registrar su propia fila; C3 no la redacta por ella.
 
 ## 8. Pendientes exclusivos del DIR
 
-1. Revisar y fusionar #51.
+1. Revisar y fusionar #52.
 2. Crear el tag anotado `v0.3-endurecimiento` sobre el `main` resultante y
    publicar release notes.
 3. Asignar y cerrar #23/#25 en el hito `v0.3-endurecimiento` (el hito ya está
@@ -127,6 +127,6 @@ Landa debe registrar su propia fila; C3 no la redacta por ella.
 
 ## 9. Criterio de cierre de este documento
 
-C3 considera completado su paquete cuando #51 está fusionado, el tag existe y
+C3 considera completado su paquete cuando #52 está fusionado, el tag existe y
 los puntos 1–7 de §8 están registrados. Mientras el tag no exista, Gate 3 no se
 declara cerrado por C3.

@@ -1,7 +1,7 @@
 # 06 — Checklist de Gate 3 (C3)
 
 - **Fecha:** 2026-12-12
-- **Base verificada:** `main f1e8cde` (C01–C06; #49 documentación y #50 setup de `smoke`)
+- **Base verificada:** `main ac803ef` (incluye #51); código de los controles en `f1e8cde`
 - **Emisor:** Omar — C3 / subdelegado de integraciones (`@OmarFProg`)
 - **Revisión técnica:** Landa (`@Angellanda10`) en PR #46 y #48
 - **Alcance:** checklist 12.1 del plan general. El tag y la firma final son del DIR.
@@ -73,15 +73,15 @@ Flujo del clon limpio: `git clone`, `cp .env.example .env`, `npm ci`,
 ## 5. Firma C3
 
 - **Omar (`@OmarFProg`) — C3 / subdelegado de integraciones:** firma la parte
-  técnica de Gate 3 sobre `main f1e8cde` el 2026-12-12.
+  técnica de Gate 3 sobre `main ac803ef` (código `f1e8cde`) el 2026-12-12.
 - **Landa (`@Angellanda10`):** revisión técnica registrada en PR #46 y #48.
   No se le atribuye una firma de Gate 3 que no emitió.
 
 ## 6. Pendientes exclusivos del DIR
 
-1. Revisar y fusionar #51; crear el tag anotado `v0.3-endurecimiento` sobre el
+1. Revisar y fusionar #52; crear el tag anotado `v0.3-endurecimiento` sobre el
    `main` que resulte y publicar release notes. No usar `d4eaef8`: no incluye
-   #50 ni este paquete documental.
+   #50, #51 ni este paquete.
 2. Cerrar #23 y #25 como completed; C3 ya los asignó al hito
    `v0.3-endurecimiento`.
 3. Actualizar `ESTADO_PROYECTO.md` (§1 y §3) y `README.md` (línea del semáforo

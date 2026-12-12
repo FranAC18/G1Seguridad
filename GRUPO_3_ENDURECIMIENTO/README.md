@@ -3,7 +3,7 @@
 - **Integrantes:** Omar (backend, subdelegado de integraciones) y Landa (frontend, dueña de CTL-T1-C02).
 - **Misión:** implementar los seis controles mínimos del Tema 1 (`T1-C01..C06`) en `software/`, con un commit atribuido por control, pruebas y evidencia, sin romper el SGA.
 - **Plan marco:** [`01_plan_controles.md`](01_plan_controles.md) (copia operativa de `PlanGeneralGrupo3.txt`, fases F0–F6).
-- **Estado:** F0 cerrado salvo F0-08 (confirmación física de la app TOTP). Los seis controles están fusionados en `main`: C01 #32 (`9856ba6`), C02 #30 (`7b86b4b`), C03 #43 (`412cb0c`, con UI #44), C04 #46 (`d4eaef8`), C05 #36 (`61c1b3b`) y C06 #48 (`6644403`). Gate 2 cerrado con tag `v0.2-diagnostico`. Gate 3 tiene el paquete técnico y documental completo en el PR #51; falta que el DIR lo fusione, cree `v0.3-endurecimiento` y cierre #23/#25.
+- **Estado:** F0 cerrado salvo F0-08 (confirmación física de la app TOTP). Los seis controles están fusionados en `main`: C01 #32 (`9856ba6`), C02 #30 (`7b86b4b`), C03 #43 (`412cb0c`, con UI #44), C04 #46 (`d4eaef8`), C05 #36 (`61c1b3b`) y C06 #48 (`6644403`). Gate 2 cerrado con tag `v0.2-diagnostico`. #51 fusionado en `ac803ef`; el PR #52 completa SBOM, políticas y límites. Falta que el DIR fusione #52, cree `v0.3-endurecimiento` y cierre #23/#25.
 
 ## Issues de la célula
 
