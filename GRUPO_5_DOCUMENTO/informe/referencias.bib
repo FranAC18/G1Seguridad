@@ -76,65 +76,19 @@
 
 
 % ============================================================
-% 20 referencias adicionales - Principios de diseño de software seguro
+% Referencias - Tema 1: Gestión de identidad y accesos (IAM)
+% Solo fuentes que cubren los controles, la tabla y los ataques del Tema 1
 % Enlaces y DOI verificados el 12 de diciembre de 2026
-% Compatibles con acmart (ACM-Reference-Format) y BibTeX estándar
 % ============================================================
 
-% ---------- Artículos científicos revisados por pares (DOI) ----------
+% ---------- 1. Referencias normativas indicadas por el docente (referencias dad en la guía) ----------
 
-@article{rajapakse2022devsecops,
-  author    = {Rajapakse, Roshan N. and Zahedi, Mansooreh and Babar, M. Ali and Shen, Haifeng},
-  title     = {Challenges and solutions when adopting {DevSecOps}: A systematic review},
-  journal   = {Information and Software Technology},
-  volume    = {141},
-  pages     = {106700},
-  year      = {2022},
-  doi       = {10.1016/j.infsof.2021.106700}
-}
-
-@article{xiong2019threat,
-  author    = {Xiong, Wenjun and Lagerstr{\"o}m, Robert},
-  title     = {Threat modeling -- A systematic literature review},
-  journal   = {Computers \& Security},
-  volume    = {84},
-  pages     = {53--69},
-  year      = {2019},
-  doi       = {10.1016/j.cose.2019.03.010}
-}
-
-@article{tuma2018threat,
-  author    = {Tuma, Katja and Calikli, G{\"u}l and Scandariato, Riccardo},
-  title     = {Threat analysis of software systems: A systematic literature review},
-  journal   = {Journal of Systems and Software},
-  volume    = {144},
-  pages     = {275--294},
-  year      = {2018},
-  doi       = {10.1016/j.jss.2018.06.073}
-}
-
-% ---------- Publicaciones técnicas NIST (DOI) ----------
-
-@techreport{ross2022sp800160,
-  author      = {Ross, Ron and Winstead, Mark and McEvilley, Michael},
-  title       = {Engineering Trustworthy Secure Systems},
-  institution = {National Institute of Standards and Technology},
-  address     = {Gaithersburg, MD, USA},
-  type        = {NIST Special Publication},
-  number      = {800-160 Vol. 1 Rev. 1},
-  year        = {2022},
-  doi         = {10.6028/NIST.SP.800-160v1r1}
-}
-
-@techreport{rose2020zerotrust,
-  author      = {Rose, Scott and Borchert, Oliver and Mitchell, Stu and Connelly, Sean},
-  title       = {Zero Trust Architecture},
-  institution = {National Institute of Standards and Technology},
-  address     = {Gaithersburg, MD, USA},
-  type        = {NIST Special Publication},
-  number      = {800-207},
-  year        = {2020},
-  doi         = {10.6028/NIST.SP.800-207}
+@misc{iso27002_2022,
+  author       = {{International Organization for Standardization and International Electrotechnical Commission}},
+  title        = {{ISO/IEC} 27002:2022 -- Information security, cybersecurity and privacy protection -- Information security controls},
+  year         = {2022},
+  url          = {https://www.iso.org/standard/75652.html},
+  lastaccessed = {12 de diciembre de 2026}
 }
 
 @techreport{nist2020sp80053,
@@ -148,7 +102,97 @@
   doi         = {10.6028/NIST.SP.800-53r5}
 }
 
-% ---------- Estándares IETF (RFC, DOI) ----------
+@misc{cge2023nci,
+  author       = {{Contraloría General del Estado}},
+  title        = {Normas de Control Interno para las entidades, organismos del sector público y de las personas jurídicas de derecho privado que dispongan de recursos públicos, grupo 410: Tecnología de la información (Acuerdo No. 004-CG-2023)},
+  howpublished = {Registro Oficial Suplemento No. 257, 27 de febrero de 2023, Quito, Ecuador},
+  year         = {2023},
+  url          = {https://www.gob.ec/regulaciones/acuerdo-no-004-cg-2023-normas-control-interno-entidades-organismos-sector-publico-personas-juridicas-derecho-privado-dispongan-recursos-publicos},
+  lastaccessed = {12 de diciembre de 2026}
+}
+
+@misc{owasp_top10_2025,
+  author       = {{OWASP Foundation}},
+  title        = {{OWASP} Top 10:2025},
+  year         = {2025},
+  url          = {https://top10.owasp.org/2025/},
+  lastaccessed = {12 de diciembre de 2026}
+}
+
+@misc{owasp_cheatsheets,
+  author       = {{OWASP Foundation}},
+  title        = {{OWASP} Cheat Sheet Series},
+  year         = {2026},
+  url          = {https://cheatsheetseries.owasp.org/},
+  lastaccessed = {12 de diciembre de 2026}
+}
+
+% ---------- 2. Guías específicas de la OWASP Cheat Sheet Series ----------
+
+@misc{owasp_cs_password_storage,
+  author       = {{OWASP Cheat Sheet Series}},
+  title        = {Password Storage Cheat Sheet},
+  year         = {2026},
+  url          = {https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html},
+  lastaccessed = {12 de diciembre de 2026}
+}
+
+@misc{owasp_cs_session,
+  author       = {{OWASP Cheat Sheet Series}},
+  title        = {Session Management Cheat Sheet},
+  year         = {2026},
+  url          = {https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html},
+  lastaccessed = {12 de diciembre de 2026}
+}
+
+@misc{owasp_cs_credential_stuffing,
+  author       = {{OWASP Cheat Sheet Series}},
+  title        = {Credential Stuffing Prevention Cheat Sheet},
+  year         = {2026},
+  url          = {https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html},
+  lastaccessed = {12 de diciembre de 2026}
+}
+
+@misc{owasp_cs_authorization,
+  author       = {{OWASP Cheat Sheet Series}},
+  title        = {Authorization Cheat Sheet},
+  year         = {2026},
+  url          = {https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html},
+  lastaccessed = {12 de diciembre de 2026}
+}
+
+% ---------- 3. Controles mínimos: contraseñas, MFA, tokens ----------
+
+@techreport{nist2025sp80063b4,
+  author      = {Temoshok, David and Fenton, James L. and Choong, Yee-Yin and Lefkovitz, Naomi and Regenscheid, Andrew and Galluzzo, Ryan and Richer, Justin P.},
+  title       = {Digital Identity Guidelines: Authentication and Authenticator Management},
+  institution = {National Institute of Standards and Technology},
+  address     = {Gaithersburg, MD, USA},
+  type        = {NIST Special Publication},
+  number      = {800-63B-4},
+  year        = {2025},
+  doi         = {10.6028/NIST.SP.800-63B-4}
+}
+
+@techreport{rfc9106,
+  author      = {Biryukov, Alex and Dinu, Daniel and Khovratovich, Dmitry and Josefsson, Simon},
+  title       = {Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications},
+  institution = {RFC Editor},
+  type        = {RFC},
+  number      = {9106},
+  year        = {2021},
+  doi         = {10.17487/RFC9106}
+}
+
+@techreport{rfc6238,
+  author      = {M'Raihi, David and Machani, Salah and Pei, Mingliang and Rydell, Johan},
+  title       = {{TOTP}: Time-Based One-Time Password Algorithm},
+  institution = {RFC Editor},
+  type        = {RFC},
+  number      = {6238},
+  year        = {2011},
+  doi         = {10.17487/RFC6238}
+}
 
 @techreport{rfc9700,
   author      = {Lodderstedt, Torsten and Bradley, John and Labunets, Andrey and Fett, Daniel},
@@ -170,102 +214,38 @@
   doi         = {10.17487/RFC8725}
 }
 
-% ---------- Marcos y guías institucionales (URL) ----------
+% ---------- 4. Autorización por objeto (IDOR/BOLA) ----------
 
-@misc{owasp_samm_v2,
+@misc{owasp_api1_2023,
   author       = {{OWASP Foundation}},
-  title        = {{OWASP} Software Assurance Maturity Model ({SAMM}) v2.0: The Model},
-  year         = {2020},
-  url          = {https://owaspsamm.org/model/},
-  lastaccessed = {12 de diciembre de 2026}
-}
-
-@misc{bsimm16,
-  author       = {{Black Duck}},
-  title        = {{BSIMM16}: Building Security In Maturity Model Report},
-  year         = {2026},
-  url          = {https://www.blackduck.com/resources/analyst-reports/bsimm.html},
-  lastaccessed = {12 de diciembre de 2026}
-}
-
-@misc{microsoft_sdl,
-  author       = {{Microsoft}},
-  title        = {Microsoft Security Development Lifecycle ({SDL})},
-  year         = {2024},
-  url          = {https://www.microsoft.com/en-us/securityengineering/sdl},
-  lastaccessed = {12 de diciembre de 2026}
-}
-
-@misc{cisa2023securebydesign,
-  author       = {{Cybersecurity and Infrastructure Security Agency (CISA)}},
-  title        = {Shifting the Balance of Cybersecurity Risk: Principles and Approaches for Secure by Design and Default},
+  title        = {{API1:2023} Broken Object Level Authorization -- {OWASP} {API} Security Top 10},
   year         = {2023},
-  url          = {https://www.cisa.gov/securebydesign},
+  url          = {https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/},
   lastaccessed = {12 de diciembre de 2026}
 }
 
-@misc{owasp_asvs5,
-  author       = {{OWASP Foundation}},
-  title        = {{OWASP} Application Security Verification Standard ({ASVS}) 5.0.0},
-  year         = {2025},
-  url          = {https://asvs.owasp.org/},
-  lastaccessed = {12 de diciembre de 2026}
-}
-
-@misc{owasp_proactive2024,
-  author       = {{OWASP Foundation}},
-  title        = {{OWASP} Top 10 Proactive Controls 2024},
-  year         = {2024},
-  url          = {https://top10proactive.owasp.org/},
-  lastaccessed = {12 de diciembre de 2026}
-}
-
-@misc{owasp_cs_authorization,
-  author       = {{OWASP Cheat Sheet Series}},
-  title        = {Authorization Cheat Sheet},
+@misc{portswigger_idor,
+  author       = {{PortSwigger}},
+  title        = {Insecure direct object references ({IDOR}) -- Web Security Academy},
   year         = {2026},
-  url          = {https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html},
+  url          = {https://portswigger.net/web-security/access-control/idor},
   lastaccessed = {12 de diciembre de 2026}
 }
 
-@misc{owasp_cs_sqli,
-  author       = {{OWASP Cheat Sheet Series}},
-  title        = {{SQL} Injection Prevention Cheat Sheet},
+% ---------- 5. Herramientas para los ataques a demostrar ----------
+
+@misc{portswigger_intruder,
+  author       = {{PortSwigger}},
+  title        = {Burp Intruder -- Burp Suite Documentation},
   year         = {2026},
-  url          = {https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html},
+  url          = {https://portswigger.net/burp/documentation/desktop/tools/intruder},
   lastaccessed = {12 de diciembre de 2026}
 }
 
-@misc{owasp_cs_threatmodeling,
-  author       = {{OWASP Cheat Sheet Series}},
-  title        = {Threat Modeling Cheat Sheet},
+@misc{thc_hydra,
+  author       = {Hauser, Marc (van Hauser) and {The Hacker's Choice}},
+  title        = {{THC-Hydra}: network login cracker},
   year         = {2026},
-  url          = {https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html},
-  lastaccessed = {12 de diciembre de 2026}
-}
-
-@misc{mitre_cwe_top25_2025,
-  author       = {{MITRE Corporation}},
-  title        = {{CWE} Top 25 Most Dangerous Software Weaknesses (2025)},
-  year         = {2025},
-  url          = {https://cwe.mitre.org/top25/},
-  lastaccessed = {12 de diciembre de 2026}
-}
-
-% ---------- Documentación técnica del caso práctico (URL) ----------
-
-@misc{postgresql_rls,
-  author       = {{The PostgreSQL Global Development Group}},
-  title        = {{PostgreSQL} Documentation: Row Security Policies},
-  year         = {2026},
-  url          = {https://www.postgresql.org/docs/current/ddl-rowsecurity.html},
-  lastaccessed = {12 de diciembre de 2026}
-}
-
-@misc{express_security,
-  author       = {{OpenJS Foundation}},
-  title        = {Production Best Practices: Security -- {Express.js}},
-  year         = {2026},
-  url          = {https://expressjs.com/en/advanced/best-practice-security.html},
+  url          = {https://github.com/vanhauser-thc/thc-hydra},
   lastaccessed = {12 de diciembre de 2026}
 }
