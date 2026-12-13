@@ -7,6 +7,17 @@
 - **Alcance ético:** solo `127.0.0.1:3000`, cuentas `@example.test` (D-13).
 - **Referencias:** `GRUPO_1_DEFINICION_SOFTWARE/07_mapa_iam.md`, `08_usuarios_prueba.md`, `matriz_roles.csv`, `coleccion_iam.http`.
 
+## Estado y cierre de Gate 4
+
+Gate 3 está cerrado. La comparación se refiere a `v0.1-repo` (`2c33c82`) y `v0.3-endurecimiento` (`bda48e2`). Las secciones de planificación de abajo son antecedentes. El estado operativo se actualiza en [#66](https://github.com/FranAC18/G1Seguridad/issues/66).
+
+Los resultados reportados por Jordy están en [métricas](03_metricas_comparativas.csv), [tabla comparativa](04_tabla_comparativa.md) y [riesgos residuales](05_riesgo_residual.md), integrados en #70. Jordan consolida la [matriz final](matriz_trazabilidad.csv) y Jordy revisa la correspondencia de cada resultado y sus salvedades.
+
+- [ ] Completar las seis filas con norma, SHA del control, evidencia antes/después y veredicto. Cotejar los commits con [el registro de C3](../GRUPO_3_ENDURECIMIENTO/03_commits.md).
+- [ ] Validar el índice de evidencia y SHA-256. Registrar excepciones de comparabilidad, evidencias pendientes y riesgos residuales.
+- [ ] Entregar a C5 la matriz revisada y a C6 las cifras y los materiales aprobados para la presentación. Registrar ambos enlaces en #66.
+- [ ] Presentar el PR final de C4 al DIR y registrar el corte de Gate 4 después de la revisión.
+
 ## 1. Dependencias y bloqueos
 
 | Depende de | Qué necesitamos | Estado |
