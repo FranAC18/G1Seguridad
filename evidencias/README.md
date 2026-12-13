@@ -4,8 +4,8 @@ Dueño del índice: **C4 (Jordan)**. Cada célula gestiona su subcarpeta sin sup
 
 ## Carpeta de Drive
 
-- **Enlace:** [`Grupo1_IAM_Recursos`](https://drive.google.com/drive/folders/13Oz4PcNFrATAxhaj2f4HQ_i0S_E9LtT0) (subcarpetas `01_evidencias_c4` y `02_videos`).
-- **Estado (2026-12-12):** carpeta creada; **pendiente** subir las evidencias y los videos Plan B, compartir con lectura para "cualquier persona con el enlace" y probar el acceso en incógnito. Hasta entonces no debe darse por verificado.
+- **Enlace:** [`Grupo1_IAM_Recursos`](https://drive.google.com/drive/folders/13Oz4PcNFrATAxhaj2f4HQ_i0S_E9LtT0?usp=sharing) (subcarpetas `01_evidencias_c4` y `02_videos`).
+- **Estado (2026-12-12):** carpeta con permiso de lectura para "cualquier persona con el enlace" (comprobado por la API de Drive) y con `01_evidencias_c4/` cargada (`02_antes_despues/` e `indice_evidencias_c4.csv`). **Pendiente:** confirmar el acceso en una ventana de incógnito, completar `02_videos/` con los videos Plan B (aún no grabados) y cotejar los SHA-256 de lo subido contra el índice.
 - **Integridad:** las evidencias de C4 están en Git (`GRUPO_4_VERIFICACION/02_antes_despues/`) y sus SHA-256 en [`indice_evidencias_c4.csv`](../GRUPO_4_VERIFICACION/06_reportes/indice_evidencias_c4.csv). Los videos (R-08) irán solo en Drive, con su SHA-256 registrado aquí.
 
 ## Convención de nombres (§7.2)
