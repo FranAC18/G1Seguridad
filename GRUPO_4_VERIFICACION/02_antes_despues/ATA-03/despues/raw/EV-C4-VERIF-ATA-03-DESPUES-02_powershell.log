@@ -1,0 +1,47 @@
+﻿==============================================================================
+ATA-03 - Reutilizar tokens tras logout y rotacion (T1-C03)
+==============================================================================
+Fecha y hora local : 2026-12-12 19:17:46 -05:00
+Celula / fase      : C4 / VERIF / momento DESPUES
+Herramienta        : PowerShell 5.1.26100.9711 + modulos C4
+Objetivo           : http://127.0.0.1:3000 (laboratorio local, datos ficticios)
+git HEAD           : ebc7470e52d3740ff689965f240f9f5720f38321
+git describe       : v0.3-endurecimiento-7-gebc7470
+Arbol software/    : HEAD=5078e7098cff343d774434f3e2c4570d5ca22c17 | v0.3-endurecimiento=5078e7098cff343d774434f3e2c4570d5ca22c17 | identicos: si
+[reset] Restaurando el seed ficticio: docker exec sga_iam_app node db/reset.js
+[reset] [DB] Esquema aplicado correctamente desde db/schema.sql
+[reset] [DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[reset] [SEGURIDAD] Hashes migrados a bcrypt: 12
+[reset] [TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+[reset] [DB] Entorno de laboratorio reiniciado en estado limpio.
+Healthcheck        : HTTP 200 {"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
+------------------------------------------------------------------------------
+#001 19:17:56.466 victima POST /api/auth/login -> HTTP 200 (594 ms) login
+      respuesta: {"mfa_required":true,"desafioToken":"tok#2da9a8a3b57e(len=227)"}
+[totp] mfa_required detectado para estudiante4@example.test; resolviendo segundo factor en /api/auth/totp/verificar (codigo no registrado).
+#002 19:17:56.981 victima POST /api/auth/totp/verificar -> HTTP 200 (34 ms) login (TOTP paso 2)
+      respuesta: {"accessToken":"tok#879d5736c79f(len=327)","refreshToken":"tok#a62f9e9bf33f(len=64)","expiraEn":"15m","sesionesActivas":1,"usuario":{"id":10,"nombreCompleto":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante"}}
+Access robado : tok#879d5736c79f(len=327) | expiraEn declarado: 15m
+Refresh robado: tok#a62f9e9bf33f(len=64)
+Vida del access token (exp - iat): 900 s
+------------------------------------------------------------------------------
+#003 19:17:57.070 victima GET /api/auth/perfil [Bearer tok#879d5736c79f(len=327)] -> HTTP 200 (8 ms) uso legitimo antes del logout
+      respuesta: {"usuario":{"id":10,"nombre_completo":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante","totp_habilitado":true,"creado_en":"2026-12-13T00:17:47.650Z"},"sesionesActivas":1}
+#004 19:17:57.105 victima POST /api/auth/logout [Bearer tok#879d5736c79f(len=327)] -> HTTP 200 (14 ms) la victima cierra sesion
+      respuesta: {"ok":true,"mensaje":"Sesion cerrada"}
+------------------------------------------------------------------------------
+El atacante reutiliza los tokens copiados antes del logout:
+#005 19:17:57.143 atacante GET /api/auth/perfil [Bearer tok#879d5736c79f(len=327)] -> HTTP 401 (6 ms) replay del access tras logout
+      respuesta: {"error":"Sesion invalida o expirada","codigo":"sesion_invalida"}
+#006 19:17:57.172 atacante POST /api/auth/refresh -> HTTP 401 (10 ms) replay del refresh tras logout (1er uso)
+      respuesta: {"error":"Refresh token invalido o expirado","codigo":"refresh_invalido"}
+#007 19:17:57.200 atacante POST /api/auth/refresh -> HTTP 401 (10 ms) mismo refresh por segunda vez
+      respuesta: {"error":"Refresh token invalido o expirado","codigo":"refresh_invalido"}
+------------------------------------------------------------------------------
+RESUMEN DE METRICAS (ATA-03)
+  - Codigo HTTP de acceso tras logout: 401 codigo HTTP
+  - Refresh aceptado tras logout: no (HTTP 401) si o no
+  - Refresh reutilizable: no (HTTP 401 y 401) si o no
+  - Vida del access token: 900 segundos
+Fin                : 2026-12-12 19:17:57 -05:00
+==============================================================================

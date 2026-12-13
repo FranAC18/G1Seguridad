@@ -1,0 +1,42 @@
+﻿==============================================================================
+INS-01 - Inspeccion de formato de hashes y estado TOTP en PostgreSQL
+==============================================================================
+Fecha y hora local : 2026-12-12 19:25:07 -05:00
+Celula / fase      : C4 / VERIF / momento DESPUES
+Herramienta        : PowerShell 5.1.26100.9711 + modulos C4
+Objetivo           : http://127.0.0.1:3000 (laboratorio local, datos ficticios)
+git HEAD           : ebc7470e52d3740ff689965f240f9f5720f38321
+git describe       : v0.3-endurecimiento-7-gebc7470
+Arbol software/    : HEAD=5078e7098cff343d774434f3e2c4570d5ca22c17 | v0.3-endurecimiento=5078e7098cff343d774434f3e2c4570d5ca22c17 | identicos: si
+[reset] Restaurando el seed ficticio: docker exec sga_iam_app node db/reset.js
+[reset] [DB] Esquema aplicado correctamente desde db/schema.sql
+[reset] [DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[reset] [SEGURIDAD] Hashes migrados a bcrypt: 12
+[reset] [TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+[reset] [DB] Entorno de laboratorio reiniciado en estado limpio.
+Healthcheck        : HTTP 200 {"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
+------------------------------------------------------------------------------
+[psql] Longitud de hashes
+   longitud | usuarios 
+  ----------+----------
+         60 |       12
+  (1 row)
+  
+[psql] Formato de hashes
+   formato | prefijo | usuarios 
+  ---------+---------+----------
+   bcrypt  | $2b$12$ |       12
+  (1 row)
+  
+[psql] Estado TOTP y cifrado
+   totp_habilitado | prefijo_secreto | usuarios 
+  -----------------+-----------------+----------
+   f               |                 |        1
+   t               | v1:             |       11
+  (2 rows)
+  
+------------------------------------------------------------------------------
+RESUMEN DE METRICAS (INS-01)
+  - Consultas ejecutadas sin exponer secretos: 3 consultas
+Fin                : 2026-12-12 19:25:17 -05:00
+==============================================================================

@@ -13,8 +13,8 @@ Gate 3 está cerrado. La comparación se refiere a `v0.1-repo` (`2c33c82`) y `v0
 
 Los resultados reportados por Jordy están en [métricas](03_metricas_comparativas.csv), [tabla comparativa](04_tabla_comparativa.md) y [riesgos residuales](05_riesgo_residual.md), integrados en #70. Jordan consolida la [matriz final](matriz_trazabilidad.csv) y Jordy revisa la correspondencia de cada resultado y sus salvedades.
 
-- [ ] Completar las seis filas con norma, SHA del control, evidencia antes/después y veredicto. Cotejar los commits con [el registro de C3](../GRUPO_3_ENDURECIMIENTO/03_commits.md).
-- [ ] Validar el índice de evidencia y SHA-256. Registrar excepciones de comparabilidad, evidencias pendientes y riesgos residuales.
+- [x] Completar las seis filas con norma, SHA del control, evidencia antes/después y veredicto. Cotejar los commits con [el registro de C3](../GRUPO_3_ENDURECIMIENTO/03_commits.md).
+- [x] Validar el índice de evidencia y SHA-256 (39 de 39 coinciden con los archivos de `02_antes_despues/`; el resumen original de 38 se reconcilia en #72). Registrar excepciones de comparabilidad, evidencias pendientes y riesgos residuales.
 - [ ] Entregar a C5 la matriz revisada y a C6 las cifras y los materiales aprobados para la presentación. Registrar ambos enlaces en #66.
 - [ ] Presentar el PR final de C4 al DIR y registrar el corte de Gate 4 después de la revisión.
 

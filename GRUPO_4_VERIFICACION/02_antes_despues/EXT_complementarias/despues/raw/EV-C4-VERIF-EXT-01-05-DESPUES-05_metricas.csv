@@ -1,0 +1,6 @@
+﻿"Prueba","Metrica","Valor","Unidad","Estado","Evidencia"
+"EXT-01","PATCH /api/usuarios/8 y /12/estado como estudiante1","HTTP 403 y 403","codigo HTTP","Observado","GRUPO_4_VERIFICACION/02_antes_despues/EXT_complementarias/despues/raw/EV-C4-VERIF-EXT-01-05-DESPUES-02_powershell.log"
+"EXT-02","Notas visibles en GET /api/materias/1 para estudiante1","1","filas","Observado","GRUPO_4_VERIFICACION/02_antes_despues/EXT_complementarias/despues/raw/EV-C4-VERIF-EXT-01-05-DESPUES-02_powershell.log"
+"EXT-03","Totales devueltos en listados a estudiante1","notas=2; matriculas=2","filas","Observado","GRUPO_4_VERIFICACION/02_antes_despues/EXT_complementarias/despues/raw/EV-C4-VERIF-EXT-01-05-DESPUES-02_powershell.log"
+"EXT-04","POST /api/auth/refresh de cuenta desactivada","HTTP 401","codigo HTTP","Observado","GRUPO_4_VERIFICACION/02_antes_despues/EXT_complementarias/despues/raw/EV-C4-VERIF-EXT-01-05-DESPUES-02_powershell.log"
+"EXT-05","Respuesta login cuenta inactiva","HTTP 401: {""error"":""Credenciales invalidas""}","respuesta","Observado","GRUPO_4_VERIFICACION/02_antes_despues/EXT_complementarias/despues/raw/EV-C4-VERIF-EXT-01-05-DESPUES-02_powershell.log"
