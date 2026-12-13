@@ -14,7 +14,7 @@
 .\GRUPO_4_VERIFICACION\06_reportes\scripts\ejecutar_verificacion.ps1 -Solo EXT-06 -Sobrescribir
 ```
 
-## Después (observado, 2026-12-12 19:34)
+## Después (observado, 2026-12-12 19:41)
 
 - **Rotación legítima (`R1 → R2`):** `POST /api/auth/refresh` devolvió `HTTP 200` con un nuevo par (`A2`, `R2 ≠ R1`).
 - **Invalidación de `A1`:** `GET /api/auth/perfil` con `A1` → `HTTP 401 (sesion_invalida)`.
@@ -27,3 +27,4 @@
 - `despues/raw/EV-C4-VERIF-EXT-06-DESPUES-02_powershell.log`
 - `despues/raw/EV-C4-VERIF-EXT-06-DESPUES-03_peticiones.csv`
 - `despues/raw/EV-C4-VERIF-EXT-06-DESPUES-05_metricas.csv`
+- `despues/capturas/EV-C4-VERIF-EXT-06-DESPUES-01_consola.png`
