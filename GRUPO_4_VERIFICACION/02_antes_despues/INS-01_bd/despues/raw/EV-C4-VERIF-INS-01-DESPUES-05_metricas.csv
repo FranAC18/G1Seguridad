@@ -1,0 +1,2 @@
+﻿"Prueba","Metrica","Valor","Unidad","Estado","Evidencia"
+"INS-01","Consultas ejecutadas sin exponer secretos","3","consultas","Observado","GRUPO_4_VERIFICACION/02_antes_despues/INS-01_bd/despues/raw/EV-C4-VERIF-INS-01-DESPUES-02_powershell.log"

@@ -1,0 +1,4 @@
+﻿"Prueba","Metrica","Valor","Unidad","Estado","Evidencia"
+"ATA-06","Cuentas accedidas con la contrasena filtrada","0 de 12","cuentas","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-06/despues/raw/EV-C4-VERIF-ATA-06-DESPUES-02_powershell.log"
+"ATA-06","Cuentas accedidas (detalle)","ninguna","correos ficticios","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-06/despues/raw/EV-C4-VERIF-ATA-06-DESPUES-02_powershell.log"
+"ATA-06","Respuestas por codigo HTTP","HTTP 200: 1; HTTP 401: 5; HTTP 423: 6","de 12 intentos","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-06/despues/raw/EV-C4-VERIF-ATA-06-DESPUES-02_powershell.log"

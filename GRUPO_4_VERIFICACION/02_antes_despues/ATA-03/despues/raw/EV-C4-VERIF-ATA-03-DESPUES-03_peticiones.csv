@@ -1,0 +1,8 @@
+﻿"n","hora","actor","metodo","ruta","token","http","ms","nota","respuesta"
+"1","19:17:56.466","victima","POST","/api/auth/login","","200","594","login","{""mfa_required"":true,""desafioToken"":""tok#2da9a8a3b57e(len=227)""}"
+"2","19:17:56.981","victima","POST","/api/auth/totp/verificar","","200","34","login (TOTP paso 2)","{""accessToken"":""tok#879d5736c79f(len=327)"",""refreshToken"":""tok#a62f9e9bf33f(len=64)"",""expiraEn"":""15m"",""sesionesActivas"":1,""usuario"":{""id"":10,""nombreCompleto"":""Daniela Vera"",""correo"":""estudiante4@example.test"",""rol"":""estudiante""}}"
+"3","19:17:57.070","victima","GET","/api/auth/perfil","tok#879d5736c79f(len=327)","200","8","uso legitimo antes del logout","{""usuario"":{""id"":10,""nombre_completo"":""Daniela Vera"",""correo"":""estudiante4@example.test"",""rol"":""estudiante"",""totp_habilitado"":true,""creado_en"":""2026-12-13T00:17:47.650Z""},""sesionesActivas"":1}"
+"4","19:17:57.105","victima","POST","/api/auth/logout","tok#879d5736c79f(len=327)","200","14","la victima cierra sesion","{""ok"":true,""mensaje"":""Sesion cerrada""}"
+"5","19:17:57.143","atacante","GET","/api/auth/perfil","tok#879d5736c79f(len=327)","401","6","replay del access tras logout","{""error"":""Sesion invalida o expirada"",""codigo"":""sesion_invalida""}"
+"6","19:17:57.172","atacante","POST","/api/auth/refresh","","401","10","replay del refresh tras logout (1er uso)","{""error"":""Refresh token invalido o expirado"",""codigo"":""refresh_invalido""}"
+"7","19:17:57.200","atacante","POST","/api/auth/refresh","","401","10","mismo refresh por segunda vez","{""error"":""Refresh token invalido o expirado"",""codigo"":""refresh_invalido""}"

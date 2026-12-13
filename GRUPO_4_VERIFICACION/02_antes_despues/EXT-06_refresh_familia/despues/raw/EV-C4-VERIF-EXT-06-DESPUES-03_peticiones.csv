@@ -1,0 +1,8 @@
+﻿"n","hora","actor","metodo","ruta","token","http","ms","nota","respuesta"
+"1","19:34:36.561","victima","POST","/api/auth/login","","200","804","login","{""mfa_required"":true,""desafioToken"":""tok#f5d8f78af473(len=227)""}"
+"2","19:34:37.873","victima","POST","/api/auth/totp/verificar","","200","46","login (TOTP paso 2)","{""accessToken"":""tok#672d85ee0dcd(len=327)"",""refreshToken"":""tok#fee183c84a3e(len=64)"",""expiraEn"":""15m"",""sesionesActivas"":1,""usuario"":{""id"":10,""nombreCompleto"":""Daniela Vera"",""correo"":""estudiante4@example.test"",""rol"":""estudiante""}}"
+"3","19:34:38.068","victima","POST","/api/auth/refresh","","200","33","rotacion legitima R1 -> R2","{""accessToken"":""tok#c3b96580fbca(len=327)"",""refreshToken"":""tok#36ef0697caf5(len=64)"",""expiraEn"":""15m""}"
+"4","19:34:38.238","atacante","GET","/api/auth/perfil","tok#672d85ee0dcd(len=327)","401","23","uso de access previo A1 tras rotacion","{""error"":""Sesion invalida o expirada"",""codigo"":""sesion_invalida""}"
+"5","19:34:38.362","atacante","POST","/api/auth/refresh","","401","26","reutilizacion de R1 ya rotado (dispara revocacion de familia)","{""error"":""Refresh token reutilizado"",""codigo"":""refresh_reutilizado""}"
+"6","19:34:38.516","victima","POST","/api/auth/refresh","","401","27","intento de usar R2 tras revocacion de familia","{""error"":""Refresh token invalido o expirado"",""codigo"":""refresh_invalido""}"
+"7","19:34:38.602","victima","GET","/api/auth/perfil","tok#c3b96580fbca(len=327)","401","10","intento de usar A2 tras revocacion de familia","{""error"":""Sesion invalida o expirada"",""codigo"":""sesion_invalida""}"

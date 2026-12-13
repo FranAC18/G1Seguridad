@@ -1,0 +1,41 @@
+﻿==============================================================================
+ATA-04 - Bypass de TOTP y anti-replay real (T1-C02)
+==============================================================================
+Fecha y hora local : 2026-12-12 19:19:33 -05:00
+Celula / fase      : C4 / VERIF / momento DESPUES
+Herramienta        : PowerShell 5.1.26100.9711 + modulos C4
+Objetivo           : http://127.0.0.1:3000 (laboratorio local, datos ficticios)
+git HEAD           : ebc7470e52d3740ff689965f240f9f5720f38321
+git describe       : v0.3-endurecimiento-7-gebc7470
+Arbol software/    : HEAD=5078e7098cff343d774434f3e2c4570d5ca22c17 | v0.3-endurecimiento=5078e7098cff343d774434f3e2c4570d5ca22c17 | identicos: si
+[reset] Restaurando el seed ficticio: docker exec sga_iam_app node db/reset.js
+[reset] [DB] Esquema aplicado correctamente desde db/schema.sql
+[reset] [DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[reset] [SEGURIDAD] Hashes migrados a bcrypt: 12
+[reset] [TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+[reset] [DB] Entorno de laboratorio reiniciado en estado limpio.
+Healthcheck        : HTTP 200 {"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
+------------------------------------------------------------------------------
+Paso 1: login solo con contrasena (estudiante5).
+#001 19:19:44.186 atacante POST /api/auth/login -> HTTP 200 (602 ms) sin codigo TOTP
+      respuesta: {"mfa_required":true,"desafioToken":"tok#5b8f20f2fd60(len=227)"}
+------------------------------------------------------------------------------
+Paso 2: prueba anti-replay en la misma ventana de 30 s.
+#002 19:19:44.702 victima POST /api/auth/totp/verificar -> HTTP 200 (36 ms) TOTP real, 1er uso
+      respuesta: {"accessToken":"tok#db0aa435c3d9(len=328)","refreshToken":"tok#6063aa11e1b0(len=64)","expiraEn":"15m","sesionesActivas":1,"usuario":{"id":11,"nombreCompleto":"Gabriel Ortiz","correo":"estudiante5@example.test","rol":"estudiante"}}
+#003 19:19:45.326 atacante POST /api/auth/login -> HTTP 200 (601 ms) nuevo desafio para replay
+      respuesta: {"mfa_required":true,"desafioToken":"tok#f55cb8dcda75(len=227)"}
+#004 19:19:45.355 atacante POST /api/auth/totp/verificar -> HTTP 401 (12 ms) mismo codigo, 2do uso (anti-replay)
+      respuesta: {"error":"Codigo invalido o expirado"}
+------------------------------------------------------------------------------
+Paso 3: cuenta sin TOTP configurado (estudiante6) debe exigir enrolamiento.
+#005 19:19:46.017 usuario POST /api/auth/login -> HTTP 200 (631 ms) enrolamiento requerido
+      respuesta: {"mfa_enrolamiento_requerido":true,"desafioToken":"tok#b6e720f84796(len=227)","otpauthUri":"tok#74f63add0ace(len=112)","qrDataUrl":"tok#b2128b63e750(len=3370)"}
+------------------------------------------------------------------------------
+RESUMEN DE METRICAS (ATA-04)
+  - Enrolamiento obligatorio en cuenta nueva: si (HTTP 200) si o no
+  - Acceso sin codigo TOTP: no (HTTP 200) si o no
+  - Servidor responde mfa_required: si si o no
+  - Mismo codigo aceptado dos veces: no (HTTP 200 y 401) si o no
+Fin                : 2026-12-12 19:19:46 -05:00
+==============================================================================

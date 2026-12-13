@@ -1,0 +1,4 @@
+﻿"Prueba","Metrica","Valor","Unidad","Estado","Evidencia"
+"ATA-05","Sesiones activas simultaneas (segun API)","1","sesiones","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-05/despues/raw/EV-C4-VERIF-ATA-05-DESPUES-02_powershell.log"
+"ATA-05","Tokens que siguen funcionando tras 2 logins","1 de 2","tokens","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-05/despues/raw/EV-C4-VERIF-ATA-05-DESPUES-02_powershell.log"
+"ATA-05","Codigo HTTP del token de primera sesion","401","codigo HTTP","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-05/despues/raw/EV-C4-VERIF-ATA-05-DESPUES-02_powershell.log"

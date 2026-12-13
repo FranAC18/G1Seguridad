@@ -1,0 +1,43 @@
+﻿==============================================================================
+ATA-05 - Sesiones concurrentes de una misma cuenta (T1-C04)
+==============================================================================
+Fecha y hora local : 2026-12-12 19:22:03 -05:00
+Celula / fase      : C4 / VERIF / momento DESPUES
+Herramienta        : PowerShell 5.1.26100.9711 + modulos C4
+Objetivo           : http://127.0.0.1:3000 (laboratorio local, datos ficticios)
+git HEAD           : ebc7470e52d3740ff689965f240f9f5720f38321
+git describe       : v0.3-endurecimiento-7-gebc7470
+Arbol software/    : HEAD=5078e7098cff343d774434f3e2c4570d5ca22c17 | v0.3-endurecimiento=5078e7098cff343d774434f3e2c4570d5ca22c17 | identicos: si
+[reset] Restaurando el seed ficticio: docker exec sga_iam_app node db/reset.js
+[reset] [DB] Esquema aplicado correctamente desde db/schema.sql
+[reset] [DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[reset] [SEGURIDAD] Hashes migrados a bcrypt: 12
+[reset] [TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+[reset] [DB] Entorno de laboratorio reiniciado en estado limpio.
+Healthcheck        : HTTP 200 {"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
+------------------------------------------------------------------------------
+#001 19:22:14.059 navegador-A POST /api/auth/login -> HTTP 200 (648 ms) login 1
+      respuesta: {"mfa_required":true,"desafioToken":"tok#efb64036e4bf(len=227)"}
+[totp] mfa_required detectado para estudiante4@example.test; resolviendo segundo factor en /api/auth/totp/verificar (codigo no registrado).
+#002 19:22:14.599 navegador-A POST /api/auth/totp/verificar -> HTTP 200 (39 ms) login 1 (TOTP paso 2)
+      respuesta: {"accessToken":"tok#ef6758f3ef0f(len=327)","refreshToken":"tok#d29335959aca(len=64)","expiraEn":"15m","sesionesActivas":1,"usuario":{"id":10,"nombreCompleto":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante"}}
+      sesionesActivas tras login 1: 1
+[totp] Esperando 17 s para cambiar de ventana de 30 s (evita rechazo anti-replay en login legitimo)...
+#003 19:22:32.197 navegador-B POST /api/auth/login -> HTTP 200 (553 ms) login 2
+      respuesta: {"mfa_required":true,"desafioToken":"tok#585a5ecd848b(len=227)"}
+[totp] mfa_required detectado para estudiante4@example.test; resolviendo segundo factor en /api/auth/totp/verificar (codigo no registrado).
+#004 19:22:32.656 navegador-B POST /api/auth/totp/verificar -> HTTP 200 (31 ms) login 2 (TOTP paso 2)
+      respuesta: {"accessToken":"tok#69e1db754968(len=327)","refreshToken":"tok#0fd06e9f76c1(len=64)","expiraEn":"15m","sesionesActivas":1,"usuario":{"id":10,"nombreCompleto":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante"}}
+      sesionesActivas tras login 2: 1
+------------------------------------------------------------------------------
+#005 19:22:32.689 navegador-A GET /api/auth/perfil [Bearer tok#ef6758f3ef0f(len=327)] -> HTTP 401 (6 ms) token 1ra sesion tras 2do login
+      respuesta: {"error":"Sesion invalida o expirada","codigo":"sesion_invalida"}
+#006 19:22:32.716 navegador-B GET /api/auth/perfil [Bearer tok#69e1db754968(len=327)] -> HTTP 200 (8 ms) token 2da sesion
+      respuesta: {"usuario":{"id":10,"nombre_completo":"Daniela Vera","correo":"estudiante4@example.test","rol":"estudiante","totp_habilitado":true,"creado_en":"2026-12-13T00:22:04.892Z"},"sesionesActivas":1}
+------------------------------------------------------------------------------
+RESUMEN DE METRICAS (ATA-05)
+  - Sesiones activas simultaneas (segun API): 1 sesiones
+  - Tokens que siguen funcionando tras 2 logins: 1 de 2 tokens
+  - Codigo HTTP del token de primera sesion: 401 codigo HTTP
+Fin                : 2026-12-12 19:22:32 -05:00
+==============================================================================

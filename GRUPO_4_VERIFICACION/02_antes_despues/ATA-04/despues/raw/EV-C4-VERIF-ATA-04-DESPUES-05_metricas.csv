@@ -1,0 +1,5 @@
+﻿"Prueba","Metrica","Valor","Unidad","Estado","Evidencia"
+"ATA-04","Enrolamiento obligatorio en cuenta nueva","si (HTTP 200)","si o no","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-04/despues/raw/EV-C4-VERIF-ATA-04-DESPUES-02_powershell.log"
+"ATA-04","Acceso sin codigo TOTP","no (HTTP 200)","si o no","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-04/despues/raw/EV-C4-VERIF-ATA-04-DESPUES-02_powershell.log"
+"ATA-04","Servidor responde mfa_required","si","si o no","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-04/despues/raw/EV-C4-VERIF-ATA-04-DESPUES-02_powershell.log"
+"ATA-04","Mismo codigo aceptado dos veces","no (HTTP 200 y 401)","si o no","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-04/despues/raw/EV-C4-VERIF-ATA-04-DESPUES-02_powershell.log"
