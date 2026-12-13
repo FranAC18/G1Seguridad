@@ -1,0 +1,28 @@
+prueba,metrica,valor_v0_1,valor_v0_3,delta,unidad,fuente_evidencia
+ATA-01,Intentos hasta bloqueo,sin bloqueo en 50,6,sin bloqueo -> bloqueo al 6,intentos,EV-C4-VERIF-ATA-01-DESPUES-02_powershell
+ATA-01,Respuestas por codigo HTTP,HTTP 200: 1; HTTP 401: 49,HTTP 401: 5; HTTP 423: 45,-,de 50 intentos,EV-C4-VERIF-ATA-01-DESPUES-02_powershell
+ATA-01,Acceso obtenido con la contrasena valida,si (posicion 50),no,-,si o no,EV-C4-VERIF-ATA-01-DESPUES-02_powershell
+ATA-01,Velocidad de prueba,2062.4,667.6,-,intentos por minuto,EV-C4-VERIF-ATA-01-DESPUES-02_powershell
+ATA-02,Casos ajenos o reservados con HTTP 200,7 de 7,0 de 7,-7,recursos,EV-C4-VERIF-ATA-02-DESPUES-02_powershell
+ATA-02,Solicitud de escritura sobre recurso ajeno,HTTP 200,HTTP 403,-,codigo HTTP,EV-C4-VERIF-ATA-02-DESPUES-02_powershell
+ATA-03,Codigo HTTP de acceso tras logout,200,401,-,codigo HTTP,EV-C4-VERIF-ATA-03-DESPUES-02_powershell
+ATA-03,Refresh aceptado tras logout,si (HTTP 200),no (HTTP 401),-,si o no,EV-C4-VERIF-ATA-03-DESPUES-02_powershell
+ATA-03,Refresh reutilizable,si (HTTP 200 y 200),no (HTTP 401 y 401),-,si o no,EV-C4-VERIF-ATA-03-DESPUES-02_powershell
+ATA-03,Vida declarada del access token (exp menos iat),86400,900,-85500,segundos,EV-C4-VERIF-ATA-03-DESPUES-02_powershell
+ATA-04,Acceso sin codigo TOTP con cuenta enrolada,si (HTTP 200 sin TOTP en v0.1),no (mfa_required sin token),-,si o no,EV-C4-VERIF-ATA-04-DESPUES-02_powershell
+ATA-04,Reutilizacion de codigo TOTP valido,no medible en v0.1 (sin TOTP),no (HTTP 200 y 401),-,si o no,EV-C4-VERIF-ATA-04-DESPUES-02_powershell
+ATA-04,Enrolamiento obligatorio en cuenta nueva,no existia en v0.1,si (mfa_enrolamiento_requerido),-,si o no,EV-C4-VERIF-ATA-04-DESPUES-02_powershell
+ATA-05,Sesiones activas tras dos inicios (segun la API),2,1,-1,sesiones,EV-C4-VERIF-ATA-05-DESPUES-02_powershell
+ATA-05,Tokens que responden HTTP 200 tras 2 inicios,2 de 2,1 de 2,-1,tokens,EV-C4-VERIF-ATA-05-DESPUES-02_powershell
+ATA-06,Cuentas accedidas con la contrasena filtrada,3 de 12,0 de 12,-3,cuentas,EV-C4-VERIF-ATA-06-DESPUES-02_powershell
+ATA-06,Respuestas por codigo HTTP,HTTP 200: 3; HTTP 401: 9,HTTP 200: 1; HTTP 401: 5; HTTP 423: 6,-,de 12 intentos,EV-C4-VERIF-ATA-06-DESPUES-02_powershell
+INS-01,Formato de hash observado,40 caracteres hexadecimales minusculos,bcrypt $2b$12$,-,formato,EV-C4-VERIF-INS-01-DESPUES-02_powershell
+INS-01,Longitud del hash observado,40,60,+20,caracteres,EV-C4-VERIF-INS-01-DESPUES-02_powershell
+INS-01,Cuentas con TOTP habilitado y secreto cifrado,0 de 12,11 de 12 (1 pendiente de enrolamiento),+11,cuentas,EV-C4-VERIF-INS-01-DESPUES-02_powershell
+EXT-01,PATCH a usuarios ajenos como estudiante (calibracion v0.1 sin evidencia oficial),HTTP 200 y 200,HTTP 403 y 403,-,codigo HTTP,EV-C4-VERIF-EXT-01-05-DESPUES-02_powershell
+EXT-02,Notas visibles en GET /api/materias/1 (calibracion v0.1),2,1,-1,filas,EV-C4-VERIF-EXT-01-05-DESPUES-02_powershell
+EXT-03,Totales en listados a estudiante1 (calibracion v0.1),notas=12; matriculas=12,notas=2; matriculas=2,-10 por listado,filas,EV-C4-VERIF-EXT-01-05-DESPUES-02_powershell
+EXT-04,Refresh de cuenta desactivada (calibracion v0.1),HTTP 200,HTTP 401,-,codigo HTTP,EV-C4-VERIF-EXT-01-05-DESPUES-02_powershell
+EXT-05,Login de cuenta inactiva con clave erronea (calibracion v0.1),HTTP 403 Cuenta inactiva,HTTP 401 Credenciales invalidas,-,respuesta,EV-C4-VERIF-EXT-01-05-DESPUES-02_powershell
+EXT-06,Rotacion de refresh en sesion activa (R1 -> R2),no (devuelve el mismo refresh),si (HTTP 200 y R2 distinto),-,si o no,EV-C4-VERIF-EXT-06-DESPUES-02_powershell
+EXT-06,Reutilizacion de refresh rotado y revocacion de familia,si reutilizable (HTTP 200),no (HTTP 401 refresh_reutilizado; R2=401; A2=401),-,codigo HTTP,EV-C4-VERIF-EXT-06-DESPUES-02_powershell
