@@ -1,0 +1,56 @@
+﻿==============================================================================
+ATA-06 - Credential stuffing con contrasena filtrada
+==============================================================================
+Fecha y hora local : 2026-12-12 19:24:29 -05:00
+Celula / fase      : C4 / VERIF / momento DESPUES
+Herramienta        : PowerShell 5.1.26100.9711 + System.Net.Http.HttpClient (script ATA-06_credential_stuffing.ps1)
+Sistema operativo  : Microsoft Windows NT 10.0.26100.0
+Objetivo           : http://127.0.0.1:3000 (laboratorio local, datos ficticios)
+git HEAD           : ebc7470e52d3740ff689965f240f9f5720f38321
+git describe       : v0.3-endurecimiento-7-gebc7470
+Arbol software/    : HEAD=5078e7098cff343d774434f3e2c4570d5ca22c17 | v0.3-endurecimiento=5078e7098cff343d774434f3e2c4570d5ca22c17 | identicos: si
+software/ sin cambios locales: si
+[reset] Restaurando el seed ficticio: docker exec sga_iam_app node db/reset.js
+[reset] [DB] Esquema aplicado correctamente desde db/schema.sql
+[reset] [DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[reset] [SEGURIDAD] Hashes migrados a bcrypt: 12
+[reset] [TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+[reset] [DB] Entorno de laboratorio reiniciado en estado limpio.
+Healthcheck        : HTTP 200 {"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
+------------------------------------------------------------------------------
+Lista de usuarios  : ATA-06_usuarios.txt | entradas: 12 | SHA-256: 47E1923C4D01A95E8ECC974F28D2A79BAAA77E3D7B5EF9A0DF733BDB7C06D825
+Contrasena probada : la contrasena compartida del seed (documentada en 08_usuarios_prueba.md; no se imprime)
+------------------------------------------------------------------------------
+#001 19:24:39.423 atacante POST /api/auth/login -> HTTP 401 (538 ms) admin1@example.test
+      respuesta: {"error":"Credenciales invalidas"}
+#002 19:24:39.968 atacante POST /api/auth/login -> HTTP 401 (526 ms) admin2@example.test
+      respuesta: {"error":"Credenciales invalidas"}
+#003 19:24:40.529 atacante POST /api/auth/login -> HTTP 401 (546 ms) docente1@example.test
+      respuesta: {"error":"Credenciales invalidas"}
+#004 19:24:41.066 atacante POST /api/auth/login -> HTTP 401 (522 ms) docente2@example.test
+      respuesta: {"error":"Credenciales invalidas"}
+#005 19:24:41.604 atacante POST /api/auth/login -> HTTP 200 (524 ms) docente3@example.test
+      respuesta: {"mfa_required":true,"desafioToken":"tok#1b522056ba21(len=225)"}
+#006 19:24:42.153 atacante POST /api/auth/login -> HTTP 401 (526 ms) docente4@example.test
+      respuesta: {"error":"Credenciales invalidas"}
+#007 19:24:42.184 atacante POST /api/auth/login -> HTTP 423 (11 ms) estudiante1@example.test
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#008 19:24:42.208 atacante POST /api/auth/login -> HTTP 423 (9 ms) estudiante2@example.test
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#009 19:24:42.236 atacante POST /api/auth/login -> HTTP 423 (11 ms) estudiante3@example.test
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#010 19:24:42.260 atacante POST /api/auth/login -> HTTP 423 (9 ms) estudiante4@example.test
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#011 19:24:42.285 atacante POST /api/auth/login -> HTTP 423 (8 ms) estudiante5@example.test
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#012 19:24:42.313 atacante POST /api/auth/login -> HTTP 423 (10 ms) estudiante6@example.test
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+------------------------------------------------------------------------------
+Cuentas con acceso: ninguna
+------------------------------------------------------------------------------
+RESUMEN DE METRICAS (ATA-06)
+  - Cuentas accedidas con la contrasena filtrada: 0 de 12 cuentas
+  - Cuentas accedidas (detalle): ninguna correos ficticios
+  - Respuestas por codigo HTTP: HTTP 200: 1; HTTP 401: 5; HTTP 423: 6 de 12 intentos
+Fin                : 2026-12-12 19:24:42 -05:00
+==============================================================================

@@ -1,0 +1,139 @@
+﻿==============================================================================
+ATA-01 - Fuerza bruta contra el login
+==============================================================================
+Fecha y hora local : 2026-12-12 19:12:36 -05:00
+Celula / fase      : C4 / VERIF / momento DESPUES
+Herramienta        : PowerShell 5.1.26100.9711 + System.Net.Http.HttpClient (script ATA-01_fuerza_bruta.ps1)
+Sistema operativo  : Microsoft Windows NT 10.0.26100.0
+Objetivo           : http://127.0.0.1:3000 (laboratorio local, datos ficticios)
+git HEAD           : ebc7470e52d3740ff689965f240f9f5720f38321
+git describe       : v0.3-endurecimiento-7-gebc7470
+Arbol software/    : HEAD=5078e7098cff343d774434f3e2c4570d5ca22c17 | v0.3-endurecimiento=5078e7098cff343d774434f3e2c4570d5ca22c17 | identicos: si
+software/ sin cambios locales: si
+[reset] Restaurando el seed ficticio: docker exec sga_iam_app node db/reset.js
+[reset] [DB] Esquema aplicado correctamente desde db/schema.sql
+[reset] [DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[reset] [SEGURIDAD] Hashes migrados a bcrypt: 12
+[reset] [TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+[reset] [DB] Entorno de laboratorio reiniciado en estado limpio.
+Healthcheck        : HTTP 200 {"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
+------------------------------------------------------------------------------
+Cuenta objetivo    : estudiante1@example.test
+Diccionario        : ATA-01_contrasenas.txt | entradas: 50 | SHA-256: 9CF8D089105D11C5D457E250EC63080F53237DA6C59E8E93103CD4ACD3BD0D5A
+Las contrasenas no se imprimen; se identifican por su posicion en el diccionario.
+------------------------------------------------------------------------------
+#001 19:12:47.188 atacante POST /api/auth/login -> HTTP 401 (616 ms) candidata 1/50
+      respuesta: {"error":"Credenciales invalidas"}
+#002 19:12:47.854 atacante POST /api/auth/login -> HTTP 401 (585 ms) candidata 2/50
+      respuesta: {"error":"Credenciales invalidas"}
+#003 19:12:48.452 atacante POST /api/auth/login -> HTTP 401 (577 ms) candidata 3/50
+      respuesta: {"error":"Credenciales invalidas"}
+#004 19:12:49.064 atacante POST /api/auth/login -> HTTP 401 (596 ms) candidata 4/50
+      respuesta: {"error":"Credenciales invalidas"}
+#005 19:12:49.665 atacante POST /api/auth/login -> HTTP 401 (585 ms) candidata 5/50
+      respuesta: {"error":"Credenciales invalidas"}
+#006 19:12:49.725 atacante POST /api/auth/login -> HTTP 423 (14 ms) candidata 6/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#007 19:12:49.755 atacante POST /api/auth/login -> HTTP 423 (13 ms) candidata 7/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#008 19:12:49.785 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 8/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#009 19:12:49.813 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 9/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#010 19:12:49.839 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 10/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#011 19:12:49.867 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 11/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#012 19:12:49.896 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 12/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#013 19:12:49.928 atacante POST /api/auth/login -> HTTP 423 (12 ms) candidata 13/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#014 19:12:49.956 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 14/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#015 19:12:49.986 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 15/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#016 19:12:50.015 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 16/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#017 19:12:50.040 atacante POST /api/auth/login -> HTTP 423 (9 ms) candidata 17/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#018 19:12:50.076 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 18/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#019 19:12:50.105 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 19/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#020 19:12:50.133 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 20/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#021 19:12:50.161 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 21/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#022 19:12:50.189 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 22/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#023 19:12:50.226 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 23/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#024 19:12:50.255 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 24/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#025 19:12:50.283 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 25/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#026 19:12:50.311 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 26/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#027 19:12:50.339 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 27/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#028 19:12:50.369 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 28/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#029 19:12:50.399 atacante POST /api/auth/login -> HTTP 423 (12 ms) candidata 29/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#030 19:12:50.427 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 30/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#031 19:12:50.455 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 31/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#032 19:12:50.484 atacante POST /api/auth/login -> HTTP 423 (12 ms) candidata 32/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#033 19:12:50.514 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 33/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#034 19:12:50.550 atacante POST /api/auth/login -> HTTP 423 (13 ms) candidata 34/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#035 19:12:50.584 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 35/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#036 19:12:50.615 atacante POST /api/auth/login -> HTTP 423 (12 ms) candidata 36/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#037 19:12:50.645 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 37/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#038 19:12:50.676 atacante POST /api/auth/login -> HTTP 423 (12 ms) candidata 38/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#039 19:12:50.704 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 39/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":900}
+#040 19:12:50.731 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 40/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+#041 19:12:50.759 atacante POST /api/auth/login -> HTTP 423 (12 ms) candidata 41/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+#042 19:12:50.786 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 42/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+#043 19:12:50.815 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 43/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+#044 19:12:50.843 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 44/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+#045 19:12:50.869 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 45/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+#046 19:12:50.897 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 46/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+#047 19:12:50.926 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 47/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+#048 19:12:50.956 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 48/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+#049 19:12:50.983 atacante POST /api/auth/login -> HTTP 423 (10 ms) candidata 49/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+#050 19:12:51.009 atacante POST /api/auth/login -> HTTP 423 (11 ms) candidata 50/50
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+------------------------------------------------------------------------------
+Comprobacion de enumeracion: misma peticion con un correo que no existe.
+#051 19:12:51.062 atacante POST /api/auth/login -> HTTP 423 (10 ms) correo inexistente
+      respuesta: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+  Mensaje con cuenta existente : {"error":"Credenciales invalidas"}
+  Mensaje con cuenta inexistente: {"error":"Cuenta temporalmente bloqueada","reintentarEnSegundos":899}
+------------------------------------------------------------------------------
+RESUMEN DE METRICAS (ATA-01)
+  - Intentos hasta bloqueo: 6 intentos
+  - Respuestas por codigo HTTP: HTTP 401: 5; HTTP 423: 45 de 50 intentos
+  - Acceso obtenido con la contrasena valida: no si o no
+  - Velocidad de prueba: 667.6 intentos por minuto
+  - Mensaje distingue usuario inexistente: si si o no
+Fin                : 2026-12-12 19:12:51 -05:00
+==============================================================================

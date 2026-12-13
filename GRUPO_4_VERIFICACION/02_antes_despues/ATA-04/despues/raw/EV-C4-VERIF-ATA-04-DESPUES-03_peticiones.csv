@@ -1,0 +1,6 @@
+﻿"n","hora","actor","metodo","ruta","token","http","ms","nota","respuesta"
+"1","19:19:44.186","atacante","POST","/api/auth/login","","200","602","sin codigo TOTP","{""mfa_required"":true,""desafioToken"":""tok#5b8f20f2fd60(len=227)""}"
+"2","19:19:44.702","victima","POST","/api/auth/totp/verificar","","200","36","TOTP real, 1er uso","{""accessToken"":""tok#db0aa435c3d9(len=328)"",""refreshToken"":""tok#6063aa11e1b0(len=64)"",""expiraEn"":""15m"",""sesionesActivas"":1,""usuario"":{""id"":11,""nombreCompleto"":""Gabriel Ortiz"",""correo"":""estudiante5@example.test"",""rol"":""estudiante""}}"
+"3","19:19:45.326","atacante","POST","/api/auth/login","","200","601","nuevo desafio para replay","{""mfa_required"":true,""desafioToken"":""tok#f55cb8dcda75(len=227)""}"
+"4","19:19:45.355","atacante","POST","/api/auth/totp/verificar","","401","12","mismo codigo, 2do uso (anti-replay)","{""error"":""Codigo invalido o expirado""}"
+"5","19:19:46.017","usuario","POST","/api/auth/login","","200","631","enrolamiento requerido","{""mfa_enrolamiento_requerido"":true,""desafioToken"":""tok#b6e720f84796(len=227)"",""otpauthUri"":""tok#74f63add0ace(len=112)"",""qrDataUrl"":""tok#b2128b63e750(len=3370)""}"

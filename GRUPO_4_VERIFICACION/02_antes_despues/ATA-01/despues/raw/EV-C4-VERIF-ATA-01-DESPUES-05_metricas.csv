@@ -1,0 +1,6 @@
+﻿"Prueba","Metrica","Valor","Unidad","Estado","Evidencia"
+"ATA-01","Intentos hasta bloqueo","6","intentos","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-01/despues/raw/EV-C4-VERIF-ATA-01-DESPUES-02_powershell.log"
+"ATA-01","Respuestas por codigo HTTP","HTTP 401: 5; HTTP 423: 45","de 50 intentos","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-01/despues/raw/EV-C4-VERIF-ATA-01-DESPUES-02_powershell.log"
+"ATA-01","Acceso obtenido con la contrasena valida","no","si o no","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-01/despues/raw/EV-C4-VERIF-ATA-01-DESPUES-02_powershell.log"
+"ATA-01","Velocidad de prueba","667.6","intentos por minuto","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-01/despues/raw/EV-C4-VERIF-ATA-01-DESPUES-02_powershell.log"
+"ATA-01","Mensaje distingue usuario inexistente","si","si o no","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-01/despues/raw/EV-C4-VERIF-ATA-01-DESPUES-02_powershell.log"

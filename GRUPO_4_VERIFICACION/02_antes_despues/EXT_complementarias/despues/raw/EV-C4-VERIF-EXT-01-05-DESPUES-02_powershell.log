@@ -1,0 +1,60 @@
+﻿==============================================================================
+EXT-01-05 - Pruebas complementarias EXT-01 a EXT-05
+==============================================================================
+Fecha y hora local : 2026-12-12 19:25:38 -05:00
+Celula / fase      : C4 / VERIF / momento DESPUES
+Herramienta        : PowerShell 5.1.26100.9711 + modulos C4
+Objetivo           : http://127.0.0.1:3000 (laboratorio local, datos ficticios)
+git HEAD           : ebc7470e52d3740ff689965f240f9f5720f38321
+git describe       : v0.3-endurecimiento-7-gebc7470
+Arbol software/    : HEAD=5078e7098cff343d774434f3e2c4570d5ca22c17 | v0.3-endurecimiento=5078e7098cff343d774434f3e2c4570d5ca22c17 | identicos: si
+[reset] Restaurando el seed ficticio: docker exec sga_iam_app node db/reset.js
+[reset] [DB] Esquema aplicado correctamente desde db/schema.sql
+[reset] [DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[reset] [SEGURIDAD] Hashes migrados a bcrypt: 12
+[reset] [TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+[reset] [DB] Entorno de laboratorio reiniciado en estado limpio.
+Healthcheck        : HTTP 200 {"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
+------------------------------------------------------------------------------
+#001 19:25:47.377 admin1 POST /api/auth/login -> HTTP 200 (543 ms) login
+      respuesta: {"mfa_required":true,"desafioToken":"tok#12940d8f4b9b(len=225)"}
+[totp] mfa_required detectado para admin1@example.test; resolviendo segundo factor en /api/auth/totp/verificar (codigo no registrado).
+#002 19:25:47.860 admin1 POST /api/auth/totp/verificar -> HTTP 200 (31 ms) login (TOTP paso 2)
+      respuesta: {"accessToken":"tok#9065c85b1197(len=335)","refreshToken":"tok#1b06914f4156(len=64)","expiraEn":"15m","sesionesActivas":1,"usuario":{"id":1,"nombreCompleto":"Elena Navarro (Admin)","correo":"admin1@example.test","rol":"administrador"}}
+#003 19:25:48.418 est1 POST /api/auth/login -> HTTP 200 (540 ms) login
+      respuesta: {"mfa_required":true,"desafioToken":"tok#012bf6759483(len=225)"}
+[totp] mfa_required detectado para estudiante1@example.test; resolviendo segundo factor en /api/auth/totp/verificar (codigo no registrado).
+#004 19:25:48.867 est1 POST /api/auth/totp/verificar -> HTTP 200 (22 ms) login (TOTP paso 2)
+      respuesta: {"accessToken":"tok#ae13bd40a409(len=327)","refreshToken":"tok#42e6091ffd9e(len=64)","expiraEn":"15m","sesionesActivas":1,"usuario":{"id":7,"nombreCompleto":"Lucia Mendoza","correo":"estudiante1@example.test","rol":"estudiante"}}
+#005 19:25:48.900 est1 PATCH /api/usuarios/8 [Bearer tok#ae13bd40a409(len=327)] -> HTTP 403 (14 ms) EXT-01 renombrar usuario ajeno
+      respuesta: {"error":"Acceso denegado"}
+#006 19:25:48.933 est1 PATCH /api/usuarios/12/estado [Bearer tok#ae13bd40a409(len=327)] -> HTTP 403 (10 ms) EXT-01 desactivar cuenta ajena
+      respuesta: {"error":"Acceso denegado"}
+#007 19:25:48.969 est1 GET /api/materias/1 [Bearer tok#ae13bd40a409(len=327)] -> HTTP 200 (17 ms) EXT-02 lectura materia 1
+      respuesta: {"materia":{"id":1,"codigo":"SEG-801","nombre":"Seguridad Informatica","periodo":"2026-2S","docente_id":3,"docente":"Camila Paredes"},"notas":[{"id":1,"matricula_id":1,"estudiante_id":7,"estudiante":"Lucia Mendoza","estudiante_correo":"estudiante1@example.test","parcial_1":"8.50","parcial_2":"9.00",...(recortado)
+#008 19:25:49.000 est1 GET /api/notas [Bearer tok#ae13bd40a409(len=327)] -> HTTP 200 (8 ms) EXT-03 listado notas
+      respuesta: {"total":2,"notas":[{"id":1,"matricula_id":1,"estudiante_id":7,"estudiante":"Lucia Mendoza","docente_id":3,"docente":"Camila Paredes","materia_id":1,"materia_codigo":"SEG-801","materia_nombre":"Seguridad Informatica","parcial_1":"8.50","parcial_2":"9.00","nota_final":"8.75","observacion":"Buen desem...(recortado)
+#009 19:25:49.025 est1 GET /api/matriculas [Bearer tok#ae13bd40a409(len=327)] -> HTTP 200 (7 ms) EXT-03 listado matriculas
+      respuesta: {"total":2,"matriculas":[{"id":1,"estudiante_id":7,"estudiante":"Lucia Mendoza","materia_id":1,"materia_codigo":"SEG-801","materia_nombre":"Seguridad Informatica","periodo":"2026-2S","estado":"activa","creado_en":"2026-12-13T00:25:39.477Z"},{"id":7,"estudiante_id":7,"estudiante":"Lucia Mendoza","mat...(recortado)
+#010 19:25:49.571 doc4 POST /api/auth/login -> HTTP 200 (527 ms) login
+      respuesta: {"mfa_required":true,"desafioToken":"tok#e6ed291688c8(len=225)"}
+[totp] mfa_required detectado para docente4@example.test; resolviendo segundo factor en /api/auth/totp/verificar (codigo no registrado).
+#011 19:25:50.039 doc4 POST /api/auth/totp/verificar -> HTTP 200 (23 ms) login (TOTP paso 2)
+      respuesta: {"accessToken":"tok#25e0d82c0677(len=321)","refreshToken":"tok#b50a454da2d0(len=64)","expiraEn":"15m","sesionesActivas":1,"usuario":{"id":6,"nombreCompleto":"Andres Villalva","correo":"docente4@example.test","rol":"docente"}}
+#012 19:25:50.068 admin1 PATCH /api/usuarios/6/estado [Bearer tok#9065c85b1197(len=335)] -> HTTP 200 (10 ms) desactivar docente4 para EXT-04/05
+      respuesta: {"usuario":{"id":6,"nombre_completo":"Andres Villalva","correo":"docente4@example.test","rol":"docente","totp_habilitado":true,"activo":false,"creado_en":"2026-12-13T00:25:39.477Z"}}
+#013 19:25:50.095 doc4 POST /api/auth/refresh -> HTTP 401 (9 ms) EXT-04 refresh cuenta desactivada
+      respuesta: {"error":"Refresh token invalido o expirado","codigo":"refresh_invalido"}
+#014 19:25:50.122 atacante POST /api/auth/login -> HTTP 401 (12 ms) EXT-05 login cuenta inactiva
+      respuesta: {"error":"Credenciales invalidas"}
+#015 19:25:50.153 admin1 PATCH /api/usuarios/6/estado [Bearer tok#9065c85b1197(len=335)] -> HTTP 200 (11 ms) restaurar docente4
+      respuesta: {"usuario":{"id":6,"nombre_completo":"Andres Villalva","correo":"docente4@example.test","rol":"docente","totp_habilitado":true,"activo":true,"creado_en":"2026-12-13T00:25:39.477Z"}}
+------------------------------------------------------------------------------
+RESUMEN DE METRICAS (EXT-01-05)
+  - PATCH /api/usuarios/8 y /12/estado como estudiante1: HTTP 403 y 403 codigo HTTP
+  - Notas visibles en GET /api/materias/1 para estudiante1: 1 filas
+  - Totales devueltos en listados a estudiante1: notas=2; matriculas=2 filas
+  - POST /api/auth/refresh de cuenta desactivada: HTTP 401 codigo HTTP
+  - Respuesta login cuenta inactiva: HTTP 401: {"error":"Credenciales invalidas"} respuesta
+Fin                : 2026-12-12 19:25:50 -05:00
+==============================================================================

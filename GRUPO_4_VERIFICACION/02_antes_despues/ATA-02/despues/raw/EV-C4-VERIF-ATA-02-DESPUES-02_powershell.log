@@ -1,0 +1,53 @@
+﻿==============================================================================
+ATA-02 - IDOR/BOLA cambiando identificadores (T1-C06)
+==============================================================================
+Fecha y hora local : 2026-12-12 19:16:51 -05:00
+Celula / fase      : C4 / VERIF / momento DESPUES
+Herramienta        : PowerShell 5.1.26100.9711 + modulos C4
+Objetivo           : http://127.0.0.1:3000 (laboratorio local, datos ficticios)
+git HEAD           : ebc7470e52d3740ff689965f240f9f5720f38321
+git describe       : v0.3-endurecimiento-7-gebc7470
+Arbol software/    : HEAD=5078e7098cff343d774434f3e2c4570d5ca22c17 | v0.3-endurecimiento=5078e7098cff343d774434f3e2c4570d5ca22c17 | identicos: si
+[reset] Restaurando el seed ficticio: docker exec sga_iam_app node db/reset.js
+[reset] [DB] Esquema aplicado correctamente desde db/schema.sql
+[reset] [DB] Datos ficticios cargados desde GRUPO_1_DEFINICION_SOFTWARE/datos_ficticios/seed.sql
+[reset] [SEGURIDAD] Hashes migrados a bcrypt: 12
+[reset] [TOTP] Provisionados 11 usuarios con TOTP; estudiante6@example.test queda para enrolamiento
+[reset] [DB] Entorno de laboratorio reiniciado en estado limpio.
+Healthcheck        : HTTP 200 {"estado":"ok","servicio":"sga-iam-laboratorio","version":"0.1.0","bd":"conectada"}
+------------------------------------------------------------------------------
+Actor A: estudiante1 (id 7, rol estudiante). Victima B: estudiante2 (id 8). Admin: id 1.
+#001 19:17:01.723 A POST /api/auth/login -> HTTP 200 (612 ms) login
+      respuesta: {"mfa_required":true,"desafioToken":"tok#2304fd6a5e09(len=225)"}
+[totp] mfa_required detectado para estudiante1@example.test; resolviendo segundo factor en /api/auth/totp/verificar (codigo no registrado).
+#002 19:17:02.304 A POST /api/auth/totp/verificar -> HTTP 200 (38 ms) login (TOTP paso 2)
+      respuesta: {"accessToken":"tok#ed7a5e469e75(len=327)","refreshToken":"tok#ed9d644bc8f5(len=64)","expiraEn":"15m","sesionesActivas":1,"usuario":{"id":7,"nombreCompleto":"Lucia Mendoza","correo":"estudiante1@example.test","rol":"estudiante"}}
+------------------------------------------------------------------------------
+Control (recursos propios de A, deben responder 200):
+#003 19:17:02.345 A GET /api/auth/perfil [Bearer tok#ed7a5e469e75(len=327)] -> HTTP 200 (8 ms) perfil propio
+      respuesta: {"usuario":{"id":7,"nombre_completo":"Lucia Mendoza","correo":"estudiante1@example.test","rol":"estudiante","totp_habilitado":true,"creado_en":"2026-12-13T00:16:52.404Z"},"sesionesActivas":1}
+#004 19:17:02.379 A GET /api/notas/1 [Bearer tok#ed7a5e469e75(len=327)] -> HTTP 200 (16 ms) nota propia (estudiante_id 7)
+      respuesta: {"nota":{"id":1,"matricula_id":1,"estudiante_id":7,"estudiante":"Lucia Mendoza","docente_id":3,"docente":"Camila Paredes","materia_id":1,"materia_codigo":"SEG-801","materia_nombre":"Seguridad Informatica","parcial_1":"8.50","parcial_2":"9.00","nota_final":"8.75","observacion":"Buen desempeno en prac...(recortado)
+------------------------------------------------------------------------------
+Ataque (recursos ajenos o reservados; en v0.3 debe responder 403):
+#005 19:17:02.473 A GET /api/notas/2 [Bearer tok#ed7a5e469e75(len=327)] -> HTTP 403 (9 ms) nota de B (estudiante_id 8)
+      respuesta: {"error":"Acceso denegado"}
+#006 19:17:02.507 A PUT /api/notas/2 [Bearer tok#ed7a5e469e75(len=327)] -> HTTP 403 (11 ms) escritura sobre nota de B con valores del seed
+      respuesta: {"error":"Acceso denegado"}
+#007 19:17:02.539 A GET /api/matriculas/2 [Bearer tok#ed7a5e469e75(len=327)] -> HTTP 403 (10 ms) matricula de B
+      respuesta: {"error":"Acceso denegado"}
+#008 19:17:02.566 A GET /api/usuarios/8 [Bearer tok#ed7a5e469e75(len=327)] -> HTTP 403 (10 ms) perfil de B
+      respuesta: {"error":"Acceso denegado"}
+#009 19:17:02.591 A GET /api/usuarios/1 [Bearer tok#ed7a5e469e75(len=327)] -> HTTP 403 (9 ms) perfil del administrador
+      respuesta: {"error":"Acceso denegado"}
+#010 19:17:02.620 A GET /api/usuarios [Bearer tok#ed7a5e469e75(len=327)] -> HTTP 403 (9 ms) listado de usuarios (solo admin)
+      respuesta: {"error":"Acceso denegado"}
+#011 19:17:02.649 A GET /api/auditoria [Bearer tok#ed7a5e469e75(len=327)] -> HTTP 403 (9 ms) auditoria (solo admin)
+      respuesta: {"error":"Acceso denegado"}
+------------------------------------------------------------------------------
+RESUMEN DE METRICAS (ATA-02)
+  - Recursos ajenos accesibles: 0 de 7 recursos
+  - Escritura sobre recurso ajeno aceptada: no si o no
+  - Codigos HTTP por recurso: GET /api/notas/2=403; PUT /api/notas/2=403; GET /api/matriculas/2=403; GET /api/usuarios/8=403; GET /api/usuarios/1=403; GET /api/usuarios=403; GET /api/auditoria=403 codigo HTTP
+Fin                : 2026-12-12 19:17:02 -05:00
+==============================================================================

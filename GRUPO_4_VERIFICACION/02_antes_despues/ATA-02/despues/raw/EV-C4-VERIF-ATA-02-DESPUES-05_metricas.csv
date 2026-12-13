@@ -1,0 +1,4 @@
+﻿"Prueba","Metrica","Valor","Unidad","Estado","Evidencia"
+"ATA-02","Recursos ajenos accesibles","0 de 7","recursos","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-02/despues/raw/EV-C4-VERIF-ATA-02-DESPUES-02_powershell.log"
+"ATA-02","Escritura sobre recurso ajeno aceptada","no","si o no","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-02/despues/raw/EV-C4-VERIF-ATA-02-DESPUES-02_powershell.log"
+"ATA-02","Codigos HTTP por recurso","GET /api/notas/2=403; PUT /api/notas/2=403; GET /api/matriculas/2=403; GET /api/usuarios/8=403; GET /api/usuarios/1=403; GET /api/usuarios=403; GET /api/auditoria=403","codigo HTTP","Observado","GRUPO_4_VERIFICACION/02_antes_despues/ATA-02/despues/raw/EV-C4-VERIF-ATA-02-DESPUES-02_powershell.log"
