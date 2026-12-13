@@ -2,6 +2,12 @@
 
 Dueño del índice: **C4 (Jordan)**. Cada célula gestiona su subcarpeta sin superar **5 MB** por archivo ni subir videos a Git (Regla R-08). Los binarios pesados y reportes crudos van a la carpeta de Drive **`Grupo1_IAM_Recursos`**.
 
+## Carpeta de Drive
+
+- **Enlace:** [`Grupo1_IAM_Recursos`](https://drive.google.com/drive/folders/13Oz4PcNFrATAxhaj2f4HQ_i0S_E9LtT0) (subcarpetas `01_evidencias_c4` y `02_videos`).
+- **Estado (2026-12-12):** carpeta creada; **pendiente** subir las evidencias y los videos Plan B, compartir con lectura para "cualquier persona con el enlace" y probar el acceso en incógnito. Hasta entonces no debe darse por verificado.
+- **Integridad:** las evidencias de C4 están en Git (`GRUPO_4_VERIFICACION/02_antes_despues/`) y sus SHA-256 en [`indice_evidencias_c4.csv`](../GRUPO_4_VERIFICACION/06_reportes/indice_evidencias_c4.csv). Los videos (R-08) irán solo en Drive, con su SHA-256 registrado aquí.
+
 ## Convención de nombres (§7.2)
 
 `EV-<celula>-<fase>-<id>-<momento>-<nn>.<ext>`
