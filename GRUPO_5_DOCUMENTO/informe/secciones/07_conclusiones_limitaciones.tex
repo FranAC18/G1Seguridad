@@ -1,31 +1,34 @@
-\section{Conclusiones, limitaciones y declaración ética}
+\section{Conclusiones, limitaciones, recomendaciones y declaración ética}
 \label{sec:conclusiones}
-
-% ============================================================================
-% GUÍA DE REDACCIÓN PROPIA (Guía §6 punto 7 y §11):
-%   1. Conclusiones: síntesis basada exclusivamente en la evidencia obtenida en
-%      diagnóstico, endurecimiento y verificación IAM.
-%   2. Limitaciones y riesgo residual (Fuentes: GRUPO_3_ENDURECIMIENTO/05_handoff_c4.md
-%      §6 y GRUPO_4_VERIFICACION/05_riesgo_residual.md):
-%        - Almacenamiento de tokens en localStorage y ausencia de CSP (Tema 2).
-%        - Ausencia de rate limiting global de infraestructura (Tema 4).
-%        - Dependencia de sincronización de reloj en TOTP (ventana ±1 de 30 s) y
-%          enrolamiento en el primer inicio de sesión.
-%        - Diagnóstico ejecutado con scripts PowerShell locales en lugar de ZAP.
-%   3. Declaración ética y legal: pruebas restringidas exclusivamente al SGA
-%      propio en 127.0.0.1 con datos 100 % ficticios (@example.test), cartas de
-%      compromiso ético firmadas por los 10 integrantes y respeto al COIP art. 234
-%      \cite{coip_ecuador}.
-% ============================================================================
 
 \subsection{Conclusiones}
 \label{subsec:conclusiones}
-\textit{[PENDIENTE REDACCIÓN PROPIA: conclusiones técnicas y normativas del ciclo diagnóstico--endurecimiento--verificación.]}
+
+La auditoría en tres fases sobre cortes congelados demostró empíricamente que la línea base \texttt{v0.1-repo} del SGA presentaba debilidades críticas en toda su superficie IAM —contraseñas en SHA-1 sin sal, ausencia de doble factor y bloqueo, vigencia indefinida de sesiones tras el cierre, concurrencia sin control y exposición total por IDOR/BOLA— y que la implementación modular de los seis controles mínimos (\texttt{T1-C01} a \texttt{T1-C06}) mitigó el 100\,\% de los siete ensayos oficiales y las seis pruebas complementarias ejecutadas en Gate~4.
+
+Cuantitativamente, el endurecimiento redujo la exposición IDOR de 7/7 a 0/7 recursos, eliminó el compromiso por \textit{credential stuffing} de 3/12 a 0/12 cuentas, recortó la vida útil del \textit{access token} de 86\,400\,s a 900\,s ($-98,96$\,\%) incorporando revocación real en cierre de sesión y detección de reutilización por familia, limitó las sesiones concurrentes de 2 a 1 con serialización transaccional \texttt{FOR UPDATE}, detuvo ataques de fuerza bruta en el intento~6 con HTTP~423 y migró el 100\,\% de las credenciales a hashes \texttt{bcrypt} \texttt{\$2b\$12\$} junto con secretos TOTP cifrados mediante AES-256-GCM.
+
+El modelo de gobernanza sobre un único monorepo con etiquetas congeladas, validación continua en GitHub Actions, 69 pruebas automatizadas aprobadas y auditoría cruzada entre células permitió construir una cadena de trazabilidad íntegra desde ISO/IEC~27002:2022, NIST~SP~800-53~Rev.~5 y NCI-CGE grupo~410 hasta la línea exacta de código y la evidencia con resumen SHA-256, habilitando una defensa técnica verificable por cualquiera de los diez integrantes.
 
 \subsection{Limitaciones y riesgo residual}
 \label{subsec:limitaciones}
-\textit{[PENDIENTE REDACCIÓN PROPIA: riesgos residuales documentados por C3 y C4 y alcance del Tema 1.]}
 
-\subsection{Declaración ética y uso de inteligencia artificial}
+Con apego al principio de transparencia técnica, la Tabla~\ref{tab:riesgos-residuales} consolida las cuatro observaciones metodológicas de la verificación (\texttt{O-C4-01} a \texttt{O-C4-04}) y los seis riesgos residuales heredados de los cortes \texttt{v0.3-endurecimiento} y \texttt{v0.4-verificacion} (\texttt{GRUPO\_4\_VERIFICACION/\allowbreak 05\_riesgo\_residual.md}). Estos riesgos permanecen abiertos deliberadamente porque pertenecen a controles de cliente o infraestructura fuera del alcance fijado para el Tema~1 (\texttt{D-05}), o corresponden a compromisos inherentes a las decisiones de diseño adoptadas en laboratorio.
+
+\input{tablas/tab14_riesgos_residuales}
+
+\subsection{Recomendaciones para futuras iteraciones}
+\label{subsec:recomendaciones}
+
+A partir de los riesgos residuales documentados en la Tabla~\ref{tab:riesgos-residuales}, se plantean cuatro líneas concretas de endurecimiento progresivo para acercar el SGA a un entorno productivo real:
+\begin{enumerate}
+  \item \textbf{Blindaje de sesión en el cliente (Tema~2):} migrar el almacenamiento de tokens desde \texttt{localStorage} hacia cookies con atributos \texttt{HttpOnly}, \texttt{Secure} y \texttt{SameSite=Strict}, añadiendo una política \textit{Content Security Policy} (CSP) estricta y cabeceras anti-\textit{clickjacking} para cerrar el riesgo \texttt{RR-01} frente a XSS.
+  \item \textbf{Protección de borde y disponibilidad (Tema~4):} desplegar un proxy inverso con TLS y \textit{rate limiting} diferenciado por ruta (HTTP~429), junto con un reto progresivo o CAPTCHA tras intentos fallidos para mitigar el impacto del bloqueo IP compartido tras NAT (\texttt{O-C4-01}, \texttt{RR-02}).
+  \item \textbf{Resiliencia de MFA y migración criptográfica:} incorporar códigos de recuperación TOTP de un solo uso almacenados en forma hasheada (\texttt{RR-03}), supervisar el aprovisionamiento inicial de cuentas nuevas (\texttt{O-C4-03}) y evaluar la transición de \texttt{bcrypt} a Argon2id \cite{rfc9106} cuando el entorno de despliegue admita dependencias nativas (\texttt{RR-04}).
+  \item \textbf{Verificación dinámica continua:} integrar escaneos automatizados con OWASP~ZAP en el flujo CI (\texttt{RR-06}) junto con la suite actual de 69 pruebas unitarias y el arnés PowerShell, de modo que cada cambio de rutas valide automáticamente la ausencia de regresiones en autenticación y autorización.
+\end{enumerate}
+
+\subsection{Declaración ética y política de uso de inteligencia artificial}
 \label{subsec:etica}
-\textit{[PENDIENTE REDACCIÓN PROPIA: laboratorio aislado en \texttt{127.0.0.1}, datos ficticios, cartas éticas firmadas, COIP art. 234 \cite{coip_ecuador} y cumplimiento de originalidad ($\le 10\,\%$ en Compilatio).]}
+
+Todas las pruebas de diagnóstico, endurecimiento y verificación se ejecutaron exclusivamente sobre el software propio del Grupo~1 en un entorno local aislado (\texttt{127.0.0.1}), empleando únicamente cuentas y registros académicos ficticios (\texttt{@example.test}). Los scripts de ataque incorporan validación explícita de destino local para impedir peticiones hacia sistemas externos, en estricto cumplimiento de las normas de la asignatura y del artículo~234 del Código Orgánico Integral Penal \cite{coip_ecuador}. Cada integrante asume la carta de compromiso ético entregada en clase y mantiene la originalidad del informe por debajo del límite del 10\,\% verificado en Compilatio, registrando cualquier asistencia técnica en \texttt{00\_GOBIERNO/REGISTRO\_IA.md} sin fabricar evidencias, capturas, logs ni resultados de ataque.

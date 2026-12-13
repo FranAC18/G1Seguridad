@@ -10,7 +10,7 @@
 % --- Idioma y codificación ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[spanish,es-tabla]{babel}
+\usepackage[spanish,es-tabla,es-noshorthands,es-noquoting]{babel}
 
 % --- Tablas, figuras y diseño ---
 \usepackage{booktabs}
@@ -20,8 +20,8 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{listings}
-\usepackage{url}
-\usepackage{balance}
+\usepackage{xurl}
+\emergencystretch=1.5em
 
 % --- Rutas de gráficos ---
 \graphicspath{{figuras/}}
@@ -32,10 +32,8 @@
 \renewcommand{\lstlistingname}{Listado}
 \renewcommand{\refname}{Referencias}
 
-% --- Estilo de citas: APA 7 / author-year del template (Plan C5-09) ---
-% Nota: Si el docente prefiere citas numéricas como en el medio ciclo,
-% basta comentar la línea siguiente (\citestyle{acmauthoryear}).
-\citestyle{acmauthoryear}
+% --- Estilo de citas: numérico por defecto de acmart ([1], [2], ...),
+% idéntico al informe de medio ciclo (Guía §1 y §6). ---
 
 % --- Configuración de bloques de código (estilo visual del medio ciclo) ---
 \definecolor{codebg}{RGB}{242,246,252}
@@ -61,7 +59,7 @@
   backgroundcolor=\color{codebg},
   basicstyle=\ttfamily\scriptsize,
   keywordstyle=\color{codekw}\bfseries,
-  commentstyle=\color{codecomment}\itshape,
+  commentstyle=\color{codecomment},
   stringstyle=\color{codestring},
   numbers=left,
   numberstyle=\tiny\color{codenum},

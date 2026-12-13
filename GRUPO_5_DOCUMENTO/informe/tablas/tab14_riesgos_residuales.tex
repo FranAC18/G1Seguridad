@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Consolidado de observaciones metodológicas de verificación (\texttt{O-C4-01} a \texttt{O-C4-04}) y riesgos residuales declarados en los cortes \texttt{v0.3} y \texttt{v0.4}. Fuente: \texttt{GRUPO\_4\_VERIFICACION/05\_riesgo\_residual.md}.}
+\label{tab:riesgos-residuales}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l l X X@{}}
+\toprule
+\textbf{ID / Control} & \textbf{Clasificación} & \textbf{Descripción técnica y evidencia} & \textbf{Tratamiento / mitigación futura} \\
+\midrule
+\texttt{O-C4-01} / C05 & Observación C4 & Bloqueo IP compartido en \texttt{127.0.0.1} activó HTTP~423 en intentos 7--12 de \texttt{ATA-06} para cuentas distintas. & Comportamiento esperado de contador cuenta+IP; en producción añadir CAPTCHA o límites diferenciados tras NAT. \\
+\texttt{O-C4-02} / C05 & Observación C4 & Comprobación automática de enumeración en intento 51 de \texttt{ATA-01} quedó cubierta por el bloqueo HTTP~423 previo. & Confirmado mensaje genérico (\texttt{401 Credenciales invalidas}) en intentos 1--5 y en prueba \texttt{EXT-05}. \\
+\texttt{O-C4-03} / C02 & Observación C4 & Enrolamiento TOTP en el primer inicio de sesión (\texttt{estudiante6}) implica confianza al primer uso (TOFU). & Aceptado en laboratorio; en producción requerir aprovisionamiento supervisado o canal secundario. \\
+\texttt{O-C4-04} / C05 & Observación C4 & No se aguardaron 15\,min en vivo para observar desbloqueo automático; verificado con \texttt{Retry-After} (900$\rightarrow$896\,s) y suite C3 (16/16). & Declarado con transparencia; cubierto por pruebas automatizadas con ventana parametrizada. \\
+\texttt{RR-01} / C03 & Riesgo residual & Tokens almacenados en \texttt{localStorage} sin \textit{Content Security Policy} (CSP) ni cookies \texttt{HttpOnly}. & Alcance del Tema~2; acotado por TTL de 900\,s, sesión única y revocación de familia. \\
+\texttt{RR-02} / C05 & Riesgo residual & Ausencia de \textit{rate limiting} global de infraestructura y riesgo de DoS dirigido sobre cuentas bloqueadas. & Alcance del Tema~4; incorporar proxy inverso con limitación de tasa por ruta y reto progresivo. \\
+\texttt{RR-03} / C02 & Riesgo residual & Sin códigos de recuperación TOTP de un solo uso y dependencia de sincronización de reloj ($\pm 1$ paso de 30\,s). & Planificar códigos de respaldo hasheados y monitoreo NTP en una iteración posterior a Gate~3. \\
+\texttt{RR-04} / C01 & Riesgo residual & \texttt{bcrypt} trunca entradas $> 72$\,B; política no revalida claves históricas hasta su cambio. & Validación rechaza $> 72$\,B; considerar migración futura a Argon2id \cite{rfc9106}. \\
+\texttt{RR-05} / C04 & Riesgo residual & Un atacante con credenciales válidas puede desplazar la sesión activa del usuario legítimo (DoS de sesión). & Inherente a \texttt{AC-10}; mitigado conjuntamente por TOTP (\texttt{C02}) y bloqueo (\texttt{C05}). \\
+\texttt{RR-06} / Transv. & Riesgo residual & Sin línea base ni escaneo automatizado con OWASP~ZAP en C2 ni C4. & Incorporar escaneo dinámico automatizado en CI como complemento al arnés PowerShell. \\
+\bottomrule
+\end{tabularx}
+\end{table*}

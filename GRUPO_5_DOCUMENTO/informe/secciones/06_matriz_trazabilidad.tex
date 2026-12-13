@@ -1,18 +1,10 @@
 \section{Matriz de trazabilidad}
 \label{sec:matriz-trazabilidad}
 
-% ============================================================================
-% GUÍA DE REDACCIÓN PROPIA (Guía §8 — elemento central del informe):
-%   - Explicar cómo la Tabla~\ref{tab:matriz-trazabilidad} vincula cada control
-%     mínimo IAM (T1-C01..C06) con su archivo:línea real en software/, su commit
-%     SHA en main, las tres normas (ISO/IEC 27002:2022, NIST SP 800-53 Rev. 5 y
-%     NCI-CGE grupo 410), la prueba ejecutada y el resultado ANTES/DESPUÉS.
-%   - Indicar que cada SHA y ruta fue auditado contra el repositorio
-%     (ver GRUPO_5_DOCUMENTO/02_trazabilidad.md).
-%   - Al recibir GRUPO_4_VERIFICACION/matriz_trazabilidad.csv consolidada,
-%     completar las casillas [PENDIENTE C4] en tablas/tab09_matriz_trazabilidad.tex.
-% ============================================================================
+La Tabla~\ref{tab:matriz-trazabilidad} constituye el elemento central de auditoría del informe (Guía~\S8). Cada fila establece una cadena cerrada e inspeccionable entre los seis elementos exigidos por la rúbrica: (1)~identificador del control mínimo IAM (\texttt{T1-C01} a \texttt{T1-C06}); (2)~ruta exacta \texttt{archivo:línea} en \texttt{software/src/}; (3)~commit SHA integrado en \texttt{main}; (4)~cláusulas normativas correspondientes de ISO/IEC~27002:2022 \cite{iso27002_2022}, NIST~SP~800-53~Rev.~5 \cite{nist_800_53_r5} y NCI-CGE grupo~410 \cite{nci_cge_410}; (5)~ataque o inspección reproducible ejecutada sobre el mismo arnés; y (6)~contraste empírico antes/después con sus identificadores de evidencia.
 
-\textit{[PENDIENTE REDACCIÓN PROPIA: explicación de la cadena de trazabilidad control $\rightarrow$ código $\rightarrow$ commit $\rightarrow$ norma $\rightarrow$ prueba $\rightarrow$ evidencia, citando la Tabla~\ref{tab:matriz-trazabilidad}.]}
+Durante la auditoría interna ejecutada por la célula~C5 (\texttt{GRUPO\_5\_DOCUMENTO/\allowbreak 02\_trazabilidad.md}), se verificó mediante \texttt{git show} y \texttt{git tag -l} que los seis commits de implementación (\texttt{9856ba6}, \texttt{7b86b4b}, \texttt{412cb0c}, \texttt{d4eaef8}, \texttt{61c1b3b} y \texttt{6644403}) y los cuatro cortes congelados (\texttt{v0.1-repo} en \texttt{2c33c82}, \texttt{v0.2-diagnostico} en \texttt{5d7c3ab}, \texttt{v0.3-endurecimiento} en \texttt{bda48e2} y \texttt{v0.4-verificacion} en \texttt{874d4e2}) existen en el historial lineal de \texttt{main}, y que todos los archivos referenciados coinciden con el árbol real del código y con los hashes SHA-256 publicados en \texttt{indice\_evidencias\_c4.csv}.
+
+Se deja constancia transparente de que, debido a la regla de fusión \textit{squash merge} (\texttt{R-05}), los commits \texttt{7b86b4b} (\#30, \texttt{T1-C02}) y \texttt{61c1b3b} (\#36, \texttt{T1-C05}) conservan el pie \texttt{Control/Norma/Evidencia/Ataque} directamente en el mensaje de \texttt{main}, mientras que en los otros cuatro controles el pie completo permanece trazable en los commits de sus ramas de origen (\texttt{refs/pull/*/head}), salvedad documentada por el Delegado de Integraciones al cerrar Gate~3 (\#52). Esta estructura permite que durante la defensa en vivo (Guía~\S9) cualquier integrante localice en segundos tanto el texto normativo aplicable como las líneas exactas de código que lo implementan.
 
 \input{tablas/tab09_matriz_trazabilidad}

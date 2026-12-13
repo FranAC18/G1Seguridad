@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Políticas y parámetros de configuración IAM endurecidos en \texttt{software/src/config/env.js} (\texttt{v0.3-endurecimiento}). Fuente: \texttt{GRUPO\_3\_ENDURECIMIENTO/config/politicas\_iam.md}.}
+\label{tab:politicas-iam}
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}l l X@{}}
+\toprule
+\textbf{Variable / parámetro} & \textbf{Valor / límite} & \textbf{Regla de seguridad forzada} \\
+\midrule
+\texttt{BCRYPT\_COST} & 12 (mín. 12) & Coste mínimo forzado; longitud 12--72\,B; \texttt{HASH\_SENUELO} anti-timing. \\
+\texttt{TOTP\_PERIOD} / \texttt{VENTANA} & 30\,s / $\pm 1$ & RFC~6238, 6 dígitos; secreto AES-256-GCM (\texttt{v1:}); anti-replay por paso. \\
+\texttt{ACCESS\_TOKEN\_TTL} & 15\,m (máx. 900\,s) & Valores $> 900$\,s o inválidos revierten automáticamente a \texttt{15m}. \\
+\texttt{REFRESH\_TOKEN\_TTL\_DIAS} & 7 días & Opaco 48\,B, SHA-256 en BD; rotación 1 uso y revocación de familia. \\
+\texttt{BLOQUEO\_UMBRAL} & 5 (mín. 5) & Cuenta fallos de contraseña (lista blanca); excluye \texttt{totp\_invalido}. \\
+\texttt{BLOQUEO\_VENTANA\_MIN} & 15\,min (mín. 1) & Ventana móvil por correo normalizado e IP (\texttt{req.ip} sin \texttt{XFF}). \\
+\texttt{BLOQUEO\_DURACION\_MIN} & 15\,min (mín. 1) & HTTP~423 + \texttt{Retry-After}; mensaje genérico sin enumeración. \\
+Sesiones activas & 1 por usuario & Transacción \texttt{SELECT ... FOR UPDATE}; token desplazado $\rightarrow$ 401. \\
+\bottomrule
+\end{tabularx}
+\end{table}

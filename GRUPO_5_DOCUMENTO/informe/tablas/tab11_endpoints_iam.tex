@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{Inventario de endpoints REST de la superficie IAM y CRUD del SGA (\texttt{http://127.0.0.1:3000}). Fuente: \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/04\_inventario\_modulos.md} y \texttt{GRUPO\_3\_ENDURECIMIENTO/02\_controles/}.}
+\label{tab:endpoints-iam}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l l l X l@{}}
+\toprule
+\textbf{Método} & \textbf{Ruta} & \textbf{Autenticación} & \textbf{Propósito funcional y regla de acceso} & \textbf{Control / Prueba} \\
+\midrule
+\texttt{GET} & \texttt{/api/health} & Pública & Estado del servidor Express y conexión PostgreSQL. & Smoke test \\
+\texttt{POST} & \texttt{/api/auth/login} & Pública & Validación de credenciales, bloqueo 5/15\,min y emisión de desafío MFA. & T1-C01, C02, C05 / ATA-01, 04, 06 \\
+\texttt{POST} & \texttt{/api/auth/totp/*} & Desafío MFA & Enrolamiento QR y verificación TOTP con anti-replay (\texttt{v0.3}). & T1-C02, C04 / ATA-04, 05 \\
+\texttt{POST} & \texttt{/api/auth/refresh} & Refresh opaco & Rotación de un solo uso y revocación de familia ante reutilización. & T1-C03 / ATA-03, EXT-06 \\
+\texttt{POST} & \texttt{/api/auth/logout} & Bearer JWT & Revocación efectiva en BD de la sesión y sus \textit{refresh tokens}. & T1-C03 / ATA-03 \\
+\texttt{GET} & \texttt{/api/auth/perfil} & Bearer JWT & Perfil del usuario autenticado, rol desde BD y conteo de sesiones. & T1-C03, C04 / ATA-03, 05 \\
+\texttt{GET/POST} & \texttt{/api/notas} & Bearer JWT & Listado filtrado por rol/dueño y alta de notas (solo docente/admin). & T1-C06 / ATA-02, EXT-03 \\
+\texttt{GET/PUT/DEL} & \texttt{/api/notas/:id} & Bearer JWT & Lectura/edición restringida al dueño de materia o estudiante; borrado solo admin. & T1-C06 / ATA-02 (IDOR) \\
+\texttt{GET/POST} & \texttt{/api/matriculas} & Bearer JWT & Listado filtrado a matrículas propias en estudiantes; alta solo admin. & T1-C06 / EXT-03 \\
+\texttt{GET/DEL} & \texttt{/api/matriculas/:id} & Bearer JWT & Consulta restringida a dueño o docente/admin; borrado solo admin. & T1-C06 / ATA-02 (IDOR) \\
+\texttt{GET} & \texttt{/api/materias}, \texttt{/:id} & Bearer JWT & Listado de materias; detalle filtra notas ajenas según rol (\texttt{D-20}). & T1-C06 / EXT-02 \\
+\texttt{GET/PATCH} & \texttt{/api/usuarios}, \texttt{/:id} & Bearer JWT & Listado solo admin; perfil propio/admin; edición acotada a \texttt{nombre\_completo}. & T1-C06 / ATA-02, EXT-01 \\
+\texttt{PATCH} & \texttt{/api/usuarios/:id/estado} & Bearer JWT & Activación o desactivación de cuentas (exclusivo de administrador). & T1-C06 / EXT-01, EXT-04 \\
+\texttt{GET} & \texttt{/api/auditoria} & Bearer JWT & Bitácora \texttt{auditoria\_iam} en modo solo lectura para administrador. & T1-C06 / ATA-02 \\
+\bottomrule
+\end{tabularx}
+\end{table*}

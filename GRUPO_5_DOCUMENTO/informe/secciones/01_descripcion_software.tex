@@ -1,52 +1,55 @@
 \section{Descripción del software elegido}
 \label{sec:descripcion-software}
 
-% ============================================================================
-% GUÍA DE REDACCIÓN PROPIA (Fuente: GRUPO_1_DEFINICION_SOFTWARE/01..08):
-%   1. Propósito del SGA y módulos CRUD (usuarios, materias, matrículas, notas,
-%      auditoría IAM); operación 100 % local en 127.0.0.1:3000 con 12 cuentas
-%      ficticias (@example.test), 10 materias, 12 matrículas y 12 notas.
-%   2. Explicar la pila tecnológica citando la Tabla~\ref{tab:stack-sga}.
-%   3. Explicar el contexto y la arquitectura por capas citando las
-%      Figuras~\ref{fig:contexto-sga} y \ref{fig:arquitectura-sga} y el modelo
-%      de datos (7 tablas) en la Figura~\ref{fig:modelo-datos-sga}.
-%   4. Explicar la superficie IAM y los tres roles (administrador, docente,
-%      estudiante) con sus reglas de propiedad citando la Tabla~\ref{tab:roles-permisos}.
-% ============================================================================
-
 \subsection{Propósito, alcance y pila tecnológica}
 \label{subsec:proposito-stack}
-\textit{[PENDIENTE REDACCIÓN PROPIA: propósito del SGA, laboratorio aislado con datos ficticios y referencia a la Tabla~\ref{tab:stack-sga}.]}
+
+El software auditado es el \textbf{Sistema de Gestión Académica (SGA --- Laboratorio IAM)}, diseñado como aplicación web propia con autenticación local, operaciones CRUD completas y API REST acoplada a una base de datos relacional PostgreSQL. Su propósito funcional consiste en administrar cuentas académicas, materias, matrículas, calificaciones y registros de auditoría IAM dentro de un entorno de laboratorio reproducible en menos de quince minutos desde un clon limpio del repositorio mediante un único script de arranque (\texttt{iniciar.ps1} / \texttt{iniciar.sh}).
+
+La aplicación opera íntegramente en red local de bucle invertido (\texttt{127.0.0.1:3000} para la API REST y los archivos estáticos de la SPA; \texttt{127.0.0.1:5433} para PostgreSQL en contenedor Docker) sin consumir redes de distribución de contenido, tipografías remotas ni proveedores de identidad externos. El conjunto de datos de prueba sembrado de forma idempotente mediante \texttt{npm run reset} contiene doce cuentas ficticias bajo el dominio reservado \texttt{@example.test} (RFC~2606), distribuidas en dos administradores (\texttt{admin1}, \texttt{admin2}), cuatro docentes (\texttt{docente1} a \texttt{docente4}) y seis estudiantes (\texttt{estudiante1} a \texttt{estudiante6}), junto con diez materias, doce matrículas, doce calificaciones y diez registros base de auditoría. La Tabla~\ref{tab:stack-sga} resume las versiones verificadas y el rol de cada componente tecnológico.
 
 \input{tablas/tab01_stack_sga}
 
 \subsection{Arquitectura y modelo de datos}
 \label{subsec:arquitectura-datos}
-\textit{[PENDIENTE REDACCIÓN PROPIA: explicación de contexto, componentes, límites de confianza y modelo relacional citando Figuras~\ref{fig:contexto-sga}, \ref{fig:arquitectura-sga} y \ref{fig:modelo-datos-sga}.]}
+
+La arquitectura del SGA separa la interfaz de usuario, los servicios de dominio y la persistencia relacional en tres capas desacopladas. La Figura~\ref{fig:contexto-sga} muestra el diagrama de contexto, los actores institucionales y el punto de interacción de los clientes de laboratorio utilizados en las fases de diagnóstico y verificación.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{fig01_contexto_sga.png}
-  \caption{Diagrama de contexto y actores del Sistema de Gestión Académica (SGA). Fuente: \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/diagramas/contexto.png}.}
+  \includegraphics[width=0.95\columnwidth]{fig01_contexto_sga.png}
+  \caption{Diagrama de contexto y actores del Sistema de Gestión Académica (SGA). Fuente: \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/\allowbreak diagramas/contexto.png}.}
+  \Description{Diagrama de contexto del SGA mostrando los actores administrador, docente y estudiante interactuando con el sistema local y PostgreSQL.}
   \label{fig:contexto-sga}
 \end{figure}
 
+En el nivel interno, ilustrado en la Figura~\ref{fig:arquitectura-sga}, el servidor Express organiza la lógica de seguridad en módulos dedicados: \texttt{src/auth/} concentra los servicios de contraseñas (\texttt{password.js}), doble factor (\texttt{totp.js}), emisión y validación de tokens (\texttt{tokens.js}), gestión de sesiones (\texttt{sesiones.js}) y control de intentos fallidos (\texttt{bloqueo.js}), mientras que \texttt{src/middleware/} aloja la autenticación (\texttt{autenticacion.js}) y la autorización por rol y objeto (\texttt{autorizacion.js}). La interfaz web (\texttt{software/public/}) se estructura en cuatro hojas de estilo y cinco módulos JavaScript vanilla (\texttt{api.js}, \texttt{app.js}, \texttt{reports.js}, \texttt{ui.js} y \texttt{views.js}) que renderizan vistas de inicio de sesión, reportes, cursos, calificaciones, personas, matrículas, perfil y auditoría. Esta modularidad permitió congelar debilidades controladas en \texttt{v0.1-repo} y endurecer cada control de forma aislada en \texttt{v0.3-endurecimiento}.
+
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{fig02_arquitectura_sga.png}
-  \caption{Arquitectura de componentes, módulos IAM y fronteras de confianza del SGA. Fuente: \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/diagramas/arquitectura.png}.}
+  \includegraphics[width=0.86\textwidth]{fig02_arquitectura_sga.png}
+  \caption{Arquitectura de componentes, módulos IAM y fronteras de confianza del SGA. Fuente: \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/\allowbreak diagramas/arquitectura.png}.}
+  \Description{Arquitectura del SGA con interfaz SPA, servidor Express, módulos IAM en src/auth y src/middleware, y base de datos PostgreSQL.}
   \label{fig:arquitectura-sga}
 \end{figure*}
 
+La capa de datos, representada en la Figura~\ref{fig:modelo-datos-sga}, se implementa en PostgreSQL~16 con siete tablas principales: cuatro entidades académicas (\texttt{usuarios}, \texttt{materias}, \texttt{matriculas} y \texttt{notas}) y tres tablas de soporte IAM (\texttt{sesiones}, \texttt{intentos\_login} y \texttt{auditoria\_iam}). Durante el endurecimiento se añadieron las columnas TOTP en \texttt{usuarios} (\texttt{totp\_habilitado}, \texttt{totp\_secreto\_cifrado} y \texttt{totp\_ultimo\_paso}) y la tabla \texttt{refresh\_tokens} con soporte de \texttt{familia\_id} para implementar rotación de un solo uso y revocación completa ante reutilización.
+
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{fig03_modelo_datos_sga.png}
-  \caption{Modelo relacional de base de datos PostgreSQL del SGA (7 tablas, incluyendo \texttt{sesiones}, \texttt{intentos\_login} y \texttt{auditoria\_iam}). Fuente: \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/diagramas/modelo\_datos.png}.}
+  \includegraphics[width=0.86\textwidth]{fig03_modelo_datos_sga.png}
+  \caption{Modelo relacional de base de datos PostgreSQL del SGA (entidades académicas y tablas IAM). Fuente: \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/\allowbreak diagramas/modelo\_datos.png}.}
+  \Description{Diagrama entidad relación de PostgreSQL con las tablas usuarios, materias, matriculas, notas, sesiones, intentos\_login y auditoria\_iam.}
   \label{fig:modelo-datos-sga}
 \end{figure*}
 
-\subsection{Superficie IAM y matriz de roles}
+\subsection{Superficie IAM, inventario de endpoints y matriz de roles}
 \label{subsec:superficie-iam}
-\textit{[PENDIENTE REDACCIÓN PROPIA: descripción de endpoints protegidos, gestión de sesiones en v0.1 y política de permisos citando la Tabla~\ref{tab:roles-permisos}.]}
+
+La superficie de ataque IAM comprende los endpoints de ciclo de vida de sesión (\texttt{/api/auth/login}, \texttt{/api/auth/logout}, \texttt{/api/auth/refresh}, \texttt{/api/auth/perfil} y las rutas \texttt{/api/auth/totp/*} incorporadas en \texttt{v0.3}) junto con los recursos protegidos que reciben identificadores numéricos en ruta (\texttt{/api/usuarios/:id}, \texttt{/api/notas/:id}, \texttt{/api/\allowbreak matriculas/:id}, \texttt{/api/materias/:id} y \texttt{/api/auditoria}). La Tabla~\ref{tab:endpoints-iam} inventaría la totalidad de las rutas expuestas, su requisito de autenticación y su vinculación con los controles y pruebas del estudio.
+
+\input{tablas/tab11_endpoints_iam}
+
+El modelo de autorización define tres roles institucionales con responsabilidades diferenciadas: el \textit{administrador} gestiona el catálogo completo de cuentas, materias, matrículas, notas y consulta la bitácora \texttt{auditoria\_iam}; el \textit{docente} consulta su perfil y matrículas, y administra exclusivamente las calificaciones de sus materias asignadas; y el \textit{estudiante} consulta únicamente su propio perfil, sus matrículas y sus calificaciones sin capacidad de escritura. La Tabla~\ref{tab:roles-permisos} fija la política formal de permisos y propiedad por objeto que sirvió de referencia tanto para los ataques IDOR del diagnóstico como para la implementación y verificación de \texttt{T1-C06}.
 
 \input{tablas/tab02_roles_permisos}

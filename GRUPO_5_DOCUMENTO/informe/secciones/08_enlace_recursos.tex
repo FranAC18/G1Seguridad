@@ -1,38 +1,29 @@
 \section{Enlace a la carpeta de recursos extra}
 \label{sec:enlace-recursos}
 
-% ============================================================================
-% GUÍA §6 punto 8 y §7 / PLAN §7.7:
-%   - Este apartado debe ir AL FINAL del informe.
-%   - Reemplazar la URL pendiente por el enlace público de lectura de Google Drive
-%     (carpeta Grupo1_IAM_Recursos) entregado por Jordan (C4/C6) y probado en
-%     ventana de incógnito (documentado en GRUPO_5_DOCUMENTO/05_enlace_recursos.md).
-% ============================================================================
-
-\textit{[PENDIENTE ENLACE DE JORDAN (C6): insertar aquí la URL funcional probada en modo incógnito hacia la carpeta \texttt{Grupo1\_IAM\_Recursos} y confirmar permisos de lectura para el docente.]}
+En cumplimiento de la Guía~\S6 (punto~8) y \S7, se facilita el acceso en modo de lectura (sin requerir credenciales adicionales y verificado en ventana de incógnito, documentado en \texttt{GRUPO\_5\_DOCUMENTO/\allowbreak 05\_enlace\_recursos.md}) a la carpeta de recursos extra en la nube y al repositorio fuente del proyecto:
 
 \begin{itemize}
-  \item \textbf{Carpeta de recursos (Google Drive):} \texttt{[PENDIENTE URL DRIVE — Grupo1\_IAM\_Recursos]}
-  \item \textbf{Repositorio del proyecto (código fuente y trazabilidad):} \url{https://github.com/FranAC18/G1Seguridad}
+  \item \textbf{Carpeta de recursos extra (\texttt{Grupo1\_IAM\_Recursos}, Google Drive):} \url{https://drive.google.com/drive/folders/13Oz4PcNFrATAxhaj2f4HQ_i0S_E9LtT0?usp=sharing}
+  \item \textbf{Repositorio del proyecto (código fuente, historial de commits y evidencias SHA-256):} \url{https://github.com/FranAC18/G1Seguridad}
 \end{itemize}
+
+Los archivos multimedia y evidencias pesadas se mantienen en Google Drive para cumplir la regla de tamaño del repositorio (\texttt{R-08}, máximo 5\,MB por archivo en Git), conservando en el repositorio el código fuente, los diagramas editables y el manifiesto de integridad SHA-256. La Tabla~\ref{tab:estructura-drive} resume el contenido disponible para auditoría del docente.
 
 \begin{table}[h]
 \centering
-\caption{Estructura de la carpeta de recursos extra \texttt{Grupo1\_IAM\_Recursos} (Plan \S7.7).}
+\caption{Contenido de la carpeta de recursos extra \texttt{Grupo1\_IAM\_Recursos} en la nube y su correspondencia con el repositorio.}
 \label{tab:estructura-drive}
 \footnotesize
 \begin{tabularx}{\columnwidth}{@{}l X@{}}
 \toprule
-\textbf{Elemento} & \textbf{Contenido archivado} \\
+\textbf{Recurso / ubicación} & \textbf{Contenido archivado y verificable} \\
 \midrule
-\texttt{00\_LEEME.md} & Índice, instrucciones de verificación y manifiesto SHA256. \\
-\texttt{01\_capturas/} & Capturas en alta resolución organizadas por \texttt{ATA} y \texttt{CTL}. \\
-\texttt{02\_videos/} & Videos cortos ($\le 2$\,min) antes/después y Plan B de demo. \\
-\texttt{03\_reportes\_herramientas/} & Scripts PowerShell, salidas crudas y reportes CSV/log. \\
-\texttt{04\_logs/} & Logs de aplicación, autenticación y auditoría IAM. \\
-\texttt{05\_stride\_editable/} & Diagramas editables (\texttt{.drawio}) de arquitectura y STRIDE. \\
-\texttt{06\_codigo\_fuente/} & Enlace al repositorio en \texttt{v1.0-entrega} y respaldo ZIP. \\
-\texttt{07\_informe/} & PDF final del informe y fuentes LaTeX completas. \\
+\texttt{01\_evidencias\_c4/} (Drive) & Paquete completo de verificación (\texttt{02\_antes\_despues/} con capturas PNG en alta resolución, logs PowerShell, CSV de peticiones/métricas) e índice \texttt{indice\_evidencias\_c4.csv} con hashes SHA-256. \\
+\texttt{02\_videos/} (Drive) & Videos cortos de demostración y evidencia de los ataques antes/después (alojados fuera de Git conforme a \texttt{R-08}). \\
+\texttt{GRUPO\_1\_*/} y \texttt{GRUPO\_2\_*/} (Repo) & Diagramas editables (\texttt{.drawio} y \texttt{.mmd}) de arquitectura y STRIDE, scripts PowerShell \texttt{ATA-01..06} y capturas ANTES sobre \texttt{v0.1-repo}. \\
+\texttt{GRUPO\_3\_*/} y \texttt{software/} (Repo) & Código fuente endurecido (\texttt{v0.3-endurecimiento}), pruebas automatizadas (69/69), logs y capturas de controles \texttt{CTL-T1-C01..C06}. \\
+\texttt{GRUPO\_5\_*/} y \texttt{GRUPO\_6\_*/} (Repo) & Fuentes LaTeX completas (\texttt{acmart}), auditoría de trazabilidad, diapositivas (\texttt{02\_diapositivas.pptx}), guion y banco de 24 preguntas. \\
 \bottomrule
 \end{tabularx}
 \end{table}

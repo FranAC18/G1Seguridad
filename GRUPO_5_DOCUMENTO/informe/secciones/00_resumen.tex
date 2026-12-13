@@ -1,12 +1,1 @@
-% ============================================================================
-% RESUMEN (redactar con palabras propias — máx. ~180–220 palabras)
-% Puntos clave a cubrir (en un solo párrafo, tercera persona):
-%   - Problema y objetivo: auditoría y endurecimiento IAM del SGA (Tema 1).
-%   - Metodología: 3 fases (diagnóstico sobre v0.1-repo, endurecimiento C01-C06
-%     en v0.3-endurecimiento, verificación antes/después en Gate 4).
-%   - Controles implementados: bcrypt 12, TOTP RFC 6238, access corto + refresh
-%     rotativo, sesión única, bloqueo temporal 5/15 min y RBAC/IDOR.
-%   - Resultado principal y alineación normativa (ISO 27002:2022, NIST 800-53
-%     Rev. 5, NCI-CGE grupo 410) + mención al enlace de recursos.
-% ============================================================================
-\textit{[PENDIENTE REDACCIÓN PROPIA: Resumen ejecutivo del informe (180--220 palabras).]}
+Este informe documenta la auditoría y el endurecimiento de la gestión de identidad y accesos (IAM) aplicados a un Sistema de Gestión Académica (SGA) propio desarrollado con Node.js, Express, PostgreSQL y una interfaz web sin dependencias externas, operado en un laboratorio local aislado con datos ficticios. El trabajo ejecutó una metodología en tres fases sobre cortes congelados del repositorio: diagnóstico inicial (\texttt{v0.1-repo} a \texttt{v0.2-diagnostico}), implementación de los seis controles mínimos del Tema~1 (\texttt{v0.3-endurecimiento}) y verificación comparativa antes/después (\texttt{v0.4-verificacion}). En el diagnóstico se modelaron amenazas con STRIDE, se priorizaron doce riesgos y se ejecutaron seis ataques reproducibles más una inspección de base de datos, confirmando hashes SHA-1 sin sal, ausencia de doble factor y bloqueo, sesiones concurrentes sin límite, vigencia de tokens tras el cierre de sesión y exposición IDOR/BOLA en los siete casos probados. Durante el endurecimiento se implementaron \texttt{bcrypt} de coste~12, TOTP conforme a RFC~6238 con secreto cifrado AES-256-GCM y anti-replay, \textit{access tokens} de 900\,s con \textit{refresh tokens} opacos rotativos y revocación de familia, sesión única serializada mediante bloqueo de fila, bloqueo temporal HTTP~423 tras cinco fallos y control de acceso RBAC con verificación de propiedad por objeto. La repetición controlada de los ataques confirmó la mitigación de los seis controles, registrando su trazabilidad completa frente a ISO/IEC~27002:2022, NIST~SP~800-53~Rev.~5 y las Normas de Control Interno de la Contraloría General del Estado (grupo~410), junto con los riesgos residuales declarados y el enlace verificado a la carpeta de evidencias.

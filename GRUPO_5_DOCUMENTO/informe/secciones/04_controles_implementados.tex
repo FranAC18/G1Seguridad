@@ -1,140 +1,130 @@
 \section{Controles implementados}
 \label{sec:controles-implementados}
 
-% ============================================================================
-% GUÍA DE REDACCIÓN PROPIA (Fuente: GRUPO_3_ENDURECIMIENTO/02_controles/*.md,
-% 03_commits.md y software/src/):
-%   - Presentar la alineación normativa general (Tabla~\ref{tab:alineacion-normativa})
-%     y el resumen de implementación con commits y autores reales
-%     (Tabla~\ref{tab:controles-commits}).
-%   - REGLA DE LA GUÍA (§4, p. 7): para cada uno de los seis controles
-%     T1-C01..C06, redactar CON PALABRAS PROPIAS por qué la implementación
-%     cumple el texto normativo citado de ISO/IEC 27002:2022, NIST SP 800-53
-%     Rev. 5 y NCI-CGE grupo 410 (no copiar definiciones textuales de IA).
-%   - Indicar explícitamente el integrante responsable, el commit SHA en main,
-%     archivo:línea y citar los Listados~\ref{lst:c01}--\ref{lst:c06} y
-%     Figuras~\ref{fig:c02-totp-qr}--\ref{fig:c06-ui-estudiante}.
-% ============================================================================
-
-\textit{[PENDIENTE REDACCIÓN PROPIA: visión general del endurecimiento IAM sobre \texttt{main}, citando las Tablas~\ref{tab:alineacion-normativa} y \ref{tab:controles-commits}.]}
+El endurecimiento se ejecutó sobre \texttt{v0.2-diagnostico} e integró los seis controles mínimos del Tema~1 en el corte congelado \texttt{v0.3-endurecimiento} (\texttt{bda48e2}). Cada control fue desarrollado en su propia rama corta, sometido a pruebas unitarias y de regresión, y fusionado mediante un \textit{Pull Request} individual con política de seguridad activa por defecto. La Tabla~\ref{tab:alineacion-normativa} resume el mapeo normativo base de partida, la Tabla~\ref{tab:controles-commits} consolida el responsable, el commit SHA en \texttt{main}, los archivos modificados y el resultado de las 69 pruebas automatizadas ejecutadas por la célula~C3 (62 casos IAM más 7 pruebas de humo, todos aprobados sin fallos y con \texttt{npm audit --omit=dev} en cero vulnerabilidades), y la Tabla~\ref{tab:politicas-iam} sintetiza los parámetros de configuración endurecidos en \texttt{software/src/config/env.js}.
 
 \input{tablas/tab06_alineacion_normativa}
 \input{tablas/tab07_controles_commits}
+\input{tablas/tab13_politicas_iam}
 
 \subsection{T1-C01: Contraseñas robustas y hash lento}
 \label{subsec:ctl-c01}
-% Responsable: Omar Figueroa (@OmarFProg) | Commit: 9856ba6 (#32)
-% Norma: ISO 5.17 / NIST IA-5(1) / NCI 410-13 num. 3
-% Puntos clave: bcryptjs coste 12 (D-16), prefijo $2b$12$, rehash transparente
-% desde SHA-1 legado al iniciar sesión, política >= 12 bytes y <= 72 bytes,
-% lista de contraseñas comunes (NIST 800-63B \cite{nist_800_63b}).
-\textit{[PENDIENTE REDACCIÓN PROPIA: explicación técnica y justificación normativa de T1-C01, citando el Listado~\ref{lst:c01} y \cite{iso27002_2022,nist_800_53_r5,nci_cge_410,nist_800_63b}.]}
+
+\textbf{Responsable:} Omar Figueroa (\texttt{@OmarFProg}), commit \texttt{9856ba6} (PR~\#32). Para reemplazar los hashes SHA-1 sin sal de \texttt{v0.1}, se evaluó Argon2id \cite{rfc9106} frente a \texttt{bcryptjs} de coste~12 \cite{provos1999bcrypt}, adoptando este último (\texttt{D-16}) por ofrecer sal criptográfica única por credencial, factor de trabajo adaptable ($2^{12}$ iteraciones de \textit{eksblowfish}) y portabilidad completa en contenedores \texttt{node:22-alpine} y Windows sin toolchain nativo C++.
+
+Como muestra el Listado~\ref{lst:c01} (\texttt{software/src/auth/\allowbreak password.js:40-77}), \texttt{generarHashContrasena()} aplica un mínimo obligatorio de coste~12 fijado mediante \texttt{Math.max(12, ...)} en \texttt{env.js:65} y rechaza entradas vacías o superiores a 72~bytes (límite de truncamiento de \texttt{bcrypt}). Cuando el usuario consultado no existe en la base de datos, el servicio ejecuta igualmente una comparación contra \texttt{HASH\_SENUELO} para mitigar ataques de enumeración por diferencia de tiempo de respuesta. Asimismo, \texttt{verificarContrasena()} mantiene compatibilidad transitoria mediante \texttt{crypto.timingSafeEqual} para hashes legados de 40~hex, disparando un \textit{rehash} transparente a \texttt{\$2b\$12\$} en \texttt{auth.routes.js:87-99} únicamente cuando la contraseña válida es confirmada; una clave incorrecta jamás modifica el registro. La política de contraseñas (\texttt{password.js:85-111}) exige mínimo 12~bytes, rechaza cadenas de solo espacios y bloquea claves comunes sin imponer reglas arbitrarias de composición, siguiendo las guías modernas de NIST~SP~800-63B-4 \cite{nist_800_63b,owasp_cs_password_storage}.
+
+\textbf{Cumplimiento normativo:} satisface ISO/IEC~27002:2022~\S5.17 (\textit{Información de autenticación}) \cite{iso27002_2022} al resguardar los secretos de autenticación en reposo con sal aleatoria e imposibilitar su recuperación directa; cumple NIST~SP~800-53~Rev.~5~\texttt{IA-5(1)} (\textit{Autenticación basada en contraseña}) \cite{nist_800_53_r5} al emplear función de derivación lenta, longitud mínima y lista de rechazo; y responde a NCI-CGE~\texttt{410-13}~num.~3 \cite{nci_cge_410} sobre protección criptográfica de credenciales de acceso.
 
 \lstinputlisting[
   firstnumber=40,
-  caption={Generación y verificación de hashes \texttt{bcrypt} coste 12 con migración desde SHA-1 legado (\texttt{software/src/auth/password.js}, líneas 40--77, commit \texttt{9856ba6}).},
+  caption={Generación y verificación de hashes \texttt{bcrypt} coste~12 con migración segura desde SHA-1 legado (\texttt{software/src/auth/password.js:40-77}, commit \texttt{9856ba6}).},
   label={lst:c01}
 ]{listados/ctl_c01_password.js}
 
 \subsection{T1-C02: Doble factor de autenticación (TOTP)}
 \label{subsec:ctl-c02}
-% Responsable: Landa (@Angellanda10) | Commit: 7b86b4b (#30)
-% Norma: ISO 8.5 / NIST IA-2(1), IA-2(2) / NCI 410-13 num. 3
-% Puntos clave: RFC 6238 \cite{rfc6238} (6 dígitos, 30 s, ventana ±1), secreto
-% cifrado AES-256-GCM en BD (prefijo v1:), enrolamiento QR sin fuga de secreto,
-% desafío JWT con proposito:'mfa' (401 si se usa como Bearer) y anti-replay por timeStep.
-\textit{[PENDIENTE REDACCIÓN PROPIA: explicación técnica y justificación normativa de T1-C02, citando el Listado~\ref{lst:c02}, Figura~\ref{fig:c02-totp-qr} y \cite{rfc6238}.]}
+
+\textbf{Responsable:} Angel Manuel Landazuri Chávez (\texttt{@Angellanda10}), commit \texttt{7b86b4b} (PR~\#30). El flujo de autenticación fue rediseñado en dos pasos obligatorios (\texttt{D-17}). Tras comprobar credenciales válidas, \texttt{/api/auth/login} (\texttt{auth.routes.js:108-125}) ya no emite \textit{access} ni \textit{refresh token}, sino únicamente un desafío JWT temporal (\texttt{desafioToken}, vigencia de 5~minutos y reclamo \texttt{proposito: 'mfa'}) firmado con clave derivada dedicada. Si un atacante intenta presentar este desafío como cabecera \texttt{Bearer} en \texttt{/api/auth/perfil}, \texttt{/api/notas} o \texttt{/api/usuarios}, el middleware \texttt{autenticacion.js} lo rechaza con HTTP~401 (regresión verificada en \texttt{npm run iam}, 9/9 casos).
+
+El módulo \texttt{software/src/auth/totp.js:26-281} (extracto en el Listado~\ref{lst:c02}) implementa el algoritmo TOTP estándar RFC~6238 \cite{rfc6238} con códigos de 6~dígitos, período de 30\,s y ventana de tolerancia $\pm 1$. Los secretos base32 jamás se almacenan en texto claro: se cifran con AES-256-GCM usando \texttt{TOTP\_ENC\_KEY} y se persisten con el prefijo \texttt{v1:} en \texttt{usuarios.totp\_secreto\_cifrado}. Las rutas \texttt{totp.routes.js:38-153} exigen enrolamiento obligatorio con código QR para cuentas nuevas (Figura~\ref{fig:c02-totp-qr}) sin volver a exponer el secreto tras la activación, y guardan el último paso temporal consumido (\texttt{totp\_ultimo\_paso}) para rechazar cualquier reenvío del mismo código OTP con HTTP~401 (\textit{anti-replay}).
+
+\textbf{Cumplimiento normativo:} cumple ISO/IEC~27002:2022~\S8.5 (\textit{Autenticación segura}) \cite{iso27002_2022} al exigir verificación mediante dos factores independientes (algo que el usuario sabe y algo que posee); implementa NIST~SP~800-53~\texttt{IA-2(1)} e \texttt{IA-2(2)} (\textit{Autenticación multifactor}) \cite{nist_800_53_r5} con resistencia a reutilización de códigos tanto en cuentas administrativas como estándar; y atiende NCI-CGE~\texttt{410-13}~num.~3 \cite{nci_cge_410}.
 
 \lstinputlisting[
   firstnumber=138,
-  caption={Verificación TOTP RFC 6238 con descifrado AES-256-GCM del secreto (\texttt{software/src/auth/totp.js}, líneas 138--165, commit \texttt{7b86b4b}).},
+  caption={Verificación TOTP RFC~6238 con descifrado AES-256-GCM del secreto (\texttt{software/src/auth/totp.js:138-165}, commit \texttt{7b86b4b}).},
   label={lst:c02}
 ]{listados/ctl_c02_totp.js}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{fig09_ctl_c02_totp_qr.png}
-  \caption{Interfaz de enrolamiento de doble factor TOTP mediante código QR (\texttt{CTL-T1-C02}). Fuente: \texttt{EV-C3-ENDURE-CTL-T1-C02-01\_qr\_enrolamiento.png}.}
+  \includegraphics[width=0.90\columnwidth]{fig09_ctl_c02_totp_qr.png}
+  \caption{Interfaz de enrolamiento TOTP obligatorio mediante código QR (\texttt{CTL-T1-C02}). Fuente: \texttt{EV-C3-ENDURE-CTL-T1-C02-01\_qr\_enrolamiento.png}.}
+  \Description{Pantalla del SGA mostrando el código QR de enrolamiento TOTP y el campo para verificar el código de seis dígitos.}
   \label{fig:c02-totp-qr}
 \end{figure}
 
 \subsection{T1-C03: Tokens de sesión de vida corta y renovación rotativa}
 \label{subsec:ctl-c03}
-% Responsable: Omar Figueroa (@OmarFProg) | Commit: 412cb0c (#43, UI #44)
-% Norma: ISO 8.5 / NIST AC-12, SC-23 / NCI 410-13 num. 12
-% Puntos clave: access JWT <= 15 min (tope TTL validado), refresh opaco de 48 B
-% almacenado solo como SHA-256 en refresh_tokens, rotación transaccional de un
-% solo uso, revocación de toda la familia ante reutilización y logout real en BD.
-\textit{[PENDIENTE REDACCIÓN PROPIA: explicación técnica y justificación normativa de T1-C03, citando el Listado~\ref{lst:c03}.]}
+
+\textbf{Responsable:} Omar Figueroa (\texttt{@OmarFProg}), commit \texttt{412cb0c} (PR~\#43; sincronización \textit{single-flight} de interfaz en PR~\#44). Debido a que un JWT puramente sin estado impide revocar sesiones activas antes de su expiración \cite{rfc8725,owasp_cs_session}, se implementó un modelo híbrido respaldado en PostgreSQL (\texttt{D-18}). Como detalla el Listado~\ref{lst:c03} (\texttt{software/src/auth/tokens.js:15-48}), el \textit{access token} se firma explícitamente con \texttt{HS256} (impidiendo ataques de sustitución de algoritmo), incorpora \texttt{jti} único y \texttt{tipo: 'access'}, y su vigencia se acota a un tope máximo estricto de 15~minutos (900\,s) mediante \texttt{normalizarAccessTokenTtl()} en \texttt{env.js:30-46}, que revierte cualquier configuración mayor (\texttt{901s}, \texttt{30m}, \texttt{1h}) al valor seguro \texttt{15m}.
+
+El \textit{refresh token} se genera como valor opaco de 48~bytes criptográficamente aleatorios (384~bits $\ge 256$~bits) y solo se persiste su resumen SHA-256 en \texttt{refresh\_tokens}. Cada llamada a \texttt{/api/auth/refresh} (\texttt{sesiones.js:181-316}) valida además que la cuenta siga activa, marca el token anterior como usado en una transacción atómica, rota el \texttt{jti} de la sesión y entrega un nuevo par dentro de la misma \texttt{familia\_id}. Si un adversario reutiliza un \textit{refresh} ya consumido, el servidor detecta la anomalía conforme a las recomendaciones de OAuth~2.0 \cite{rfc9700} y revoca inmediatamente toda la familia y la sesión asociada. En el cliente (\texttt{PR~\#44}), un mecanismo \textit{single-flight} evita condiciones de carrera cuando múltiples peticiones concurrentes vencen al mismo tiempo (4~peticiones paralelas disparan exactamente 1~renovación). Finalmente, \texttt{/api/auth/logout} (\texttt{auth.routes.js:136-184}) marca \texttt{sesiones.activa = FALSE} y revoca los \textit{refresh tokens}, garantizando rechazo HTTP~401 inmediato en \texttt{autenticacion.js:13-56}.
+
+\textbf{Cumplimiento normativo:} atiende ISO/IEC~27002:2022~\S8.5 \cite{iso27002_2022}; satisface NIST~SP~800-53~\texttt{AC-12} (terminación efectiva de sesión en servidor) y \texttt{SC-23} (autenticidad e integridad de sesión frente a secuestro y reutilización de identificadores) \cite{nist_800_53_r5}; y cumple NCI-CGE~\texttt{410-13}~num.~12 \cite{nci_cge_410} respecto a la caducidad y cierre real de sesiones.
 
 \lstinputlisting[
   firstnumber=15,
-  caption={Emisión de \textit{access token} de vida corta con \texttt{jti}, generación de \textit{refresh token} opaco y hash SHA-256 (\texttt{software/src/auth/tokens.js}, líneas 15--48, commit \texttt{412cb0c}).},
+  caption={Emisión de \textit{access token} con \texttt{jti}, generación de \textit{refresh token} opaco de 48~bytes y hash SHA-256 (\texttt{software/src/auth/tokens.js:15-48}, commit \texttt{412cb0c}).},
   label={lst:c03}
 ]{listados/ctl_c03_tokens.js}
 
 \subsection{T1-C04: Control de sesión única por usuario}
 \label{subsec:ctl-c04}
-% Responsable: Omar Figueroa (@OmarFProg) | Commit: d4eaef8 (#46)
-% Norma: ISO 5.15 / NIST AC-10 / NCI 410-13 num. 2
-% Puntos clave: crearSesionUnica bloquea la fila del usuario con SELECT ... FOR UPDATE
-% para serializar logins concurrentes (5 logins paralelos -> 1 sesión activa),
-% revoca sesiones y refresh previos atómicamente y devuelve HTTP 401 al token desplazado.
-\textit{[PENDIENTE REDACCIÓN PROPIA: explicación técnica y justificación normativa de T1-C04, citando el Listado~\ref{lst:c04} y la Figura~\ref{fig:c04-sesion-unica}.]}
+
+\textbf{Responsable:} Omar Figueroa (\texttt{@OmarFProg}), commit \texttt{d4eaef8} (PR~\#46). Para impedir sesiones concurrentes del mismo usuario incluso bajo condiciones de carrera, \texttt{crearSesionUnica()} (\texttt{software/src/auth/sesiones.js:80-147}, Listado~\ref{lst:c04}) abre una transacción SQL y bloquea la fila del usuario con \texttt{SELECT id FROM usuarios WHERE id = \$1 FOR UPDATE}. Sin dicho bloqueo de fila, dos transacciones simultáneas no verían las inserciones pendientes entre sí y dejarían múltiples sesiones activas; con \texttt{FOR UPDATE}, los inicios concurrentes se serializan de forma atómica (verificado en el caso \texttt{C04-11} con 5 logins paralelos que produjeron exactamente 1 sesión activa y 4 \textit{refresh tokens} revocados).
+
+A continuación, la transacción marca \texttt{activa = FALSE} en cualquier sesión previa del usuario junto con sus tokens de renovación e inserta la nueva sesión con su \texttt{jti}. Toda petición posterior con el token desplazado falla en \texttt{autenticacion.js:33-40} con HTTP~401 (\texttt{codigo: "sesion\_invalida"}), comportamiento comprobado también en dos navegadores simultáneos (Figura~\ref{fig:c04-sesion-unica}). Un código TOTP inválido o reutilizado nunca revoca la sesión legítima vigente.
+
+\textbf{Cumplimiento normativo:} responde a ISO/IEC~27002:2022~\S5.15 (\textit{Control de acceso}) \cite{iso27002_2022}; cumple directamente NIST~SP~800-53~\texttt{AC-10} (\textit{Control de sesiones concurrentes}) al imponer un máximo de~1 sesión simultánea por identidad \cite{nist_800_53_r5}; y satisface NCI-CGE~\texttt{410-13}~num.~2 \cite{nci_cge_410} asegurando la responsabilidad individual sobre cada sesión activa.
 
 \lstinputlisting[
   firstnumber=80,
-  caption={Revocación atómica de sesiones previas y serialización de logins concurrentes mediante \texttt{FOR UPDATE} (\texttt{software/src/auth/sesiones.js}, líneas 80--147, commit \texttt{d4eaef8}).},
+  caption={Revocación atómica de sesiones previas y serialización de logins concurrentes con \texttt{FOR UPDATE} (\texttt{software/src/auth/sesiones.js:80-147}, commit \texttt{d4eaef8}).},
   label={lst:c04}
 ]{listados/ctl_c04_sesiones.js}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{fig10_ctl_c04_sesion_unica.png}
-  \caption{Validación de sesión única en dos navegadores simultáneos (\texttt{CTL-T1-C04}): el segundo inicio revoca la sesión anterior. Fuente: \texttt{EV-C3-ENDURE-CTL-T1-C04-04\_ui\_dos\_navegadores.png}.}
+  \includegraphics[width=0.92\columnwidth]{fig10_ctl_c04_sesion_unica.png}
+  \caption{Validación de sesión única en dos navegadores simultáneos (\texttt{CTL-T1-C04}). Fuente: \texttt{EV-C3-ENDURE-CTL-T1-C04-04\_ui\_dos\_navegadores.png}.}
+  \Description{Captura comparativa de dos ventanas de navegador demostrando que el segundo inicio de sesión invalida la primera sesión.}
   \label{fig:c04-sesion-unica}
 \end{figure}
 
 \subsection{T1-C05: Bloqueo temporal por intentos fallidos}
 \label{subsec:ctl-c05}
-% Responsable: Omar Figueroa (@OmarFProg) | Commit: 61c1b3b (#36, UI #34)
-% Norma: ISO 8.5 / NIST AC-7 / NCI 410-13 num. 3
-% Puntos clave: 5 fallos de contraseña en 15 min -> bloqueo 15 min por cuenta e IP,
-% HTTP 423 Locked + cabecera Retry-After, mensaje genérico sin enumerar usuarios,
-% fallos TOTP no contaminan este contador y registro en auditoria_iam.
-\textit{[PENDIENTE REDACCIÓN PROPIA: explicación técnica y justificación normativa de T1-C05, citando el Listado~\ref{lst:c05} y la Figura~\ref{fig:c05-bloqueo-423}.]}
+
+\textbf{Responsable:} Omar Figueroa (\texttt{@OmarFProg}), commit \texttt{61c1b3b} (PR~\#36; visualización de temporizador en UI en PR~\#34). En \texttt{software/src/auth/bloqueo.js:14-86} (Listado~\ref{lst:c05}), \texttt{verificarBloqueo()} consulta \texttt{intentos\_login} dentro de una ventana móvil de 15~minutos contabilizando exclusivamente fallos de contraseña en una lista blanca explícita (\texttt{usuario\_no\_existe}, \texttt{cuenta\_inactiva} y \texttt{contrasena\_invalida}). Los fallos TOTP (\texttt{totp\_invalido}) se registran en \texttt{auditoria\_iam} pero quedan excluidos de este contador para evitar contaminación entre factores.
+
+El bloqueo se evalúa antes de buscar al usuario y antes de verificar la contraseña: al alcanzar 5~fallos por cuenta normalizada o por dirección IP (\texttt{req.ip} sin confiar en \texttt{X-Forwarded-For}), \texttt{auth.routes.js:45-56} responde con HTTP~423 (\textit{Locked}), cabecera \texttt{Retry-After} en segundos y mensaje genérico que impide enumerar usuarios (\texttt{D-19}), reservando HTTP~429 para un eventual \textit{rate limiting} global del Tema~4. Los intentos rechazados durante el bloqueo no se insertan como fallos nuevos y una contraseña válida también es rechazada mientras dura la ventana. Cada activación queda registrada como \texttt{BLOQUEO\_LOGIN} en \texttt{auditoria\_iam} sin almacenar credenciales ni correos sensibles. La interfaz muestra \texttt{Reintenta en N s} (Figura~\ref{fig:c05-bloqueo-423}) y \texttt{env.js:67-71} impide desactivar el control mediante valores nulos o cero.
+
+\textbf{Cumplimiento normativo:} cumple ISO/IEC~27002:2022~\S8.5 \cite{iso27002_2022} al limitar intentos consecutivos fallidos; implementa NIST~SP~800-53~\texttt{AC-7} (\textit{Intentos de inicio de sesión fallidos}) mediante umbral definido, bloqueo automático por intervalo y registro del evento \cite{nist_800_53_r5,owasp_cs_credential_stuffing}; y satisface NCI-CGE~\texttt{410-13}~num.~3 \cite{nci_cge_410}.
 
 \lstinputlisting[
   firstnumber=55,
-  caption={Verificación de umbral de bloqueo por cuenta e IP y registro de intentos fallidos (\texttt{software/src/auth/bloqueo.js}, líneas 55--86, commit \texttt{61c1b3b}).},
+  caption={Evaluación de bloqueo temporal por cuenta e IP y registro de intentos fallidos (\texttt{software/src/auth/bloqueo.js:55-86}, commit \texttt{61c1b3b}).},
   label={lst:c05}
 ]{listados/ctl_c05_bloqueo.js}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{fig11_ctl_c05_bloqueo_423.png}
-  \caption{Respuesta de interfaz ante bloqueo temporal HTTP 423 con temporizador \texttt{Retry-After} y mensaje genérico (\texttt{CTL-T1-C05}). Fuente: \texttt{EV-C3-ENDURE-CTL-T1-C05-UI-10\_fix\_423\_con\_segundos.png}.}
+  \includegraphics[width=0.90\columnwidth]{fig11_ctl_c05_bloqueo_423.png}
+  \caption{Respuesta de interfaz ante bloqueo HTTP~423 con contador \texttt{Retry-After} y mensaje genérico (\texttt{CTL-T1-C05}). Fuente: \texttt{EV-C3-ENDURE-CTL-T1-C05-UI-10\_fix\_423\_con\_segundos.png}.}
+  \Description{Pantalla de inicio de sesión mostrando el aviso genérico de bloqueo temporal HTTP 423 con segundos restantes para reintentar.}
   \label{fig:c05-bloqueo-423}
 \end{figure}
 
 \subsection{T1-C06: Roles y autorización por objeto (anti-IDOR)}
 \label{subsec:ctl-c06}
-% Responsable: Omar Figueroa (@OmarFProg) | Commit: 6644403 (#48)
-% Norma: ISO 5.15, 5.18, 8.3 / NIST AC-3, AC-6 / NCI 410-13 num. 3-4; 410-08 num. 5
-% Puntos clave: RBAC leyendo rol desde BD/sesión (nunca desde body), verificación
-% de propiedad en usuarios, notas, matrículas y materias, denegación por defecto
-% con HTTP 403 sin filtrar datos, registro ACCESO_DENEGADO y UI adaptada por rol.
-\textit{[PENDIENTE REDACCIÓN PROPIA: explicación técnica y justificación normativa de T1-C06, citando el Listado~\ref{lst:c06} y la Figura~\ref{fig:c06-ui-estudiante}.]}
+
+\textbf{Responsable:} Omar Figueroa (\texttt{@OmarFProg}), commit \texttt{6644403} (PR~\#48). Para erradicar las fallas IDOR/BOLA y el acceso administrativo indebido, \texttt{software/src/middleware/\allowbreak autorizacion.js:40-243} (Listado~\ref{lst:c06}) centraliza el control de acceso basado en roles (\texttt{requerirRoles}) y los verificadores de propiedad por objeto (\texttt{autorizarUsuario}, \texttt{autorizarNota}, \texttt{autorizarMatricula} y \texttt{autorizarMateria}), siguiendo las directrices de autorización de OWASP \cite{owasp_cs_authorization,owasp_api1_2023}.
+
+El rol y el identificador del sujeto se obtienen siempre desde la sesión verificada en PostgreSQL —nunca desde \texttt{req.body}—, neutralizando la asignación masiva de privilegios (\texttt{rol}, \texttt{activo}, \texttt{docente\_id}) y restringiendo la autoedición de perfil únicamente al campo \texttt{nombre\_completo} (\texttt{D-20}). Los listados de notas, matrículas y el detalle de \texttt{GET /api/materias/:id} filtran las filas estrictamente por propiedad, toda operación no autorizada falla cerrada devolviendo HTTP~403 sin filtrar datos del recurso y registra \texttt{ACCESO\_DENEGADO} en \texttt{auditoria\_iam} (sin que un fallo de bitácora degrade el 403 a 500). En la capa cliente (\texttt{app.js}, \texttt{views.js}), la SPA adapta menús y acciones por rol (verificado en Chromium headless con 0 errores de consola y 0 peticiones a \texttt{/api/usuarios} desde estudiantes, Figura~\ref{fig:c06-ui-estudiante}).
+
+\textbf{Cumplimiento normativo:} cumple ISO/IEC~27002:2022~\S5.15 (\textit{Control de acceso}), \S5.18 (\textit{Derechos de acceso}) y \S8.3 (\textit{Restricción de acceso a la información}) \cite{iso27002_2022}; satisface NIST~SP~800-53~\texttt{AC-3} (aplicación del acceso en cada objeto) y \texttt{AC-6} (mínimo privilegio) \cite{nist_800_53_r5}; y atiende NCI-CGE~\texttt{410-13}~num.~3--4 y \texttt{410-08}~num.~5 \cite{nci_cge_410} al segregar funciones y generar pistas de auditoría ante accesos denegados.
 
 \lstinputlisting[
   firstnumber=40,
-  caption={Middleware de control de roles (\texttt{requerirRoles}) y autorización por propiedad sobre usuarios (\texttt{software/src/middleware/autorizacion.js}, líneas 40--89, commit \texttt{6644403}).},
+  caption={Middleware de control de roles (\texttt{requerirRoles}) y autorización por propiedad sobre usuarios (\texttt{software/src/middleware/autorizacion.js:40-89}, commit \texttt{6644403}).},
   label={lst:c06}
 ]{listados/ctl_c06_autorizacion.js}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{fig12_ctl_c06_ui_estudiante.png}
-  \caption{Vista restringida para el rol estudiante tras aplicar \texttt{CTL-T1-C06}: sin acceso a administración ni a recursos ajenos. Fuente: \texttt{EV-C3-ENDURE-CTL-T1-C06-05\_ui\_estudiante.png}.}
+  \includegraphics[width=0.92\columnwidth]{fig12_ctl_c06_ui_estudiante.png}
+  \caption{Interfaz SPA adaptada para el rol estudiante tras aplicar \texttt{CTL-T1-C06} (sin acceso a administración ni escritura). Fuente: \texttt{EV-C3-ENDURE-CTL-T1-C06-05\_ui\_estudiante.png}.}
+  \Description{Vista web del SGA para el rol estudiante mostrando únicamente sus registros propios sin menús administrativos ni botones de edición.}
   \label{fig:c06-ui-estudiante}
 \end{figure}
