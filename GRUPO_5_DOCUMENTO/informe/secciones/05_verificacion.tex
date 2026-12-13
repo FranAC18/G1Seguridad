@@ -1,23 +1,103 @@
 \section{Verificación antes y después}
 \label{sec:verificacion}
 
-% ============================================================================
-% BLOQUEADO HASTA CIERRE DE GATE 4 (C4 — v0.4-verificacion):
-% Regla 0.3: NO inventar ni anticipar resultados de verificación antes de que
-% C4 repita ATA-01..06 e INS-01 sobre v0.3-endurecimiento con los mismos scripts
-% PowerShell de C2 y publique GRUPO_4_VERIFICACION/03_metricas_comparativas.csv
-% y 04_tabla_comparativa.md.
-%
-% GUÍA DE REDACCIÓN PROPIA (cuando C4 cierre Gate 4):
-%   1. Describir condiciones de repetibilidad: mismo dataset (npm run reset),
-%      mismos scripts PowerShell de C2, SHA congelado v0.3-endurecimiento.
-%   2. Comentar la Tabla~\ref{tab:verificacion-comparativa} con métricas
-%      antes/después (intentos antes de bloqueo, tasa de éxito IDOR, vida del
-%      token, sesiones concurrentes, TOTP replay y formato de hash).
-%   3. Insertar aquí las capturas DESPUÉS de C4 (ATA-01, ATA-02, ATA-03,
-%      ATA-04, ATA-05 y INS-01) en informe/figuras/ y citarlas en el texto.
-% ============================================================================
+\subsection{Condiciones de repetibilidad y alcance de Gate~4}
+\label{subsec:condiciones-verif}
 
-\textit{[PENDIENTE GATE 4 (C4): redacción propia de la verificación antes/después, actualización de la Tabla~\ref{tab:verificacion-comparativa} e inserción de capturas DESPUÉS generadas por C4.]}
+La fase de verificación (célula~C4, tag \texttt{v0.4-verificacion}) ejecutó el 12 de diciembre de 2026 la repetición controlada de los seis ataques oficiales (\texttt{ATA-01} a \texttt{ATA-06}) y de la inspección de base de datos (\texttt{INS-01}) sobre el corte endurecido \texttt{v0.3-endurecimiento} (\texttt{bda48e2}). Para garantizar comparabilidad estricta con la línea base \texttt{v0.1-repo} (\texttt{2c33c82}), se utilizó el mismo dataset ficticio restablecido con \texttt{npm run reset} antes de cada corrida y el mismo arnés PowerShell de C2, registrando los resúmenes SHA-256 de todos los archivos generados en \texttt{GRUPO\_4\_VERIFICACION/\allowbreak 06\_reportes/\allowbreak indice\_evidencias\_c4.csv}.
+
+Como única adaptación metodológica documentada (\texttt{GRUPO\_4\_VERIFICACION/\allowbreak 04\_tabla\_comparativa.md}), las pruebas \texttt{ATA-02} a \texttt{ATA-05} incorporaron la presentación del código TOTP vigente para completar la autenticación legítima inicial exigida por \texttt{v0.3}, manteniendo intactos los vectores de ataque posteriores. Adicionalmente, C4 incorporó seis pruebas complementarias (\texttt{EXT-01} a \texttt{EXT-06}) destinadas a verificar bloqueos de escritura \texttt{PATCH} sobre usuarios ajenos, filtrado de notas en \texttt{/api/materias/1}, recorte de listados globales, rechazo de renovación en cuentas desactivadas, mensajes genéricos ante cuentas inactivas y revocación completa de familia ante reutilización de \textit{refresh tokens}. La Tabla~\ref{tab:verificacion-comparativa} presenta la comparación cuantitativa oficial de las 27 métricas medidas.
 
 \input{tablas/tab08_verificacion_comparativa}
+
+\subsection{Resultados comparativos por escenario}
+\label{subsec:resultados-verif}
+
+En \textbf{fuerza bruta y \textit{credential stuffing}} (\texttt{ATA-01} y \texttt{ATA-06}), el sistema detuvo la secuencia exactamente a partir del intento~6 mediante HTTP~423 (5 respuestas HTTP~401 seguidas de 45 respuestas HTTP~423), rechazando incluso la contraseña correcta colocada en la posición~50 (Figura~\ref{fig:verif-ata01}). La velocidad de procesamiento descendió de 2062,4 a 667,6 intentos por minuto ($-67,6$\,\%) como efecto directo del coste computacional de \texttt{bcrypt} coste~12. En \texttt{ATA-06} (Figura~\ref{fig:verif-ata06}), las cuentas comprometidas cayeron de 3/12 a \textbf{0/12}: la primera cuenta con contraseña coincidente quedó detenida en \texttt{mfa\_required} sin emisión de token, cinco intentos recibieron HTTP~401 y los seis restantes fueron bloqueados con HTTP~423.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\columnwidth]{fig13_verif_ata01_despues.png}
+  \caption{Verificación \texttt{ATA-01} (DESPUÉS): bloqueo HTTP~423 desde el intento~6 (5 $\times$ 401, 45 $\times$ 423) sobre \texttt{v0.3-endurecimiento}. Fuente: \texttt{EV-C4-VERIF-ATA-01-DESPUES-01\_consola\_resumen.png}.}
+  \Description{Captura de consola de C4 mostrando bloqueo HTTP 423 a partir del sexto intento de fuerza bruta sobre v0.3-endurecimiento.}
+  \label{fig:verif-ata01}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\columnwidth]{fig22_verif_ata06_despues.png}
+  \caption{Verificación \texttt{ATA-06} (DESPUÉS): 0 de 12 cuentas comprometidas frente a contraseña filtrada del seed (detención por MFA y HTTP~423). Fuente: \texttt{EV-C4-VERIF-ATA-06-DESPUES-01\_consola.png}.}
+  \Description{Captura de consola de C4 confirmando cero accesos exitosos en ATA-06 gracias al desafío MFA y al bloqueo temporal HTTP 423.}
+  \label{fig:verif-ata06}
+\end{figure}
+
+En \textbf{IDOR/BOLA y control de listados} (\texttt{ATA-02} y \texttt{EXT-01..03}), los siete casos de acceso y escritura sobre recursos ajenos o administrativos pasaron de HTTP~200 a \textbf{0 de 7 accesibles}, devolviendo todos HTTP~403 sin revelar datos (Figura~\ref{fig:verif-ata02}). Las pruebas complementarias \texttt{EXT-01} a \texttt{EXT-03} confirmaron el rechazo HTTP~403 en peticiones \texttt{PATCH} sobre usuarios ajenos, la reducción de notas visibles en \texttt{GET /api/materias/1} de 2 a 1 fila propia y el filtrado de los listados de notas y matrículas de \texttt{estudiante1} de 12 registros globales a únicamente sus 2 registros propios ($-10$ filas expuestas por listado).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\columnwidth]{fig14_verif_ata02_despues.png}
+  \caption{Verificación \texttt{ATA-02} (DESPUÉS): 0 de 7 casos IDOR/BOLA accesibles, todos bloqueados con HTTP~403. Fuente: \texttt{EV-C4-VERIF-ATA-02-DESPUES-01\_consola.png}.}
+  \Description{Captura de consola de C4 mostrando respuestas HTTP 403 en los siete casos de prueba IDOR/BOLA sobre v0.3-endurecimiento.}
+  \label{fig:verif-ata02}
+\end{figure}
+
+En \textbf{expiración, cierre de sesión y rotación de tokens} (\texttt{ATA-03}, \texttt{EXT-04} y \texttt{EXT-06}), la vida útil declarada del \textit{access token} se redujo de 86\,400\,s a 900\,s ($-85\,500$\,s), y tras invocar \texttt{/api/auth/logout} tanto el \textit{access} como el \textit{refresh token} devolvieron HTTP~401 (Figura~\ref{fig:verif-ata03}). La prueba \texttt{EXT-04} confirmó que una cuenta desactivada ya no puede renovar sesión (HTTP~401 frente a HTTP~200 en \texttt{v0.1}), y \texttt{EXT-06} (Figura~\ref{fig:verif-ext06}) demostró la rotación efectiva $R_1 \rightarrow R_2$ (HTTP~200), la invalidación inmediata del \textit{access} previo ($A_1 = 401$) y la revocación completa de la familia al intentar reutilizar $R_1$ (HTTP~401 \texttt{refresh\_reutilizado}, con $R_2 = 401$ y $A_2 = 401$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\columnwidth]{fig15_verif_ata03_despues.png}
+  \caption{Verificación \texttt{ATA-03} (DESPUÉS): rechazo HTTP~401 de \textit{access} (900\,s) y \textit{refresh token} tras el cierre de sesión. Fuente: \texttt{EV-C4-VERIF-ATA-03-DESPUES-01\_consola.png}.}
+  \Description{Captura de consola de C4 verificando TTL de 900 segundos y rechazo HTTP 401 de access y refresh token tras logout.}
+  \label{fig:verif-ata03}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\columnwidth]{fig19_verif_ext06_familia.png}
+  \caption{Verificación complementaria \texttt{EXT-06} (DESPUÉS): rotación de \textit{refresh token} y revocación completa de familia ante reutilización. Fuente: \texttt{EV-C4-VERIF-EXT-06-DESPUES-01\_consola.png}.}
+  \Description{Captura de consola de C4 mostrando rotación de refresh token y revocación de toda la familia con HTTP 401 ante replay.}
+  \label{fig:verif-ext06}
+\end{figure}
+
+En \textbf{doble factor TOTP} (\texttt{ATA-04}, Figuras~\ref{fig:verif-ata04} y~\ref{fig:verif-ata04-nav}), el inicio de sesión sin código OTP devolvió \texttt{mfa\_required} sin entregar token de acceso, el reenvío de un código OTP válido ya consumido fue rechazado con HTTP~401 (demostrando por primera vez el \textit{anti-replay} real que no era medible en \texttt{v0.1}), y el acceso con una cuenta sin enrolamiento (\texttt{estudiante6}) devolvió \texttt{mfa\_enrolamiento\_requerido}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\columnwidth]{fig16_verif_ata04_despues.png}
+  \caption{Verificación \texttt{ATA-04} (DESPUÉS): bloqueo sin código OTP (\texttt{mfa\_required}), rechazo HTTP~401 por \textit{replay} y enrolamiento obligatorio. Fuente: \texttt{EV-C4-VERIF-ATA-04-DESPUES-01\_consola.png}.}
+  \Description{Captura de consola de C4 demostrando rechazo sin TOTP, HTTP 401 ante código OTP reutilizado y enrolamiento obligatorio.}
+  \label{fig:verif-ata04}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.88\columnwidth]{fig23_verif_ata04_navegador.png}
+  \caption{Verificación \texttt{ATA-04} en navegador (DESPUÉS): solicitud del código TOTP de seis dígitos tras validar contraseña. Fuente: \texttt{EV-C4-VERIF-ATA-04-DESPUES-02\_navegador\_totp.png}.}
+  \Description{Captura de navegador de C4 mostrando la pantalla de verificación de código TOTP de seis dígitos en el SGA endurecido.}
+  \label{fig:verif-ata04-nav}
+\end{figure}
+
+En \textbf{sesiones concurrentes} (\texttt{ATA-05}, Figura~\ref{fig:verif-ata05}), tras dos autenticaciones TOTP consecutivas de \texttt{estudiante4}, la API reportó exactamente 1 sesión activa ($-1$ respecto a \texttt{v0.1}): el primer token recibió HTTP~401 mientras el segundo conservó acceso HTTP~200.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\columnwidth]{fig17_verif_ata05_despues.png}
+  \caption{Verificación \texttt{ATA-05} (DESPUÉS): 1 sesión activa tras dos inicios de sesión; el token anterior devuelve HTTP~401. Fuente: \texttt{EV-C4-VERIF-ATA-05-DESPUES-01\_consola.png}.}
+  \Description{Captura de consola de C4 verificando una única sesión activa tras dos inicios de sesión consecutivos con TOTP.}
+  \label{fig:verif-ata05}
+\end{figure}
+
+Finalmente, la \textbf{inspección de base de datos} (\texttt{INS-01}, Figura~\ref{fig:verif-ins01}) confirmó mediante \texttt{psql} que las 12 cuentas almacenan hashes \texttt{bcrypt} de 60 caracteres con prefijo \texttt{\$2b\$12\$} ($+20$ caracteres frente a los 40 hex SHA-1 de \texttt{v0.1}), y que 11 de las 12 cuentas tienen habilitado TOTP con secreto cifrado bajo prefijo \texttt{v1:}, quedando \texttt{estudiante6} pendiente de enrolamiento por diseño de laboratorio.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.90\columnwidth]{fig18_verif_ins01_despues.png}
+  \caption{Verificación \texttt{INS-01} (DESPUÉS): 12 hashes \texttt{\$2b\$12\$} de 60 caracteres y secretos TOTP cifrados (\texttt{v1:}) en PostgreSQL. Fuente: \texttt{EV-C4-VERIF-INS-01-DESPUES-01\_psql.png}.}
+  \Description{Captura de consulta psql de C4 mostrando 12 hashes bcrypt de 60 caracteres y 11 cuentas con secretos TOTP cifrados con prefijo v1.}
+  \label{fig:verif-ins01}
+\end{figure}
+
+\subsection{Salvedades metodológicas observadas en C4}
+\label{subsec:salvedades-c4}
+
+Con rigor científico, la célula~C4 registró cuatro observaciones que acotan la interpretación de las métricas anteriores (\texttt{GRUPO\_4\_VERIFICACION/\allowbreak 05\_riesgo\_residual.md}, sintetizadas también en la Tabla~\ref{tab:riesgos-residuales}): (\texttt{O-C4-01}) en \texttt{ATA-06}, al originarse todas las peticiones desde \texttt{127.0.0.1}, el contador compartido por IP activó HTTP~423 en los intentos 7--12 para cuentas distintas; (\texttt{O-C4-02}) en \texttt{ATA-01}, el intento~51 con correo inexistente coincidió con el bloqueo IP ya activo (HTTP~423), contaminando la métrica automática de enumeración, aunque los cinco HTTP~401 previos y \texttt{EXT-05} confirmaron respuestas genéricas \texttt{Credenciales invalidas}; (\texttt{O-C4-03}) el enrolamiento en primer inicio de sesión constituye un modelo \textit{trust-on-first-use} aceptado en laboratorio; y (\texttt{O-C4-04}) no se esperaron 15~minutos en vivo para presenciar el desbloqueo automático, verificándolo mediante el decrecimiento real de \texttt{Retry-After} (900 a 896\,s) y la suite automatizada de C3 (\texttt{npm run c05}, 16/16).

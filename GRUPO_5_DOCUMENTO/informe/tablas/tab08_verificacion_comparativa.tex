@@ -1,19 +1,22 @@
 \begin{table*}[t]
 \centering
-\caption{Comparación de ataques y métricas antes (\texttt{v0.1-repo}) y después (\texttt{v0.3-endurecimiento}). Fuente: \texttt{GRUPO\_2\_DIAGNOSTICO/06\_linea\_base\_metricas.csv} y \texttt{GRUPO\_4\_VERIFICACION/04\_tabla\_comparativa.md} (pendiente de cierre de Gate 4).}
+\caption{Comparación oficial antes (\texttt{v0.1-repo}, \texttt{2c33c82}, C2) y después (\texttt{v0.3-endurecimiento}, \texttt{bda48e2}, C4) sobre las pruebas obligatorias y complementarias. Fuente: \texttt{GRUPO\_4\_VERIFICACION/03\_metricas\_comparativas.csv} y \texttt{04\_tabla\_comparativa.md}.}
 \label{tab:verificacion-comparativa}
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}l l X X c@{}}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l l X X l@{}}
 \toprule
-\textbf{ID} & \textbf{Control} & \textbf{Resultado ANTES (\texttt{v0.1-repo}, C2)} & \textbf{Resultado DESPUÉS (\texttt{v0.3}, C4)} & \textbf{Veredicto} \\
+\textbf{ID} & \textbf{Control} & \textbf{Antes (\texttt{v0.1-repo}, C2)} & \textbf{Después (\texttt{v0.3-endurecimiento}, C4)} & \textbf{Veredicto} \\
 \midrule
-ATA-01 & T1-C05 & Sin bloqueo en 50 intentos (49 HTTP 401; 1 HTTP 200); enumera usuarios. & \textit{[PENDIENTE C4: repetir script PowerShell 50 intentos]} & \textit{[PEND.]} \\
-ATA-02 & T1-C06 & 7 de 7 casos ajenos o reservados respondieron HTTP 200. & \textit{[PENDIENTE C4: repetir 7 casos IDOR/BOLA]} & \textit{[PEND.]} \\
-ATA-03 & T1-C03 & Access (86\,400\,s) y refresh respondieron HTTP 200 tras logout; refresh reutilizable. & \textit{[PENDIENTE C4: replay access/refresh post-logout]} & \textit{[PEND.]} \\
-ATA-04 & T1-C02 & Acceso HTTP 200 sin segundo factor (sin TOTP). & \textit{[PENDIENTE C4: sin OTP y replay de OTP usado]} & \textit{[PEND.]} \\
-ATA-05 & T1-C04 & 2 sesiones activas simultáneas; ambos tokens devolvieron HTTP 200. & \textit{[PENDIENTE C4: dos logins TOTP, verificar 401 al primero]} & \textit{[PEND.]} \\
-ATA-06 & T1-C01/C05 & 3 de 12 cuentas comprometidas con clave filtrada del seed. & \textit{[PENDIENTE C4: repetir stuffing tras bloqueo y TOTP]} & \textit{[PEND.]} \\
-INS-01 & T1-C01 & 12 hashes SHA-1 sin sal (40 hex minúsculos). & \textit{[PENDIENTE C4: inspección SQL de prefijo \texttt{\$2b\$12\$}]} & \textit{[PEND.]} \\
+ATA-01 & T1-C05 & Sin bloqueo en 50 intentos (49 $\times$ 401; 1 $\times$ 200 en pos. 50; 2062,4 int/min); enumera usuario. & Bloqueo HTTP 423 desde el intento 6 (5 $\times$ 401, 45 $\times$ 423; 667,6 int/min); clave válida rechazada. & Mitigado* \\
+ATA-02 & T1-C06 & 7 de 7 casos ajenos o administrativos devolvieron HTTP 200 (incluida escritura). & \textbf{0 de 7} casos accesibles; todos respondieron HTTP 403 sin datos. & Mitigado \\
+ATA-03 & T1-C03 & Access (86\,400\,s) y refresh devolvieron HTTP 200 tras logout; refresh reutilizable (200 y 200). & Access de 900\,s ($-85\,500$\,s); tras logout, access y refresh devolvieron HTTP 401. & Mitigado \\
+ATA-04 & T1-C02 & Acceso HTTP 200 con solo contraseña; replay no medible al no existir TOTP. & Sin código $\rightarrow$ \texttt{mfa\_required} sin token; OTP reutilizado $\rightarrow$ 401; cuenta nueva exige enrolamiento. & Mitigado* \\
+ATA-05 & T1-C04 & 2 sesiones activas simultáneas; 2 de 2 tokens respondieron HTTP 200. & \textbf{1 sesión activa}; primer token HTTP 401 y segundo HTTP 200. & Mitigado \\
+ATA-06 & T1-C01/C05/C02 & 3 de 12 cuentas comprometidas con la contraseña filtrada del seed. & \textbf{0 de 12} accesos efectivos (1 detenido en \texttt{mfa\_required}, 5 $\times$ 401, 6 $\times$ 423). & Mitigado \\
+INS-01 & T1-C01 & 12 hashes SHA-1 de 40 hex minúsculos sin sal; 0 cuentas con TOTP. & 12 hashes \texttt{bcrypt} \texttt{\$2b\$12\$} de 60 caracteres; 11 con secreto TOTP cifrado (\texttt{v1:}), 1 pendiente de enrolar. & Mitigado \\
+EXT-01..05 & T1-C03/C05/C06 & Calibración C4 en \texttt{v0.1}: PATCH ajenos 200, listados sin filtro (12 filas), cuenta inactiva renovaba (200). & PATCH ajenos 403; listados filtrados (2 filas propias); cuenta inactiva rechazada (401 genérico). & Mitigado (comp.) \\
+EXT-06 & T1-C03 & Refresh sin rotación y reutilizable (HTTP 200 en \texttt{ATA-03}). & Rotación $R_1 \rightarrow R_2$ (200), $A_1 \rightarrow 401$; replay de $R_1 \rightarrow 401$ \texttt{refresh\_reutilizado} y familia revocada ($R_2, A_2 = 401$). & Mitigado (comp.) \\
 \bottomrule
+\multicolumn{5}{@{}p{\textwidth}@{}}{\tiny *Ver salvedades metodológicas documentadas en \texttt{GRUPO\_4\_VERIFICACION/05\_riesgo\_residual.md} (\texttt{O-C4-01} a \texttt{O-C4-04}): bloqueo IP compartido en \texttt{127.0.0.1}, artefacto de enumeración tras 423, enrolamiento en primer login y desbloqueo de 15\,min respaldado por suite C3.}
 \end{tabularx}
 \end{table*}

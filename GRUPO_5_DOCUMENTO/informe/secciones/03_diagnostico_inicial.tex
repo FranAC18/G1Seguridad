@@ -1,53 +1,74 @@
 \section{Diagnóstico inicial}
 \label{sec:diagnostico-inicial}
 
-% ============================================================================
-% GUÍA DE REDACCIÓN PROPIA (Fuente: GRUPO_2_DIAGNOSTICO/03..07 y scripts/):
-%   1. Explicar que los ataques se ejecutaron sobre el SHA congelado v0.1-repo
-%      (2c33c82) en red local aislada (127.0.0.1:3000) usando scripts PowerShell
-%      reproducibles (GRUPO_2_DIAGNOSTICO/scripts/) y psql para INS-01 (aclarar
-%      honestamente que no se usó OWASP ZAP en el diagnóstico).
-%   2. Resumir resultados de ATA-01..ATA-06 e INS-01 citando la
-%      Tabla~\ref{tab:diagnostico-linea-base} y las causas raíz en código
-%      (archivo:línea de GRUPO_2_DIAGNOSTICO/05_vulnerabilidades.md).
-%   3. Comentar las evidencias visuales clave:
-%        - Figura~\ref{fig:ata01-antes} (fuerza bruta 50 intentos sin bloqueo)
-%        - Figura~\ref{fig:ata02-antes} (IDOR 7/7 casos con HTTP 200)
-%        - Figura~\ref{fig:ata03-antes} (reutilización de token tras logout)
-%        - Figura~\ref{fig:ins01-antes} (hashes SHA-1 de 40 hex en PostgreSQL)
-%   4. Mencionar la limitación honesta de ATA-04 en v0.1: al no existir TOTP
-%      implementado aún, se verificó el acceso sin OTP (HTTP 200) y el replay
-%      real de código TOTP quedó para las fases C3/C4.
-% ============================================================================
+\subsection{Procedimiento de diagnóstico y arnés reproducible}
+\label{subsec:procedimiento-diag}
 
-\textit{[PENDIENTE REDACCIÓN PROPIA: metodología de ejecución en laboratorio sobre \texttt{v0.1-repo}, hallazgos de ATA-01..06 e INS-01 y referencia a la Tabla~\ref{tab:diagnostico-linea-base} y Figuras~\ref{fig:ata01-antes}--\ref{fig:ins01-antes}.]}
+El diagnóstico inicial se ejecutó sobre el corte congelado \texttt{v0.1-repo} (\texttt{2c33c82}) con la base de datos restablecida al seed oficial antes de cada prueba. Aunque la guía cita herramientas como Hydra o Burp Intruder como referencia metodológica \cite{thc_hydra,portswigger_intruder}, el laboratorio operó sobre Windows y el equipo implementó un arnés reproducible en PowerShell con \texttt{System.Net.Http.HttpClient} (\texttt{GRUPO\_2\_DIAGNOSTICO/\allowbreak scripts/ATA-01..06}) y consultas directas en \texttt{psql}~16.16 para \texttt{INS-01}, sin emplear OWASP~ZAP en esta fase. Cada script valida estrictamente que el destino sea \texttt{http://127.0.0.1}, restablece la base de datos con \texttt{-Reset}, comprueba la identidad del árbol \texttt{software/} contra el tag congelado, enmascara tokens en bitácoras como huellas \texttt{tok\#<12~hex>} y genera salidas crudas, archivos CSV por petición y métricas reproducibles que C4 pudo reutilizar sin alteraciones en la verificación. La Tabla~\ref{tab:plan-ataques} resume el diseño de las siete pruebas ejecutadas.
+
+\input{tablas/tab12_plan_ataques}
+
+Cabe documentar de manera transparente que una ejecución preliminar de \texttt{ATA-01} y \texttt{ATA-06} arrojó respuestas HTTP~500 debido a un defecto en la serialización JSON del arnés (\texttt{scripts/comun.ps1}, donde \texttt{Get-Content} adjuntó metadatos de objeto al cuerpo). Tras corregir dicho defecto en el arnés, ambos ataques fueron repetidos de forma concluyente contra el laboratorio local.
+
+\subsection{Hallazgos estáticos y resultados de los ataques}
+\label{subsec:hallazgos-diag}
+
+La revisión estática del código de \texttt{v0.1-repo} (\texttt{GRUPO\_2\_DIAGNOSTICO/\allowbreak 05\_vulnerabilidades.md}) localizó seis causas raíz primarias: generación de hashes con SHA-1 en \texttt{software/src/auth/\allowbreak password.js:14} (\texttt{H01}); función TOTP que retornaba \texttt{false} en \texttt{totp.js:13} (\texttt{H02}); cierre de sesión sin revocación en servidor en \texttt{sesiones.js:34} (\texttt{H03}); registro ilimitado de sesiones concurrentes en \texttt{sesiones.js:15} (\texttt{H04}); gancho de bloqueo inactivo en \texttt{bloqueo.js:15} (\texttt{H05}); y middlewares de autorización permisivos que invocaban \texttt{next()} sin validar rol ni propiedad en \texttt{middleware/autorizacion.js:13-25} (\texttt{H06}). Adicionalmente, se identificaron listados sin filtro por propietario en \texttt{notas.routes.js:12} y \texttt{matriculas.routes.js:12}, exposición de correos y notas en \texttt{materias.routes.js:33}, renovación de sesión sin validar estado activo en \texttt{auth.routes.js:103} y verificación previa de cuenta inactiva antes de comprobar contraseña en \texttt{auth.routes.js:53}. La Tabla~\ref{tab:diagnostico-linea-base} concentra los resultados empíricos de la línea base.
 
 \input{tablas/tab05_diagnostico_linea_base}
 
+En \textbf{fuerza bruta y \textit{credential stuffing}} (\texttt{ATA-01} y \texttt{ATA-06}), el endpoint \texttt{/api/auth/login} procesó 50 intentos consecutivos contra \texttt{estudiante1@example.test} a una velocidad de 2062,4 intentos por minuto sin aplicar ningún bloqueo, devolviendo 49 respuestas HTTP~401 y concediendo acceso HTTP~200 al probar la clave válida en la posición~50 (Figura~\ref{fig:ata01-antes}); además, el intento extra con correo inexistente evidenció mensajes de error diferenciados que permiten enumerar cuentas. Al probar una contraseña compartida filtrada del seed contra las doce cuentas (\texttt{ATA-06}, Figura~\ref{fig:ata06-antes}), se comprometieron 3 de 12 cuentas con HTTP~200 (\texttt{docente3}, \texttt{estudiante2} y \texttt{estudiante3}) \cite{owasp_cs_credential_stuffing}.
+
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{fig05_ata01_fuerza_bruta_antes.png}
-  \caption{Evidencia del diagnóstico \texttt{ATA-01} (ANTES): 50 intentos contra \texttt{/api/auth/login} sin bloqueo temporal en \texttt{v0.1-repo}. Fuente: \texttt{EV-C2-DIAG-ATA-01-CAP-01.png}.}
+  \includegraphics[width=0.92\columnwidth]{fig05_ata01_fuerza_bruta_antes.png}
+  \caption{Evidencia del diagnóstico \texttt{ATA-01} (ANTES): 50 intentos contra \texttt{/api/auth/login} sin bloqueo en \texttt{v0.1-repo}. Fuente: \texttt{EV-C2-DIAG-ATA-01-CAP-01.png}.}
+  \Description{Captura de consola PowerShell ejecutando 50 intentos de inicio de sesión sin bloqueo temporal en v0.1-repo.}
   \label{fig:ata01-antes}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{fig06_ata02_idor_antes.png}
-  \caption{Evidencia del diagnóstico \texttt{ATA-02} (ANTES): acceso indebido IDOR/BOLA con respuesta HTTP 200 sobre recursos ajenos. Fuente: \texttt{EV-C2-DIAG-ATA-02-CAP-01.png}.}
-  \label{fig:ata02-antes}
+  \includegraphics[width=0.92\columnwidth]{fig21_ata06_stuffing_antes.png}
+  \caption{Evidencia del diagnóstico \texttt{ATA-06} (ANTES): compromiso de 3 de 12 cuentas con contraseña filtrada del seed en \texttt{v0.1-repo}. Fuente: \texttt{EV-C2-DIAG-ATA-06-CAP-01.png}.}
+  \Description{Captura de consola mostrando 3 cuentas comprometidas con HTTP 200 mediante credential stuffing en v0.1-repo.}
+  \label{fig:ata06-antes}
 \end{figure}
+
+En \textbf{autorización por objeto} (\texttt{ATA-02}), los siete casos ejecutados como \texttt{estudiante1} sobre recursos de \texttt{estudiante2} y rutas administrativas devolvieron HTTP~200, incluyendo la consulta de notas y perfiles ajenos, el acceso a \texttt{/api/usuarios} y \texttt{/api/auditoria}, y el envío de escritura sobre una calificación ajena (Figura~\ref{fig:ata02-antes}), confirmando una falla crítica de BOLA/IDOR \cite{owasp_api1_2023,portswigger_idor}.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{fig07_ata03_token_logout_antes.png}
-  \caption{Evidencia del diagnóstico \texttt{ATA-03} (ANTES): reutilización exitosa (HTTP 200) de \textit{access} y \textit{refresh token} después del cierre de sesión. Fuente: \texttt{EV-C2-DIAG-ATA-03-CAP-01.png}.}
+  \includegraphics[width=0.92\columnwidth]{fig06_ata02_idor_antes.png}
+  \caption{Evidencia del diagnóstico \texttt{ATA-02} (ANTES): acceso IDOR/BOLA con respuesta HTTP~200 en los 7 casos probados. Fuente: \texttt{EV-C2-DIAG-ATA-02-CAP-01.png}.}
+  \Description{Captura de consola mostrando respuestas HTTP 200 en los 7 casos de acceso IDOR/BOLA sobre recursos ajenos en v0.1-repo.}
+  \label{fig:ata02-antes}
+\end{figure}
+
+En \textbf{gestión de sesiones, tokens y segundo factor} (\texttt{ATA-03}, \texttt{ATA-04} y \texttt{ATA-05}), el \textit{access token} presentaba una vigencia de 86\,400\,s (24~horas) y tanto el \textit{access} como el \textit{refresh token} continuaron respondiendo HTTP~200 después de invocar \texttt{/api/auth/logout}, siendo el \textit{refresh} reutilizable en llamadas sucesivas (Figura~\ref{fig:ata03-antes}). Asimismo, \texttt{ATA-05} confirmó dos sesiones activas simultáneas para \texttt{estudiante4} con ambos tokens respondiendo HTTP~200 (Figura~\ref{fig:ata05-antes}). En \texttt{ATA-04}, el servidor otorgó sesión completa con solo contraseña (HTTP~200); al no existir enrolamiento TOTP en \texttt{v0.1-repo}, la reutilización de un código OTP válido no era medible en el diagnóstico y quedó registrada para su comprobación en las fases~C3 y~C4.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{fig07_ata03_token_logout_antes.png}
+  \caption{Evidencia del diagnóstico \texttt{ATA-03} (ANTES): aceptación (HTTP~200) de \textit{access} y \textit{refresh token} tras ejecutar logout. Fuente: \texttt{EV-C2-DIAG-ATA-03-CAP-01.png}.}
+  \Description{Captura de consola confirmando respuestas HTTP 200 al reutilizar access y refresh token después del cierre de sesión en v0.1-repo.}
   \label{fig:ata03-antes}
 \end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\columnwidth]{fig08_ins01_hash_sha1_antes.png}
-  \caption{Evidencia de la inspección \texttt{INS-01} (ANTES): almacenamiento de contraseñas como hashes SHA-1 de 40 caracteres hexadecimales sin sal en PostgreSQL. Fuente: \texttt{EV-C2-INS-04.png}.}
+  \includegraphics[width=0.92\columnwidth]{fig20_ata05_sesiones_antes.png}
+  \caption{Evidencia del diagnóstico \texttt{ATA-05} (ANTES): 2 sesiones activas simultáneas con ambos tokens devolviendo HTTP~200 en \texttt{v0.1-repo}. Fuente: \texttt{EV-C2-DIAG-ATA-05-CAP-01.png}.}
+  \Description{Captura de consola de ATA-05 en v0.1-repo confirmando dos sesiones concurrentes activas con respuestas HTTP 200.}
+  \label{fig:ata05-antes}
+\end{figure}
+
+Por último, la \textbf{inspección de base de datos} (\texttt{INS-01}) ejecutada con \texttt{psql} tras restablecer el seed verificó que las doce cuentas almacenaban exactamente 40 caracteres hexadecimales minúsculos sin prefijo de sal ni algoritmo lento (Figura~\ref{fig:ins01-antes}), consistentes con el cálculo SHA-1 observado en el código fuente.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{fig08_ins01_hash_sha1_antes.png}
+  \caption{Evidencia de la inspección \texttt{INS-01} (ANTES): 12 hashes de 40 caracteres hexadecimales (SHA-1 sin sal) en PostgreSQL. Fuente: \texttt{EV-C2-INS-04.png}.}
+  \Description{Captura de consulta psql mostrando 12 registros de usuarios con hashes de 40 caracteres hexadecimales minúsculos en v0.1-repo.}
   \label{fig:ins01-antes}
 \end{figure}

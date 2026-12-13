@@ -1,22 +1,29 @@
 \section{Introducción}
 \label{sec:introduccion}
 
-% ============================================================================
-% GUÍA DE REDACCIÓN PROPIA (Bryan — sin prosa de IA, Compilatio <= 10 %):
-%   - Contexto: relevancia de IAM en sistemas académicos web (citar
-%     \cite{owasp_top10_2025} y normas \cite{iso27002_2022,nist_800_53_r5,nci_cge_410}).
-%   - Objetivo del trabajo (Guía §1): demostrar con evidencia que el SGA era
-%     vulnerable en v0.1, que T1-C01..C06 mitigan esas fallas y cumplen la norma.
-%   - Metodología de 3 fases sobre SHAs congelados (D-10):
-%       1) Diagnóstico (v0.1-repo -> v0.2-diagnostico)
-%       2) Endurecimiento (v0.3-endurecimiento)
-%       3) Verificación antes/después (v0.4-verificacion)
-%   - Referenciar Tabla~\ref{tab:roles-equipo} explicando la organización del
-%     equipo en 6 células (C1--C6) y cómo se vincula con el historial de commits.
-%   - Declaración breve del alcance ético (solo 127.0.0.1, datos ficticios
-%     @example.test, referencia a COIP art. 234 \cite{coip_ecuador}).
-% ============================================================================
+Los sistemas de gestión académica concentran registros de identidad, matrículas y calificaciones cuya alteración o exposición compromete tanto la integridad institucional como la privacidad estudiantil. En el panorama actual de seguridad web, las fallas de control de acceso y de identificación y autenticación se mantienen entre los riesgos más críticos y frecuentes en aplicaciones y APIs \cite{owasp_top10_2025,owasp_api1_2023}. Por esta razón, asegurar un sistema propio no consiste en añadir defensas genéricas sin validación, sino en demostrar empíricamente que existían vulnerabilidades explotables, corregirlas en el código fuente con trazabilidad individual y verificar que los mismos vectores de ataque fallan tras el endurecimiento.
 
-\textit{[PENDIENTE REDACCIÓN PROPIA: Introducción, metodología de tres fases, alcance ético y referencia a la Tabla~\ref{tab:roles-equipo}.]}
+El presente trabajo corresponde al \textbf{Tema~1: Gestión de Identidad y Accesos (IAM)} del Grupo~1 y se ejecuta sobre un único software propio, el Sistema de Gestión Académica (SGA). El objetivo técnico consiste en auditar su superficie de autenticación y autorización, implementar los seis controles mínimos obligatorios (\texttt{T1-C01} a \texttt{T1-C06}) y demostrar su cumplimiento frente a tres marcos de referencia: ISO/IEC~27002:2022 \cite{iso27002_2022}, NIST~SP~800-53~Rev.~5 \cite{nist_800_53_r5} y las Normas de Control Interno (NCI) de la Contraloría General del Estado, grupo~410 \cite{nci_cge_410}.
+
+\subsection{Marco conceptual y relevancia normativa de IAM}
+\label{subsec:marco-iam}
+
+La gestión de identidad y accesos articula dos funciones complementarias e inseparables: la \textit{autenticación}, que establece con garantías criptográficas quién formula una solicitud, y la \textit{autorización}, que determina qué operación puede realizar ese sujeto sobre un objeto específico. Cuando una aplicación web separa débilmente estas capas —por ejemplo, confiando en identificadores enviados desde el cliente o emitiendo tokens de larga duración sin revocación en servidor—, las herramientas automáticas de análisis suelen omitir fallas lógicas de negocio como la autorización rota a nivel de objeto (BOLA/IDOR) \cite{owasp_api1_2023,portswigger_idor}.
+
+Desde la perspectiva normativa, ISO/IEC~27002:2022 estructura la defensa IAM mediante controles organizacionales y tecnológicos complementarios: gestión de control de acceso (\S5.15), información de autenticación (\S5.17), derechos de acceso (\S5.18), restricción de acceso a la información (\S8.3) y autenticación segura (\S8.5) \cite{iso27002_2022}. De forma convergente, NIST~SP~800-53~Rev.~5 operacionaliza estas exigencias en la familia de Control de Acceso (\texttt{AC-3}, \texttt{AC-6}, \texttt{AC-7}, \texttt{AC-10}, \texttt{AC-12}), Identificación y Autenticación (\texttt{IA-2(1)}, \texttt{IA-2(2)}, \texttt{IA-5(1)}) y Protección de Sistemas y Comunicaciones (\texttt{SC-23}) \cite{nist_800_53_r5}, complementadas por las guías de identidad digital NIST~SP~800-63B-4 \cite{nist_800_63b} y las hojas de referencia técnica de OWASP \cite{owasp_cheatsheets}. En el contexto público ecuatoriano, las Normas de Control Interno del grupo~410 (\texttt{410-13} numerales~2, 3, 4 y 12, y \texttt{410-08} numeral~5) exigen que las entidades aseguren cuentas individuales, contraseñas protegidas, cierre efectivo de sesiones, mínimo privilegio y pistas de auditoría inalterables \cite{nci_cge_410}.
+
+\subsection{Metodología de auditoría y gobierno del repositorio}
+\label{subsec:metodologia-gobierno}
+
+La ejecución siguió una metodología controlada en tres fases apoyada en etiquetas congeladas de Git (\texttt{D-10}) para asegurar comparabilidad científica entre el estado vulnerable y el estado endurecido:
+\begin{enumerate}
+  \item \textbf{Definición y diagnóstico (\texttt{v0.1-repo} $\rightarrow$ \texttt{v0.2-diagnostico}):} congelación del software base (\texttt{2c33c82}), documentación de arquitectura y superficie IAM, modelado de amenazas STRIDE \cite{lohmann2023stride}, matriz de riesgos y ejecución de ataques iniciales reproducibles (\texttt{ATA-01} a \texttt{ATA-06} e \texttt{INS-01}).
+  \item \textbf{Endurecimiento (\texttt{v0.3-endurecimiento}):} codificación de los seis controles mínimos IAM en módulos independientes, con una rama corta, un \textit{Pull Request} y al menos un commit atribuido por control, acompañados de suites automatizadas de verificación y regresión (\texttt{bda48e2}).
+  \item \textbf{Verificación (\texttt{v0.4-verificacion}):} repetición exacta de los ataques del diagnóstico sobre el corte endurecido, pruebas complementarias (\texttt{EXT-01} a \texttt{EXT-06}), cálculo de métricas comparativas antes/después, declaración de riesgo residual y consolidación de la matriz de trazabilidad (\texttt{874d4e2}).
+\end{enumerate}
+
+El equipo de diez integrantes se organizó en seis células internas (\texttt{C1} a \texttt{C6}) sobre un único monorepo con rama \texttt{main} protegida, propiedad estricta de directorios mediante \texttt{CODEOWNERS}, integración exclusiva por \textit{squash merge} e historial lineal. Un flujo automatizado en GitHub Actions (\textit{Guardia del Repositorio}) valida en cada PR la ausencia de archivos \texttt{.env}, llaves privadas, binarios mayores a 5\,MB o videos, así como la sintaxis del código fuente Node.js. La Tabla~\ref{tab:roles-equipo} detalla la distribución de roles, usuarios de GitHub y responsabilidades que coinciden con el historial de commits del proyecto.
+
+Todas las actividades se ejecutaron estrictamente en ambiente de laboratorio local aislado (\texttt{127.0.0.1}), sin conexión a sistemas de terceros ni datos personales reales, utilizando cuentas ficticias bajo el dominio reservado \texttt{@example.test} y respetando la prohibición de acceso no consentido establecida en el artículo~234 del Código Orgánico Integral Penal \cite{coip_ecuador}.
 
 \input{tablas/tab10_roles_equipo}

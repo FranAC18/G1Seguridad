@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{Plan reproducible de pruebas de diagnóstico (C2) y verificación (C4) mediante arnés PowerShell (\texttt{HttpClient}) y \texttt{psql}. Fuente: \texttt{GRUPO\_2\_DIAGNOSTICO/03\_plan\_ataques.md} y \texttt{GRUPO\_1\_DEFINICION\_SOFTWARE/08\_usuarios\_prueba.md}.}
+\label{tab:plan-ataques}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l l l X l@{}}
+\toprule
+\textbf{ID} & \textbf{Script / herramienta} & \textbf{Cuentas ficticias} & \textbf{Secuencia de peticiones ejecutadas} & \textbf{Control} \\
+\midrule
+ATA-01 & \texttt{ATA-01\_fuerza\_bruta.ps1} & \texttt{estudiante1} & 50 intentos con diccionario (clave válida en pos. 50) + 1 correo inexistente. & T1-C05 \\
+ATA-02 & \texttt{ATA-02\_idor\_bola.ps1} & \texttt{estudiante1} $\rightarrow$ \texttt{estudiante2}/admin & 1 login + 2 controles propios + 7 objetivos ajenos/admin (lectura y escritura). & T1-C06 \\
+ATA-03 & \texttt{ATA-03\_token\_tras\_logout.ps1} & \texttt{estudiante4} & Login, perfil, logout, 1 \textit{replay} de access, 2 \textit{refresh} y 1 perfil adicional. & T1-C03 \\
+ATA-04 & \texttt{ATA-04\_bypass\_totp.ps1} & \texttt{estudiante5}, \texttt{estudiante6} & Login sin OTP, login con OTP válido, \textit{replay} del mismo OTP y cuenta sin enrolar. & T1-C02 \\
+ATA-05 & \texttt{ATA-05\_sesiones\_concurrentes.ps1} & \texttt{estudiante4} & 2 inicios de sesión consecutivos + consulta a \texttt{/api/auth/perfil} con ambos tokens. & T1-C04 \\
+ATA-06 & \texttt{ATA-06\_credential\_stuffing.ps1} & 12 cuentas del seed & 12 solicitudes \texttt{POST /api/auth/login} probando contraseña compartida filtrada. & T1-C01, C05 \\
+INS-01 & \texttt{psql} 16.16 (Docker) & 12 cuentas del seed & Consultas SQL agregadas de longitud, patrón regex de hash y estado TOTP (sin texto claro). & T1-C01, C02 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
