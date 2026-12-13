@@ -30,3 +30,4 @@ Si un archivo ya existe, el script se detiene para no borrar evidencia; use `-So
 
 Si en v0.3 la cuenta exige TOTP, los scripts ATA-02, 03 y 05 piden el código por teclado (no se registra).
 ATA-01, 04 y 06 nunca lo piden, porque miden justamente esa barrera. ATA-04 en v0.3 necesita `-CodigoTotp <código vigente>` de una cuenta enrolada.
+En v0.3 el código se envía en un segundo paso a `POST /api/auth/totp/verificar` con el `desafioToken` que devuelve el login; si el servidor no devuelve `desafioToken`, se reenvía el login con `codigoTotp` como en v0.1. Dos logins TOTP de la misma cuenta deben usar códigos de ventanas de 30 s distintas (anti-replay).

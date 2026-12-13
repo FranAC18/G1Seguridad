@@ -7,7 +7,8 @@ Paso 2: dos logins con el MISMO codigo (-CodigoTotp). Se mide si el mismo codigo
 En v0.1 ninguna cuenta tiene TOTP y el servidor ignora el campo codigoTotp, por eso C2 usa un
 codigo arbitrario (123456): la medicion muestra que el codigo no se valida. En v0.3, C4 debe
 enrolar la cuenta (procedimiento de C3) y pasar un codigo real vigente con -CodigoTotp para medir
-el rechazo de la reutilizacion.
+el rechazo de la reutilizacion. En v0.3 el login es en dos pasos: cada uso del codigo es un
+login (mfa_required + desafioToken) seguido de POST /api/auth/totp/verificar con ese desafio.
 
 Uso C2: .\GRUPO_2_DIAGNOSTICO\scripts\ATA-04_bypass_totp.ps1 -Reset
 Uso C4: ... -CodigoTotp <codigo actual de la app> -Celula C4 -Fase VERIF -Momento DESPUES ...
@@ -41,8 +42,19 @@ if (Test-TieneToken $r1) {
 
 Write-Linea ('-' * 78)
 Write-Linea 'Paso 2: el mismo codigo se envia dos veces.'
-$r2 = Invoke-Paso -Actor 'atacante' -Metodo 'POST' -Ruta '/api/auth/login' -Cuerpo @{ correo = $Correo; contrasena = $Contrasena; codigoTotp = $CodigoTotp } -Nota 'codigo, 1er uso'
-$r3 = Invoke-Paso -Actor 'atacante' -Metodo 'POST' -Ruta '/api/auth/login' -Cuerpo @{ correo = $Correo; contrasena = $Contrasena; codigoTotp = $CodigoTotp } -Nota 'mismo codigo, 2do uso'
+function Send-LoginConCodigo {
+    # Login con codigoTotp. Si el servidor responde mfa_required con desafioToken (v0.3, CTL-T1-C02),
+    # el mismo codigo se envia en el segundo paso a /api/auth/totp/verificar.
+    param([string]$Nota)
+    $r = Invoke-Paso -Actor 'atacante' -Metodo 'POST' -Ruta '/api/auth/login' -Cuerpo @{ correo = $Correo; contrasena = $Contrasena; codigoTotp = $CodigoTotp } -Nota $Nota
+    $desafio = Get-Campo $r.Json 'desafioToken'
+    if ((Get-Campo $r.Json 'mfa_required') -and $desafio -and -not (Test-TieneToken $r)) {
+        $r = Invoke-Paso -Actor 'atacante' -Metodo 'POST' -Ruta '/api/auth/totp/verificar' -Cuerpo @{ desafioToken = $desafio; codigo = $CodigoTotp } -Nota "$Nota (paso 2)"
+    }
+    return $r
+}
+$r2 = Send-LoginConCodigo -Nota 'codigo, 1er uso'
+$r3 = Send-LoginConCodigo -Nota 'mismo codigo, 2do uso'
 $reuso = 'no'; if ((Test-TieneToken $r2) -and (Test-TieneToken $r3)) { $reuso = 'si' }
 
 Add-Metrica 'ATA-04' 'Acceso sin codigo TOTP' "$sinCodigo (HTTP $($r1.Status))" 'si o no'
