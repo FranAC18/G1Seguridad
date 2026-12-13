@@ -1,0 +1,33 @@
+{
+  "entorno": {
+    "baseUrl": "http://127.0.0.1:3000",
+    "celula": "C4",
+    "fase": "VERIF",
+    "momento": "DESPUES",
+    "tagReferencia": "v0.3-endurecimiento",
+    "dirSalidaBase": "GRUPO_4_VERIFICACION/02_antes_despues"
+  },
+  "modulos": {
+    "reset_bd": true,
+    "flujo_totp_dos_pasos": true,
+    "obtener_totp_docker": true,
+    "enmascarar_secretos": true,
+    "guardar_evidencia_raw": true,
+    "calcular_sha256": true
+  },
+  "pruebas": {
+    "ATA-01": true,
+    "ATA-02": true,
+    "ATA-03": true,
+    "ATA-04": true,
+    "ATA-05": true,
+    "ATA-06": true,
+    "INS-01": true,
+    "EXT-01": true,
+    "EXT-02": true,
+    "EXT-03": true,
+    "EXT-04": true,
+    "EXT-05": true,
+    "EXT-06": true
+  }
+}
