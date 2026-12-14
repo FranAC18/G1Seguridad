@@ -154,6 +154,8 @@ function Test-TieneToken {
 function Connect-Sga {
     # Login. Si el servidor exige TOTP (mfa_required) y se permite, pide el codigo por teclado
     # (el codigo no se guarda en el log). Devuelve la respuesta del ultimo paso.
+    # Si la respuesta trae desafioToken (v0.3, CTL-T1-C02), el codigo se envia en un segundo paso
+    # a /api/auth/totp/verificar; si no lo trae, se reenvia el login con codigoTotp como antes.
     param(
         [Parameter(Mandatory = $true)][string]$Actor,
         [Parameter(Mandatory = $true)][string]$Correo,
@@ -166,7 +168,13 @@ function Connect-Sga {
     if ($PedirTotpSiSeExige -and (Get-Campo $r.Json 'mfa_required') -and -not (Test-TieneToken $r)) {
         Write-Linea "[totp] El servidor exige segundo factor para $Correo. Se solicita el codigo actual (no se registra)." 'Magenta'
         $codigo = Read-Host "Codigo TOTP actual de $Correo"
-        $r = Invoke-Paso -Actor $Actor -Metodo 'POST' -Ruta '/api/auth/login' -Cuerpo @{ correo = $Correo; contrasena = $Contrasena; codigoTotp = $codigo } -Nota "$Nota (con TOTP interactivo)" -UserAgent $UserAgent
+        $desafio = Get-Campo $r.Json 'desafioToken'
+        if ($desafio) {
+            $r = Invoke-Paso -Actor $Actor -Metodo 'POST' -Ruta '/api/auth/totp/verificar' -Cuerpo @{ desafioToken = $desafio; codigo = $codigo } -Nota "$Nota (con TOTP interactivo, paso 2)" -UserAgent $UserAgent
+        }
+        else {
+            $r = Invoke-Paso -Actor $Actor -Metodo 'POST' -Ruta '/api/auth/login' -Cuerpo @{ correo = $Correo; contrasena = $Contrasena; codigoTotp = $codigo } -Nota "$Nota (con TOTP interactivo)" -UserAgent $UserAgent
+        }
     }
     return $r
 }
